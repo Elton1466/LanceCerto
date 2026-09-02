@@ -1,0 +1,228 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import Navbar from './components/Navbar';
+import HeroInput from './components/HeroInput';
+import VehicleCard from './components/VehicleCard';
+import TacticalCalculator from './components/TacticalCalculator';
+import MetricsDisplay from './components/MetricsDisplay';
+import FipeSelectorModal from './components/FipeSelectorModal';
+import LoadingSkeleton from './components/LoadingSkeleton';
+import { analyzeLotUrl, checkBackendHealth } from './services/api';
+import { ShieldCheck, Gavel, Sparkles, AlertCircle } from 'lucide-react';
+
+const DEFAULT_TACTICAL_PARAMS = {
+  vendaProjetadaPerc: 85,
+  taxaLeiloeiroPerc: 5,
+  taxaAdministrativa: 1800,
+  guincho: 500,
+  mecanica: 3000,
+  documentacao: 1200,
+  lucroDesejado: 8000,
+};
+
+export default function App() {
+  const [url, setUrl] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [isBackendOnline, setIsBackendOnline] = useState(false);
+  
+  // Data State from Scraper & FIPE
+  const [analysisData, setAnalysisData] = useState(null);
+  const [selectedFipe, setSelectedFipe] = useState(null);
+  const [isFipeModalOpen, setIsFipeModalOpen] = useState(false);
+
+  // Tactical Calculator Inputs
+  const [tacticalParams, setTacticalParams] = useState(DEFAULT_TACTICAL_PARAMS);
+
+  // Check Backend Health on mount & recurring
+  useEffect(() => {
+    const ping = async () => {
+      const online = await checkBackendHealth();
+      setIsBackendOnline(online);
+    };
+    ping();
+    const interval = setInterval(ping, 10000);
+    return () => clearInterval(interval);
+  }, []);
+
+  // Handle Analysis Submit
+  const handleAnalyze = async (targetUrl) => {
+    setError(null);
+    setLoading(true);
+    try {
+      const data = await analyzeLotUrl(targetUrl);
+      setAnalysisData(data);
+      if (data.fipe_selecionada) {
+        setSelectedFipe(data.fipe_selecionada);
+      } else if (data.sugestoes_fipe && data.sugestoes_fipe.length > 0) {
+        setSelectedFipe(data.sugestoes_fipe[0]);
+      } else {
+        setSelectedFipe(null);
+      }
+
+      // Smooth scroll to results
+      setTimeout(() => {
+        const resultsEl = document.getElementById('results-section');
+        if (resultsEl) {
+          resultsEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 100);
+    } catch (err) {
+      setError(err.message || 'Falha ao conectar ao servidor para raspagem.');
+      setAnalysisData(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Reset tactical params
+  const handleResetDefaults = () => {
+    setTacticalParams(DEFAULT_TACTICAL_PARAMS);
+  };
+
+  // Reactive Calculations via useMemo
+  const metrics = useMemo(() => {
+    const fipeValue = selectedFipe?.valor || 0;
+    const {
+      vendaProjetadaPerc,
+      taxaLeiloeiroPerc,
+      taxaAdministrativa,
+      guincho,
+      mecanica,
+      documentacao,
+      lucroDesejado
+    } = tacticalParams;
+
+    // 1. Preço de Venda Esperado = FIPE * (% de Venda)
+    const precoVendaEsperado = fipeValue * (vendaProjetadaPerc / 100);
+
+    // 2. Custos Fixos Totais = Taxa Adm + Guincho + Mecânica + Doc
+    const custosFixosTotais = (
+      (Number(taxaAdministrativa) || 0) +
+      (Number(guincho) || 0) +
+      (Number(mecanica) || 0) +
+      (Number(documentacao) || 0)
+    );
+
+    // 3. Lance Máximo (Teto)
+    // Formula: (Preço Venda - Custos Fixos - Lucro Desejado) / (1 + Taxa Leiloeiro)
+    const divisor = 1 + ((Number(taxaLeiloeiroPerc) || 0) / 100);
+    const lanceMaximoCalc = (precoVendaEsperado - custosFixosTotais - (Number(lucroDesejado) || 0)) / (divisor > 0 ? divisor : 1);
+    const lanceMaximo = lanceMaximoCalc > 0 ? lanceMaximoCalc : 0;
+
+    // 4. Comissão em R$
+    const comissaoLeiloeiro = lanceMaximo * ((Number(taxaLeiloeiroPerc) || 0) / 100);
+
+    // 5. Custo Total de Aquisição
+    const custoTotalAquisicao = lanceMaximo + comissaoLeiloeiro + custosFixosTotais;
+
+    // 6. Lucro Real e Retorno
+    const lucroReal = precoVendaEsperado - custoTotalAquisicao;
+    const retornoPercentual = custoTotalAquisicao > 0 ? (lucroReal / custoTotalAquisicao) * 100 : 0;
+    const isViable = lanceMaximoCalc > 0;
+
+    return {
+      fipeValue,
+      vendaProjetadaPerc,
+      taxaLeiloeiroPerc,
+      precoVendaEsperado,
+      custosFixosTotais,
+      lanceMaximo,
+      comissaoLeiloeiro,
+      custoTotalAquisicao,
+      lucroDesejado: Number(lucroDesejado) || 0,
+      lucroReal,
+      retornoPercentual,
+      isViable
+    };
+  }, [selectedFipe, tacticalParams]);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased">
+      
+      {/* Top Navigation */}
+      <Navbar isBackendOnline={isBackendOnline} />
+
+      {/* Main Content Area */}
+      <main className="flex-1 pb-16">
+        
+        {/* Hero Section with URL Input and Samples */}
+        <HeroInput 
+          url={url}
+          setUrl={setUrl}
+          onAnalyze={handleAnalyze}
+          loading={loading}
+          error={error}
+        />
+
+        {/* Loading Skeleton */}
+        {loading && <LoadingSkeleton />}
+
+        {/* Results and Tactical Calculator Section */}
+        {!loading && analysisData && (
+          <section id="results-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8 animate-fadeIn">
+            
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              
+              {/* Left Column: Scraped Vehicle Card & Photos */}
+              <div className="lg:col-span-5 space-y-6">
+                <VehicleCard 
+                  veiculo={analysisData.veiculo} 
+                  onOpenFipeModal={() => setIsFipeModalOpen(true)}
+                />
+              </div>
+
+              {/* Right Column: FIPE Valuation + Tactical Metrics + Cost Inputs */}
+              <div className="lg:col-span-7 space-y-6">
+                
+                {/* Highlight Metrics (Grand Lance Máximo + Breakdown) */}
+                <MetricsDisplay 
+                  fipeItem={selectedFipe}
+                  onOpenFipeModal={() => setIsFipeModalOpen(true)}
+                  metrics={metrics}
+                  lanceAtualLeiloeiro={analysisData.veiculo.lance_atual}
+                  needsManualSelection={analysisData.fipe_needs_manual_selection}
+                  sugestoesCount={analysisData?.sugestoes_fipe?.length}
+                />
+
+                {/* Tactical Cost Inputs */}
+                <TacticalCalculator 
+                  fipeValue={metrics.fipeValue}
+                  tacticalParams={tacticalParams}
+                  setTacticalParams={setTacticalParams}
+                  onResetDefaults={handleResetDefaults}
+                />
+
+              </div>
+
+            </div>
+
+          </section>
+        )}
+
+      </main>
+
+      {/* Modal for FIPE Version Switching */}
+      <FipeSelectorModal 
+        isOpen={isFipeModalOpen}
+        onClose={() => setIsFipeModalOpen(false)}
+        fipeSelecionada={selectedFipe}
+        sugestoesFipe={analysisData?.sugestoes_fipe}
+        onSelectFipe={(item) => setSelectedFipe(item)}
+        marcaVeiculo={analysisData?.veiculo?.marca_extraida}
+      />
+
+      {/* Footer */}
+      <footer className="glass-panel border-t border-slate-900 py-6 text-center text-xs text-slate-500">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <p>© 2026 LanceCerto - Calculadora Tática para Leilão de Veículos (Freitas Leiloeiro).</p>
+          <div className="flex items-center space-x-4 text-slate-400">
+            <span>Tabela FIPE Oficial</span>
+            <span>•</span>
+            <span>Algoritmo de Blindagem Financeira</span>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  );
+}
