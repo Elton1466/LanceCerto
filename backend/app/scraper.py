@@ -21,10 +21,10 @@ HEADERS = {
 }
 
 async def fetch_lot_photos(client: httpx.AsyncClient, leilao_id: str, lote_numero: str) -> List[str]:
-    """Busca as fotos de alta resolução da galeria do lote no Freitas."""
+    """Busca as fotos de alta resolução da galeria do lote no Freitas (timeout rápido de 4s)."""
     photos_url = f"https://www.freitasleiloeiro.com.br/Leiloes/ListarFotosLote?leilaoId={leilao_id}&loteNumero={lote_numero}"
     try:
-        resp = await client.get(photos_url, headers=HEADERS, timeout=12.0)
+        resp = await client.get(photos_url, headers=HEADERS, timeout=4.0)
         if resp.status_code == 200:
             soup = BeautifulSoup(resp.text, "html.parser")
             imgs = []
@@ -41,14 +41,14 @@ async def fetch_lot_photos(client: httpx.AsyncClient, leilao_id: str, lote_numer
 async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
     """
     Realiza o scraping completo de um lote do Freitas Leiloeiro.
-    Prioriza a captura e o parsing da 'Descrição completa:' sem truncamento.
+    Otimizado para Vercel Serverless (timeout total rápido < 5s).
     """
     leilao_id, lote_numero = parse_freitas_url(url)
     if not leilao_id or not lote_numero:
         raise ValueError("URL inválida do Freitas Leiloeiro. Não foi possível identificar leilaoId e loteNumero.")
 
     async with httpx.AsyncClient(follow_redirects=True, verify=False) as client:
-        resp = await client.get(url, headers=HEADERS, timeout=15.0)
+        resp = await client.get(url, headers=HEADERS, timeout=5.0)
         if resp.status_code != 200:
             raise ValueError(f"Não foi possível acessar a página do lote. Código HTTP: {resp.status_code}")
 
@@ -74,10 +74,7 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
         vehicle_line: str = ""
         observacoes: str = ""
 
-        # =========================================================================
-        # PRIORIDADE 1: Captura e Parsing da 'Descrição completa:' (Sem truncamento)
-        # Formato esperado: (MARCA/MODELO), (ANO), PLACA: (PLACA), (COMBUSTÍVEL), (COR)
-        # =========================================================================
+        # Descrição completa: (MARCA/MODELO), (ANO), PLACA: (PLACA), (COMBUSTÍVEL), (COR)
         desc_regex = r'([A-Z0-9\.\-\s]+/[A-Z0-9\.\-\s]+),\s*(\d{2,4}(?:/\d{2,4})?),\s*PLACA:\s*([^,]+),\s*([^,]+),\s*([^<\n\r]+)'
         desc_match = re.search(desc_regex, html)
 
@@ -87,30 +84,16 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
             raw_placa = desc_match.group(3).strip()
             raw_comb = desc_match.group(4).strip()
             raw_cor = desc_match.group(5).strip()
-            # Limpa tags HTML residuais na cor se houver (ex: </b></font>)
             raw_cor = re.sub(r'<[^>]+>', '', raw_cor).strip()
 
             vehicle_line = f"{raw_marca_modelo}, {raw_ano}, PLACA: {raw_placa}, {raw_comb}, {raw_cor}"
-
-            # Índice 0 (Marca/Modelo): Passa para parse_vehicle_title (livre de ...)
             marca_raw, modelo_raw = parse_vehicle_title(raw_marca_modelo)
-
-            # Índice 1 (Ano): Passa para extract_years (ano modelo estrito)
             ano_fab, ano_mod = extract_years(raw_ano)
-
-            # Índice 2 (Placa): Caracteres após 'PLACA: '
             placa = raw_placa
-
-            # Índice 3 (Combustível)
             combustivel = raw_comb
-
-            # Índice 4 (Cor)
             cor = raw_cor
 
-        # =========================================================================
-        # PRIORIDADE 2: Fallback nos blocos justify_divs e H1/Title caso a
-        # Descrição Completa não possua a estrutura padrão
-        # =========================================================================
+        # Fallback nos blocos justify_divs
         justify_divs = []
         for div in soup.find_all(["div", "p"]):
             style = div.get("style", "")
@@ -159,7 +142,6 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
             if not cor and len(parts) >= 5:
                 cor = parts[4]
 
-        # 3. Detecção de Categoria Inteligente (Passo 1 do Funil)
         categoria = detect_vehicle_category(
             h1_text=h1_text,
             title_text=title_text,
@@ -168,16 +150,13 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
             model_raw=modelo_raw
         )
 
-        # 4. Target Year estritamente definido
         target_year = ano_mod or ano_fab
 
-        # 5. Extrai Lance Atual / Inicial
         lance_atual = None
         lance_match = re.search(r'(?:Maior lance|Lance atual|Lance inicial|Valor inicial)[^R$]*R\$\s*([\d\.,]+)', html, re.IGNORECASE)
         if lance_match:
             lance_atual = normalize_currency(lance_match.group(1))
 
-        # 6. Extrai Localização / Pátio e Comitente
         local_leilao = None
         loc_match = re.search(r'Local do leil[aã]o:\s*([^<\n\r]+)', html, re.IGNORECASE)
         if loc_match:
@@ -188,11 +167,9 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
         if comitente_match:
             comitente = comitente_match.group(2).strip()
 
-        # 7. Tags de Condição Tática
         full_text_for_tags = f"{vehicle_line} {observacoes}"
         tags = extract_condition_tags(full_text_for_tags)
 
-        # 8. Imagem Principal
         imagem_principal = photos[0] if photos else None
 
         return VehicleScrapeResult(

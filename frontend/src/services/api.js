@@ -1,4 +1,6 @@
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api';
+// Base URL dinâmica: se em dev usa localhost:8000/api, se em prod no Vercel usa caminho relativo /api
+const API_BASE_URL = import.meta.env.VITE_API_URL 
+  || (import.meta.env.DEV ? 'http://localhost:8000/api' : '/api');
 
 /**
  * Analisa a URL de um lote do Freitas Leiloeiro.

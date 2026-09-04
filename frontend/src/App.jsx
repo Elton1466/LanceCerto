@@ -4,10 +4,10 @@ import HeroInput from './components/HeroInput';
 import VehicleCard from './components/VehicleCard';
 import TacticalCalculator from './components/TacticalCalculator';
 import MetricsDisplay from './components/MetricsDisplay';
-import FipeSelectorModal from './components/FipeSelectorModal';
+import FipeBottomSheet from './components/FipeBottomSheet';
+import StickyBottomBar from './components/StickyBottomBar';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import { analyzeLotUrl, checkBackendHealth } from './services/api';
-import { ShieldCheck, Gavel, Sparkles, AlertCircle } from 'lucide-react';
 
 const DEFAULT_TACTICAL_PARAMS = {
   vendaProjetadaPerc: 85,
@@ -137,15 +137,15 @@ export default function App() {
   }, [selectedFipe, tacticalParams]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 antialiased">
+    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased font-sans pb-28 sm:pb-24">
       
-      {/* Top Navigation */}
+      {/* Top Mobile Fintech Navigation */}
       <Navbar isBackendOnline={isBackendOnline} />
 
       {/* Main Content Area */}
-      <main className="flex-1 pb-16">
+      <main className="flex-1">
         
-        {/* Hero Section with URL Input and Samples */}
+        {/* Hero Section with URL Input */}
         <HeroInput 
           url={url}
           setUrl={setUrl}
@@ -155,26 +155,29 @@ export default function App() {
         />
 
         {/* Loading Skeleton */}
-        {loading && <LoadingSkeleton />}
+        {loading && (
+          <div className="max-w-4xl mx-auto p-4">
+            <LoadingSkeleton />
+          </div>
+        )}
 
         {/* Results and Tactical Calculator Section */}
         {!loading && analysisData && (
-          <section id="results-section" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8 animate-fadeIn">
+          <section id="results-section" className="max-w-5xl mx-auto px-3 sm:px-6 py-6 space-y-6 animate-fadeIn">
             
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               
-              {/* Left Column: Scraped Vehicle Card & Photos */}
-              <div className="lg:col-span-5 space-y-6">
+              {/* Left Column: Vehicle Card & Photos */}
+              <div className="lg:col-span-5 space-y-4">
                 <VehicleCard 
                   veiculo={analysisData.veiculo} 
-                  onOpenFipeModal={() => setIsFipeModalOpen(true)}
                 />
               </div>
 
-              {/* Right Column: FIPE Valuation + Tactical Metrics + Cost Inputs */}
-              <div className="lg:col-span-7 space-y-6">
+              {/* Right Column: FIPE & Tactical Inputs */}
+              <div className="lg:col-span-7 space-y-5">
                 
-                {/* Highlight Metrics (Grand Lance Máximo + Breakdown) */}
+                {/* Financial Metrics Breakdown */}
                 <MetricsDisplay 
                   fipeItem={selectedFipe}
                   onOpenFipeModal={() => setIsFipeModalOpen(true)}
@@ -201,24 +204,31 @@ export default function App() {
 
       </main>
 
-      {/* Modal for FIPE Version Switching */}
-      <FipeSelectorModal 
+      {/* Sticky Bottom Action Bar for Real-Time Bid Highlight */}
+      {!loading && analysisData && (
+        <StickyBottomBar 
+          metrics={metrics}
+          lanceAtualLeiloeiro={analysisData?.veiculo?.lance_atual}
+        />
+      )}
+
+      {/* Vaul Bottom Sheet Drawer for FIPE Version Switching */}
+      <FipeBottomSheet 
         isOpen={isFipeModalOpen}
         onClose={() => setIsFipeModalOpen(false)}
         fipeSelecionada={selectedFipe}
         sugestoesFipe={analysisData?.sugestoes_fipe}
         onSelectFipe={(item) => setSelectedFipe(item)}
-        marcaVeiculo={analysisData?.veiculo?.marca_extraida}
       />
 
       {/* Footer */}
-      <footer className="glass-panel border-t border-slate-900 py-6 text-center text-xs text-slate-500">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p>© 2026 LanceCerto - Calculadora Tática para Leilão de Veículos (Freitas Leiloeiro).</p>
-          <div className="flex items-center space-x-4 text-slate-400">
-            <span>Tabela FIPE Oficial</span>
+      <footer className="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-8">
+        <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+          <p>© 2026 LanceCerto - Calculadora Tática para Leilão (Freitas Leiloeiro).</p>
+          <div className="flex items-center space-x-3 text-slate-600 font-medium">
+            <span>FIPE Oficial</span>
             <span>•</span>
-            <span>Algoritmo de Blindagem Financeira</span>
+            <span>Blindagem Financeira Mobile</span>
           </div>
         </div>
       </footer>

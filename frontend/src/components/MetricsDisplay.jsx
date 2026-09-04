@@ -1,8 +1,7 @@
 import React from 'react';
 import { 
-  Target, TrendingUp, AlertOctagon, CheckCircle2, 
-  HelpCircle, ArrowDownRight, Layers, ShieldCheck,
-  Zap, Info, AlertTriangle
+  Target, TrendingUp, Layers, ShieldCheck, 
+  Info, AlertTriangle
 } from 'lucide-react';
 
 export default function MetricsDisplay({
@@ -18,10 +17,7 @@ export default function MetricsDisplay({
     precoVendaEsperado,
     custosFixosTotais,
     lanceMaximo,
-    comissaoLeiloeiro,
     custoTotalAquisicao,
-    lucroReal,
-    retornoPercentual,
     isViable
   } = metrics;
 
@@ -38,64 +34,63 @@ export default function MetricsDisplay({
     : null;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       
-      {/* Fallback Manual Selection Warning Alert (If score < 80% or manual selection flagged) */}
+      {/* Manual Selection Warning Banner */}
       {needsManualSelection && (
-        <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
-          <div className="flex items-start space-x-3">
-            <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+        <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 flex flex-col xs:flex-row xs:items-center justify-between gap-3 shadow-sm">
+          <div className="flex items-start space-x-2.5">
+            <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold text-sm text-amber-100">Confirmação Manual Recomendada</p>
-              <p className="text-xs text-amber-200/90 mt-0.5">
-                O modelo raspado possui variações de acabamento/versão para este ano. Selecione a versão exata para maior precisão.
+              <p className="font-black text-xs sm:text-sm">Confirmação de Versão Recomendada</p>
+              <p className="text-[11px] text-amber-800 leading-tight">
+                Existem diferentes acabamentos para este ano. Selecione a versão exata para maior precisão.
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={onOpenFipeModal}
-            className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs tracking-tight transition-all shrink-0 shadow"
+            className="h-10 px-3.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shrink-0 shadow-sm transition-colors"
           >
-            Escolher Versão FIPE ({sugestoesCount || 0} opções)
+            Trocar Versão ({sugestoesCount || 0})
           </button>
         </div>
       )}
 
-      {/* 1. FIPE Header Card with Version Switcher */}
-      <div className="glass-panel rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* FIPE Reference Header Card */}
+      <div className="card-fintech rounded-2xl p-4 sm:p-5 flex flex-col xs:flex-row xs:items-center justify-between gap-3">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
               Referência Oficial FIPE
             </span>
             {fipeItem?.score_match ? (
-              <span className={`text-[10px] px-2 py-0.5 rounded font-mono font-bold border ${
+              <span className={`text-[10px] px-1.5 py-0.5 rounded font-mono font-bold ${
                 fipeItem.score_match >= 80 
-                  ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' 
-                  : 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+                  ? 'bg-emerald-100 text-emerald-800' 
+                  : 'bg-amber-100 text-amber-800'
               }`}>
                 {fipeItem.score_match}% match
               </span>
             ) : null}
           </div>
 
-          <h3 className="text-lg sm:text-xl font-bold text-white mt-1">
+          <h3 className="text-base sm:text-lg font-black text-slate-900 mt-1 leading-snug">
             {fipeItem?.modelo || 'Nenhum modelo FIPE selecionado'}
           </h3>
 
-          <div className="flex items-center space-x-3 text-xs text-slate-400 mt-1">
-            <span>Ano: <strong className="text-slate-200">{fipeItem?.ano_modelo || '-'}</strong></span>
+          <div className="flex items-center space-x-2 text-xs text-slate-500 mt-1">
+            <span>Ano: <strong className="text-slate-800">{fipeItem?.ano_modelo || '-'}</strong></span>
             {fipeItem?.combustivel && <span>• {fipeItem.combustivel}</span>}
-            {fipeItem?.codigo_fipe && <span>• Cód: <strong className="font-mono text-slate-300">{fipeItem.codigo_fipe}</strong></span>}
-            {fipeItem?.mes_referencia && <span className="hidden md:inline">• Mês: {fipeItem.mes_referencia}</span>}
+            {fipeItem?.codigo_fipe && <span>• Cód: <strong className="font-mono">{fipeItem.codigo_fipe}</strong></span>}
           </div>
         </div>
 
-        <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 border-t sm:border-t-0 pt-3 sm:pt-0 border-slate-800">
-          <div>
-            <span className="text-xs text-slate-400 block sm:text-right">Valor 100% FIPE</span>
-            <span className="text-xl sm:text-2xl font-black text-emerald-400 font-mono tracking-tight">
+        <div className="flex xs:flex-col items-center xs:items-end justify-between gap-2 pt-2 xs:pt-0 border-t xs:border-t-0 border-slate-200">
+          <div className="text-left xs:text-right">
+            <span className="text-[10px] text-slate-500 uppercase font-bold block">Valor 100% FIPE</span>
+            <span className="text-xl sm:text-2xl font-black text-emerald-700 font-mono tracking-tight">
               {formatBRL(fipeValue)}
             </span>
           </div>
@@ -103,80 +98,70 @@ export default function MetricsDisplay({
           <button
             type="button"
             onClick={onOpenFipeModal}
-            className="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white border border-slate-700 transition-colors flex items-center space-x-1"
+            className="h-10 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold border border-slate-300 transition-colors flex items-center space-x-1"
           >
             <span>Trocar Versão</span>
           </button>
         </div>
       </div>
 
-      {/* 2. GRAND MAX BID (LANCE MÁXIMO TETO) HERO HIGHLIGHT */}
-      <div className={`relative rounded-3xl p-6 sm:p-8 border shadow-2xl transition-all duration-300 overflow-hidden ${
-        lanceMaximo > 0
-          ? 'bg-gradient-to-br from-slate-900 via-emerald-950/40 to-slate-900 border-emerald-500/50 glow-emerald-lg'
-          : 'bg-gradient-to-br from-slate-900 via-rose-950/30 to-slate-900 border-rose-500/40'
+      {/* Grand Maximum Bid Hero Highlight */}
+      <div className={`rounded-2xl p-5 sm:p-6 border-2 transition-all ${
+        isViable
+          ? 'bg-gradient-to-br from-emerald-900 to-slate-900 text-white border-emerald-500 shadow-lg'
+          : 'bg-gradient-to-br from-rose-900 to-slate-900 text-white border-rose-500 shadow-lg'
       }`}>
-        
-        {/* Glow ambient background element */}
-        <div className="absolute -top-24 -right-24 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 space-y-4">
+        <div className="space-y-3">
           
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
-              <div className="p-2 rounded-xl bg-emerald-400 text-slate-950 font-bold">
+              <div className="p-1.5 rounded-lg bg-emerald-500 text-slate-950 font-bold">
                 <Target className="w-5 h-5" />
               </div>
-              <div>
-                <span className="text-xs uppercase tracking-widest font-extrabold text-emerald-400 block">
-                  Recomendação Estratégica
-                </span>
-                <h4 className="text-sm font-semibold text-slate-300">
-                  Lance Máximo Teto no Auditório / Online
-                </h4>
-              </div>
+              <span className="text-xs uppercase tracking-widest font-black text-emerald-300">
+                Recomendação Tática
+              </span>
             </div>
 
-            {lanceMaximo > 0 && (
-              <span className="inline-flex items-center text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 self-start sm:self-auto">
-                <ShieldCheck className="w-3.5 h-3.5 mr-1" />
-                Margem de Lucro Blindada
+            {isViable && (
+              <span className="inline-flex items-center text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                <ShieldCheck className="w-3.5 h-3.5 mr-1" /> Margem Blindada
               </span>
             )}
           </div>
 
           {/* GIGANTIC NUMBER */}
-          <div className="py-2">
-            {lanceMaximo > 0 ? (
+          <div>
+            {isViable ? (
               <div className="space-y-1">
-                <div className="text-4xl sm:text-6xl font-black text-emerald-400 font-mono tracking-tight filter drop-shadow">
+                <div className="text-3xl sm:text-5xl font-black text-emerald-400 font-mono tracking-tight">
                   {formatBRL(lanceMaximo)}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300">
-                  Não ultrapasse este valor no leilão para garantir seu lucro limpo de{' '}
+                <p className="text-xs text-slate-300">
+                  Teto seguro no leilão para garantir seu lucro limpo de{' '}
                   <strong className="text-emerald-300">{formatBRL(metrics.lucroDesejado)}</strong>.
                 </p>
               </div>
             ) : (
               <div className="space-y-1">
-                <div className="text-3xl sm:text-4xl font-bold text-rose-400 font-mono">
-                  Inviável com estes parâmetros
+                <div className="text-2xl sm:text-3xl font-black text-rose-400 font-mono">
+                  Inviável com estes custos
                 </div>
-                <p className="text-xs text-rose-300">
-                  Os custos fixos estimados superam o potencial de venda com o lucro desejado. Reduza os custos ou ajuste a margem.
+                <p className="text-xs text-rose-200">
+                  Os custos fixos estimados superam o potencial de venda. Reduza os custos ou ajuste o lucro.
                 </p>
               </div>
             )}
           </div>
 
-          {/* Compare with Current Auction Bid if available */}
+          {/* Compare with current auction bid */}
           {diffLanceAtual !== null && (
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-xs flex items-center justify-between">
-              <span className="text-slate-400">
-                Comparado ao lance atual de <strong className="text-slate-200">{formatBRL(lanceAtualLeiloeiro)}</strong>:
+            <div className="p-2.5 rounded-xl bg-black/40 border border-white/10 text-xs flex items-center justify-between">
+              <span className="text-slate-300 text-[11px]">
+                Vs. Lance Atual ({formatBRL(lanceAtualLeiloeiro)}):
               </span>
               <span className={`font-mono font-bold ${diffLanceAtual >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
-                {diffLanceAtual >= 0 ? `+ ${formatBRL(diffLanceAtual)} de margem` : `${formatBRL(diffLanceAtual)} acima do teto`}
+                {diffLanceAtual >= 0 ? `+ ${formatBRL(diffLanceAtual)} margem` : `${formatBRL(diffLanceAtual)} teto`}
               </span>
             </div>
           )}
@@ -184,61 +169,51 @@ export default function MetricsDisplay({
         </div>
       </div>
 
-      {/* 3. FINANCIAL BREAKDOWN CARDS */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      {/* Financial Breakdown Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         
         {/* Preço de Venda Esperado */}
-        <div className="glass-panel p-4 rounded-2xl border border-slate-800 space-y-1">
-          <span className="text-xs text-slate-400 flex items-center">
-            <TrendingUp className="w-3.5 h-3.5 text-emerald-400 mr-1.5" />
-            Venda Esperada ({metrics.vendaProjetadaPerc}%)
+        <div className="card-fintech p-3.5 rounded-xl space-y-0.5">
+          <span className="text-[11px] font-bold text-slate-500 flex items-center">
+            <TrendingUp className="w-3.5 h-3.5 text-emerald-600 mr-1" /> Venda ({metrics.vendaProjetadaPerc}%)
           </span>
-          <div className="text-lg sm:text-xl font-bold text-white font-mono">
+          <div className="text-base sm:text-lg font-black text-slate-900 font-mono">
             {formatBRL(precoVendaEsperado)}
           </div>
-          <span className="text-[11px] text-slate-500 block">
-            Preço de saída no mercado
-          </span>
+          <span className="text-[10px] text-slate-500 block">Preço projetado no mercado</span>
         </div>
 
         {/* Custos Fixos Totais */}
-        <div className="glass-panel p-4 rounded-2xl border border-slate-800 space-y-1">
-          <span className="text-xs text-slate-400 flex items-center">
-            <Layers className="w-3.5 h-3.5 text-amber-400 mr-1.5" />
-            Custos Fixos Totais
+        <div className="card-fintech p-3.5 rounded-xl space-y-0.5">
+          <span className="text-[11px] font-bold text-slate-500 flex items-center">
+            <Layers className="w-3.5 h-3.5 text-amber-600 mr-1" /> Custos Fixos
           </span>
-          <div className="text-lg sm:text-xl font-bold text-amber-300 font-mono">
+          <div className="text-base sm:text-lg font-black text-amber-700 font-mono">
             {formatBRL(custosFixosTotais)}
           </div>
-          <span className="text-[11px] text-slate-500 block">
-            Pátio + Guincho + Peças + Doc
-          </span>
+          <span className="text-[10px] text-slate-500 block">Pátio + Guincho + Peças + Doc</span>
         </div>
 
         {/* Custo Total de Aquisição */}
-        <div className="glass-panel p-4 rounded-2xl border border-slate-800 space-y-1">
-          <span className="text-xs text-slate-400 flex items-center">
-            <ShieldCheck className="w-3.5 h-3.5 text-teal-400 mr-1.5" />
-            Desembolso Total
+        <div className="card-fintech p-3.5 rounded-xl space-y-0.5">
+          <span className="text-[11px] font-bold text-slate-500 flex items-center">
+            <ShieldCheck className="w-3.5 h-3.5 text-teal-600 mr-1" /> Desembolso Total
           </span>
-          <div className="text-lg sm:text-xl font-bold text-teal-300 font-mono">
+          <div className="text-base sm:text-lg font-black text-slate-900 font-mono">
             {formatBRL(custoTotalAquisicao)}
           </div>
-          <span className="text-[11px] text-slate-500 block">
-            Lance + 5% Comiss. + Custos
-          </span>
+          <span className="text-[10px] text-slate-500 block">Lance + 5% Comiss. + Custos</span>
         </div>
 
       </div>
 
-      {/* 4. Formula Explanation */}
-      <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs text-slate-400 space-y-1">
-        <div className="flex items-center text-slate-300 font-semibold mb-1">
-          <Info className="w-3.5 h-3.5 text-emerald-400 mr-1.5" />
-          Fórmula Matemática Aplicada:
+      {/* Formula Explanation Card */}
+      <div className="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-600 space-y-1">
+        <div className="flex items-center text-slate-800 font-bold">
+          <Info className="w-3.5 h-3.5 text-emerald-600 mr-1" /> Fórmula Tática Aplicada:
         </div>
-        <p className="font-mono text-[11px] text-slate-300 bg-slate-950/80 p-2 rounded-lg border border-slate-800">
-          Lance Máximo = (Venda Esperada - Custos Fixos - Lucro Desejado) ÷ (1 + {metrics.taxaLeiloeiroPerc}%)
+        <p className="font-mono text-[10px] sm:text-[11px] text-slate-800 bg-white p-2 rounded-lg border border-slate-200">
+          Lance Teto = (Venda Esperada - Custos Fixos - Lucro Desejado) ÷ (1 + {metrics.taxaLeiloeiroPerc}%)
         </p>
       </div>
 

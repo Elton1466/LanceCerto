@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+# Garante resolução de imports (ex: 'from app.models import ...') no Vercel Serverless
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
@@ -6,18 +12,18 @@ from typing import Optional, List
 
 from app.models import AnalyzeRequest, VehicleScrapeResult, AnalyzeResponse, FipeItem
 from app.scraper import scrape_freitas_lot
-from app.fipe import find_fipe_matches_funnel, get_fipe_marcas, get_fipe_modelos
+from app.fipe import find_fipe_matches_funnel
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="LanceCerto API",
-    description="API de Scraping e Busca FIPE em Funil (Categoria -> Marca -> Ano -> Fuzzy) para Freitas Leiloeiro",
+    description="API de Scraping e Busca FIPE em Funil para Freitas Leiloeiro",
     version="2.0.0"
 )
 
-# Configuração de CORS para permitir acesso do frontend React
+# Configuração de CORS para permitir requisições do frontend e domínios Vercel
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -27,10 +33,11 @@ app.add_middleware(
 )
 
 @app.get("/")
+@app.get("/api")
 async def root():
     return {
         "status": "online",
-        "app": "LanceCerto API (FIPE Funnel v2)",
+        "app": "LanceCerto API (Vercel Serverless)",
         "endpoints": {
             "health": "/api/health",
             "scrape": "/api/scrape",
@@ -45,9 +52,7 @@ async def health_check():
 
 @app.post("/api/scrape", response_model=VehicleScrapeResult)
 async def scrape_vehicle(request: AnalyzeRequest):
-    """
-    Endpoint focado exclusivamente no scraping dos dados do veículo a partir da URL do Freitas.
-    """
+    """Endpoint focado exclusivamente no scraping dos dados do lote."""
     logger.info(f"Iniciando scraping para URL: {request.url}")
     try:
         data = await scrape_freitas_lot(request.url)
@@ -63,19 +68,14 @@ async def scrape_vehicle(request: AnalyzeRequest):
 async def analyze_lot(request: AnalyzeRequest):
     """
     Endpoint principal consolidado com Busca em Funil:
-    1. Scraping do lote (marca, modelo, categoria [carro/moto], ano modelo [target_year], placa, fotos).
+    1. Scraping do lote (marca, modelo, categoria, ano modelo, placa, fotos).
     2. Busca na FIPE via Funil: Categoria -> Marca ID -> Filtro Obrigatório de Ano -> Fuzzy Match.
-    3. Se o score for < 80%, retorna fipe_needs_manual_selection=True com lista de top 5 sugestões.
     """
     logger.info(f"Analisando lote com Funil FIPE: {request.url}")
     try:
-        # 1. Scraping com identificação de categoria e target_year
         vehicle = await scrape_freitas_lot(request.url)
-        
-        # Log crítico solicitado para depuração
         logger.info(f"[DEBUG SCRAPER] -> Categoria: {vehicle.categoria_veiculo} | Marca: {vehicle.marca_extraida} | Modelo: {vehicle.modelo_extraido} | Ano Alvo: {vehicle.target_year}")
 
-        # 2. Busca FIPE em Funil Estrito
         fipe_match, needs_manual, sugestoes = await find_fipe_matches_funnel(
             categoria=vehicle.categoria_veiculo,
             marca_raw=vehicle.marca_extraida,
@@ -105,7 +105,7 @@ async def search_fipe_manual(
     modelo: str = Query(..., description="Nome ou termo do modelo"),
     ano: Optional[int] = Query(None, description="Ano modelo estrito (ex: 2017)")
 ):
-    """Permite busca manual de modelos FIPE com funil para ajustes finos no frontend."""
+    """Permite busca manual de modelos FIPE para ajustes finos no frontend."""
     best, needs_manual, suggestions = await find_fipe_matches_funnel(
         categoria=categoria,
         marca_raw=marca,
@@ -119,4 +119,4 @@ async def search_fipe_manual(
     return results
 
 if __name__ == "__main__":
-    uvicorn.run("main:app", host="0.0.0.0", port=8000, reload=True)
+    uvicorn.run("app.main:app", host="0.0.0.0", port=8000, reload=True)
