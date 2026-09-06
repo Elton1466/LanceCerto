@@ -11,7 +11,7 @@ import logging
 from typing import Optional, List
 
 from app.models import AnalyzeRequest, VehicleScrapeResult, AnalyzeResponse, FipeItem
-from app.scraper import scrape_freitas_lot
+from app.scraper import process_auction_url
 from app.fipe import find_fipe_matches_funnel
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
@@ -19,8 +19,8 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI(
     title="LanceCerto API",
-    description="API de Scraping e Busca FIPE em Funil para Freitas Leiloeiro",
-    version="2.0.0"
+    description="API Multi-Leiloeiro (Freitas Leiloeiro & Milan Leilões) com Busca FIPE em Funil",
+    version="2.1.0"
 )
 
 # Configuração de CORS para permitir requisições do frontend e domínios Vercel
@@ -37,7 +37,8 @@ app.add_middleware(
 async def root():
     return {
         "status": "online",
-        "app": "LanceCerto API (Vercel Serverless)",
+        "app": "LanceCerto API Multi-Leiloeiro (Vercel Serverless)",
+        "leiloeiros_suportados": ["Freitas Leiloeiro", "Milan Leilões"],
         "endpoints": {
             "health": "/api/health",
             "scrape": "/api/scrape",
@@ -52,10 +53,12 @@ async def health_check():
 
 @app.post("/api/scrape", response_model=VehicleScrapeResult)
 async def scrape_vehicle(request: AnalyzeRequest):
-    """Endpoint focado exclusivamente no scraping dos dados do lote."""
+    """
+    Endpoint de scraping com Roteamento Multi-Leiloeiro.
+    """
     logger.info(f"Iniciando scraping para URL: {request.url}")
     try:
-        data = await scrape_freitas_lot(request.url)
+        data = await process_auction_url(request.url)
         return data
     except ValueError as e:
         logger.warning(f"Erro de validação ao raspar URL {request.url}: {e}")
@@ -67,13 +70,13 @@ async def scrape_vehicle(request: AnalyzeRequest):
 @app.post("/api/analyze", response_model=AnalyzeResponse)
 async def analyze_lot(request: AnalyzeRequest):
     """
-    Endpoint principal consolidado com Busca em Funil:
-    1. Scraping do lote (marca, modelo, categoria, ano modelo, placa, fotos).
+    Endpoint principal consolidado com Roteador Multi-Leiloeiro + Busca FIPE em Funil:
+    1. Roteamento e Scraping do lote (Freitas ou Milan).
     2. Busca na FIPE via Funil: Categoria -> Marca ID -> Filtro Obrigatório de Ano -> Fuzzy Match.
     """
     logger.info(f"Analisando lote com Funil FIPE: {request.url}")
     try:
-        vehicle = await scrape_freitas_lot(request.url)
+        vehicle = await process_auction_url(request.url)
         logger.info(f"[DEBUG SCRAPER] -> Categoria: {vehicle.categoria_veiculo} | Marca: {vehicle.marca_extraida} | Modelo: {vehicle.modelo_extraido} | Ano Alvo: {vehicle.target_year}")
 
         fipe_match, needs_manual, sugestoes = await find_fipe_matches_funnel(

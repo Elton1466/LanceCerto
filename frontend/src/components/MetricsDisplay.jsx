@@ -18,6 +18,7 @@ export default function MetricsDisplay({
     custosFixosTotais,
     lanceMaximo,
     custoTotalAquisicao,
+    lucroAbsoluto,
     isViable
   } = metrics;
 
@@ -139,7 +140,7 @@ export default function MetricsDisplay({
                 </div>
                 <p className="text-xs text-slate-300">
                   Teto seguro no leilão para garantir seu lucro limpo de{' '}
-                  <strong className="text-emerald-300">{formatBRL(metrics.lucroDesejado)}</strong>.
+                  <strong className="text-emerald-300">{formatBRL(lucroAbsoluto)}</strong>.
                 </p>
               </div>
             ) : (
@@ -213,7 +214,7 @@ export default function MetricsDisplay({
           <Info className="w-3.5 h-3.5 text-emerald-600 mr-1" /> Fórmula Tática Aplicada:
         </div>
         <p className="font-mono text-[10px] sm:text-[11px] text-slate-800 bg-white p-2 rounded-lg border border-slate-200">
-          Lance Teto = (Venda Esperada - Custos Fixos - Lucro Desejado) ÷ (1 + {metrics.taxaLeiloeiroPerc}%)
+          Lance Teto = (Venda Esperada - Custos Fixos - Lucro Desejado) ÷ 1.05
         </p>
       </div>
 

@@ -20,6 +20,9 @@ HEADERS = {
     "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
 }
 
+# =============================================================================
+# SCRAPER FREITAS LEILOEIRO
+# =============================================================================
 async def fetch_lot_photos(client: httpx.AsyncClient, leilao_id: str, lote_numero: str) -> List[str]:
     """Busca as fotos de alta resolução da galeria do lote no Freitas (timeout rápido de 4s)."""
     photos_url = f"https://www.freitasleiloeiro.com.br/Leiloes/ListarFotosLote?leilaoId={leilao_id}&loteNumero={lote_numero}"
@@ -35,13 +38,12 @@ async def fetch_lot_photos(client: httpx.AsyncClient, leilao_id: str, lote_numer
                         imgs.append(src)
             return imgs
     except Exception as e:
-        print(f"Aviso ao buscar fotos do lote: {e}")
+        print(f"Aviso ao buscar fotos do lote Freitas: {e}")
     return []
 
 async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
     """
     Realiza o scraping completo de um lote do Freitas Leiloeiro.
-    Otimizado para Vercel Serverless (timeout total rápido < 5s).
     """
     leilao_id, lote_numero = parse_freitas_url(url)
     if not leilao_id or not lote_numero:
@@ -63,7 +65,6 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
         h1_text = h1_el.get_text(strip=True) if h1_el else ""
         title_text = soup.title.get_text(strip=True) if soup.title else ""
 
-        # Variáveis principais a serem extraídas
         marca_raw: Optional[str] = None
         modelo_raw: Optional[str] = None
         ano_fab: Optional[int] = None
@@ -194,4 +195,195 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
             tags_condicao=tags,
             imagem_principal=imagem_principal,
             fotos=photos
+        )
+
+# =============================================================================
+# SCRAPER MILAN LEILÕES (milanleiloes.com.br)
+# =============================================================================
+def fetch_milan_html_raw(url: str) -> str:
+    """
+    Busca o HTML renderizado do lote no Milan Leilões contornando a proteção Cloudflare Turnstile via DrissionPage em display virtual.
+    """
+    import sys
+    import subprocess
+    import os
+
+    script = f'''
+from DrissionPage import ChromiumPage, ChromiumOptions
+import os, time, sys, re
+
+co = ChromiumOptions()
+chrome_path = os.path.expanduser("~/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome")
+if os.path.exists(chrome_path):
+    co.set_browser_path(chrome_path)
+co.headless(False)
+co.set_argument("--no-sandbox")
+co.set_argument("--disable-gpu")
+page = ChromiumPage(co)
+try:
+    page.get("{url}")
+    for i in range(18):
+        title = page.title or ""
+        html = page.html or ""
+        if "Um momento" not in title and "Just a moment" not in title:
+            if re.search(r'\\b(?:19|20)\\d{{2}}/(?:19|20)?\\d{{2}}\\b', html) or "Lote " in html:
+                break
+        time.sleep(1)
+    sys.stdout.write(page.html)
+finally:
+    try:
+        page.quit()
+    except Exception:
+        pass
+'''
+    cmd = ['xvfb-run', '-a', sys.executable, '-c', script]
+    try:
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=35)
+        return proc.stdout
+    except Exception as e:
+        print(f"Erro ao buscar HTML do Milan via DrissionPage/xvfb: {e}")
+        return ""
+
+async def scrape_milan_lot(url: str) -> VehicleScrapeResult:
+    """
+    Realiza o scraping completo de um lote do Milan Leilões (milanleiloes.com.br).
+    """
+    import asyncio
+    from urllib.parse import unquote
+
+    html = await asyncio.to_thread(fetch_milan_html_raw, url)
+    if not html or "Um momento" in html or "Just a moment" in html:
+        raise ValueError("Não foi possível ultrapassar a verificação de segurança do Milan Leilões.")
+
+    soup = BeautifulSoup(html, "html.parser")
+
+    # 1. Título e Linha do Veículo
+    vehicle_line = ""
+    for h1 in soup.find_all("h1"):
+        txt = h1.get_text(strip=True)
+        if not any(k in txt.lower() for k in ["milan", "leilão", "leilao", "voltar"]) and len(txt) > 5:
+            vehicle_line = txt
+            break
+
+    if not vehicle_line:
+        for h in soup.find_all(["h2", "h3", "div", "p"]):
+            txt = h.get_text(strip=True)
+            if re.search(r'\b(ANO\s*\d{4}/\d{4}|\d{4}/\d{4})\b', txt) and len(txt) < 120:
+                vehicle_line = txt
+                break
+
+    if not vehicle_line:
+        vehicle_line = soup.title.get_text(strip=True) if soup.title else "Lote Milan Leilões"
+
+    # Título limpo para extração de marca/modelo
+    clean_title = re.sub(r'\bANO\s*\d{4}(?:/\d{4})?\b', '', vehicle_line, flags=re.IGNORECASE).strip()
+    clean_title = re.sub(r'\b\d{4}/\d{4}\b', '', clean_title).strip()
+
+    marca_raw, modelo_raw = parse_vehicle_title(clean_title)
+    ano_fab, ano_mod = extract_years(vehicle_line)
+    if not ano_mod and not ano_fab:
+        ano_fab, ano_mod = extract_years(html)
+
+    target_year = ano_mod or ano_fab
+
+    # 2. Galeria de Fotos
+    photos: List[str] = []
+    for img in soup.find_all("img"):
+        src = img.get("src") or img.get("data-src") or ""
+        if "_next/image?url=" in src:
+            match = re.search(r'url=([^&]+)', src)
+            if match:
+                real_url = unquote(match.group(1))
+                if "veiculos" in real_url and real_url not in photos:
+                    photos.append(real_url)
+        elif "cloudflarestorage.com" in src or "veiculos" in src:
+            if src not in photos and not src.endswith(".svg") and not src.endswith(".gif"):
+                photos.append(src)
+
+    imagem_principal = photos[0] if photos else None
+
+    # 3. Especificações (Placa, Combustível, Cor)
+    placa = None
+    combustivel = None
+    cor = None
+
+    spec_match = re.search(r'Final Placa\s*([0-9A-Z]+)', html, re.IGNORECASE)
+    if spec_match:
+        placa = f"Final Placa {spec_match.group(1)}"
+
+    if "DIESEL" in vehicle_line.upper():
+        combustivel = "DIESEL"
+    elif "FLEX" in vehicle_line.upper():
+        combustivel = "FLEX"
+    elif "GASOLINA" in vehicle_line.upper():
+        combustivel = "GASOLINA"
+
+    # 4. Lance Atual
+    lance_atual = None
+    lance_match = re.search(r'(?:LANCE ATUAL|Maior Lance|Valor Inicial)[^\d]*R\$\s*([\d\.,]+)', html, re.IGNORECASE)
+    if lance_match:
+        val_str = lance_match.group(1).strip()
+        if val_str and val_str != "---":
+            lance_atual = normalize_currency(val_str)
+
+    # 5. Comitente
+    comitente = None
+    comitente_match = re.search(r'\((J\.SAFRA|SAFRA|BANCO[^\)]+)\)', html, re.IGNORECASE)
+    if comitente_match:
+        comitente = comitente_match.group(1).strip()
+    else:
+        comit_img = soup.find("img", src=re.compile(r'imgComitentes', re.I))
+        if comit_img:
+            comit_src = comit_img.get("src") or ""
+            if "safra" in comit_src.lower():
+                comitente = "BANCO SAFRA"
+
+    # 6. Número do Lote
+    lote_match = re.search(r'[?&]lote=(\d+)', url, re.IGNORECASE) or re.search(r'/lote/(\d+)', url, re.IGNORECASE)
+    lote_numero = lote_match.group(1) if lote_match else "N/A"
+
+    categoria = detect_vehicle_category(vehicle_line, vehicle_line, vehicle_line, marca_raw, modelo_raw)
+    tags = extract_condition_tags(html)
+
+    return VehicleScrapeResult(
+        url=url,
+        leilao_id="milan",
+        lote_numero=lote_numero,
+        titulo_bruto=vehicle_line,
+        categoria_veiculo=categoria,
+        marca_extraida=marca_raw,
+        modelo_extraido=modelo_raw,
+        ano_fabricacao=ano_fab,
+        ano_modelo=ano_mod,
+        target_year=target_year,
+        placa=placa,
+        combustivel=combustivel,
+        cor=cor,
+        lance_atual=lance_atual,
+        lance_atual_formatado=format_currency_brl(lance_atual) if lance_atual else None,
+        local_leilao="Milan Leilões - SP",
+        comitente=comitente,
+        observacoes=None,
+        tags_condicao=tags,
+        imagem_principal=imagem_principal,
+        fotos=photos
+    )
+
+# =============================================================================
+# ROTEADOR DE SCRAPING (DISPATCHER PATTERN MULTI-LEILOEIRO)
+# =============================================================================
+async def process_auction_url(url: str) -> VehicleScrapeResult:
+    """
+    Roteador Principal de Scraping (Dispatcher Pattern):
+    Identifica a plataforma leiloeira a partir da URL e chama o scraper dedicado.
+    """
+    url_lower = url.lower()
+
+    if "freitasleiloeiro.com.br" in url_lower:
+        return await scrape_freitas_lot(url)
+    elif "milanleiloes.com.br" in url_lower:
+        return await scrape_milan_lot(url)
+    else:
+        raise ValueError(
+            "Leiloeiro ainda não suportado. Atualmente oferecemos suporte ao Freitas Leiloeiro e Milan Leilões."
         )

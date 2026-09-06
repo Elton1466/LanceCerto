@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   Calculator, Percent, DollarSign, Truck, Wrench, FileText, 
-  TrendingUp, RefreshCw, Layers, Plus, Minus
+  TrendingUp, RefreshCw, Plus, Minus, Layers
 } from 'lucide-react';
 
 export default function TacticalCalculator({
@@ -29,17 +29,42 @@ export default function TacticalCalculator({
     });
   };
 
+  const setLucroTipo = (tipo) => {
+    setTacticalParams(prev => ({
+      ...prev,
+      lucroTipo: tipo
+    }));
+  };
+
+  // Cálculo ilustrativo do lucro em R$ quando em % da FIPE
+  const lucroCalculadoFipe = fipeValue && tacticalParams.lucroTipo === 'percentual'
+    ? fipeValue * ((Number(tacticalParams.lucroPercFipe) || 0) / 100)
+    : 0;
+
+  const formatBRL = (val) => {
+    return (val || 0).toLocaleString('pt-BR', {
+      style: 'currency',
+      currency: 'BRL',
+      minimumFractionDigits: 2
+    });
+  };
+
   return (
     <div className="card-fintech rounded-2xl p-4 sm:p-5 space-y-5">
       
-      {/* Title & Reset */}
+      {/* Title, Fixed Commission Badge & Reset */}
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <div className="flex items-center space-x-2">
           <div className="p-2 rounded-xl bg-emerald-100 text-emerald-700">
             <Calculator className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="text-base font-black text-slate-900">Calculadora Tática de Custos</h3>
+            <div className="flex items-center space-x-2">
+              <h3 className="text-base font-black text-slate-900">Calculadora Tática de Custos</h3>
+              <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300">
+                Comissão Fixa 5%
+              </span>
+            </div>
             <p className="text-xs text-slate-500">Ajuste premissas financeiras com toques simples</p>
           </div>
         </div>
@@ -48,7 +73,7 @@ export default function TacticalCalculator({
           type="button"
           onClick={onResetDefaults}
           title="Restaurar padrões"
-          className="h-10 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 transition-colors flex items-center space-x-1"
+          className="h-10 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold border border-slate-300 transition-colors flex items-center space-x-1 shrink-0"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span className="hidden xs:inline">Padrões</span>
@@ -59,7 +84,7 @@ export default function TacticalCalculator({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         
         {/* 1. Venda Projetada (% FIPE) */}
-        <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
+        <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2 col-span-1 md:col-span-2">
           <div className="flex justify-between items-center text-xs">
             <label className="font-bold text-slate-800 flex items-center">
               <Percent className="w-3.5 h-3.5 text-emerald-600 mr-1" />
@@ -70,7 +95,6 @@ export default function TacticalCalculator({
             </span>
           </div>
 
-          {/* Stepper with Large Buttons */}
           <div className="flex items-center space-x-2">
             <button
               type="button"
@@ -98,52 +122,10 @@ export default function TacticalCalculator({
               <Plus className="w-5 h-5" />
             </button>
           </div>
-          <p className="text-[11px] text-slate-500">Geralmente 80% a 90% para revenda rápida</p>
+          <p className="text-[11px] text-slate-500">Geralmente 80% a 90% para revenda rápida no mercado</p>
         </div>
 
-        {/* 2. Taxa do Leiloeiro (%) */}
-        <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2">
-          <div className="flex justify-between items-center text-xs">
-            <label className="font-bold text-slate-800 flex items-center">
-              <Layers className="w-3.5 h-3.5 text-emerald-600 mr-1" />
-              Comissão do Leiloeiro (%)
-            </label>
-            <span className="font-mono font-black text-emerald-700 text-sm">
-              {tacticalParams.taxaLeiloeiroPerc}%
-            </span>
-          </div>
-
-          <div className="flex items-center space-x-2">
-            <button
-              type="button"
-              onClick={() => handleStep('taxaLeiloeiroPerc', -1, 0)}
-              className="w-12 h-12 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 flex items-center justify-center text-slate-800 font-bold active:scale-95 transition-all shadow-xs"
-            >
-              <Minus className="w-5 h-5" />
-            </button>
-
-            <input
-              type="range"
-              min="0"
-              max="15"
-              step="0.5"
-              value={tacticalParams.taxaLeiloeiroPerc}
-              onChange={(e) => handleChange('taxaLeiloeiroPerc', e.target.value)}
-              className="w-full accent-emerald-600 cursor-pointer h-2 bg-slate-200 rounded-lg"
-            />
-
-            <button
-              type="button"
-              onClick={() => handleStep('taxaLeiloeiroPerc', 1, 0)}
-              className="w-12 h-12 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 flex items-center justify-center text-slate-800 font-bold active:scale-95 transition-all shadow-xs"
-            >
-              <Plus className="w-5 h-5" />
-            </button>
-          </div>
-          <p className="text-[11px] text-slate-500">Comissão legal padrão de 5% no Brasil</p>
-        </div>
-
-        {/* 3. Taxa Administrativa / Pátio (R$) */}
+        {/* 2. Taxa Administrativa / Pátio (R$) */}
         <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
           <label className="font-bold text-slate-800 text-xs flex items-center justify-between">
             <span className="flex items-center">
@@ -178,10 +160,10 @@ export default function TacticalCalculator({
               <Plus className="w-5 h-5" />
             </button>
           </div>
-          <p className="text-[11px] text-slate-500">Taxa de pátio prevista no edital do leilão</p>
+          <p className="text-[11px] text-slate-500">Taxa de pátio prevista no edital</p>
         </div>
 
-        {/* 4. Guincho / Deslocamento (R$) */}
+        {/* 3. Guincho / Deslocamento (R$) */}
         <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
           <label className="font-bold text-slate-800 text-xs flex items-center justify-between">
             <span className="flex items-center">
@@ -219,7 +201,7 @@ export default function TacticalCalculator({
           <p className="text-[11px] text-slate-500">Custo de frete/reboque do pátio</p>
         </div>
 
-        {/* 5. Mecânica / Funilaria (R$) */}
+        {/* 4. Mecânica / Funilaria (R$) */}
         <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
           <label className="font-bold text-slate-800 text-xs flex items-center justify-between">
             <span className="flex items-center">
@@ -257,7 +239,7 @@ export default function TacticalCalculator({
           <p className="text-[11px] text-slate-500">Estimativa para reparos e consertos</p>
         </div>
 
-        {/* 6. Documentação / Débitos (R$) */}
+        {/* 5. Documentação / Débitos (R$) */}
         <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1.5">
           <label className="font-bold text-slate-800 text-xs flex items-center justify-between">
             <span className="flex items-center">
@@ -297,43 +279,121 @@ export default function TacticalCalculator({
 
       </div>
 
-      {/* 7. Lucro Líquido Desejado (Grand Highlight Card) */}
-      <div className="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-500 space-y-2">
-        <div className="flex justify-between items-center">
+      {/* 6. Lucro Líquido Desejado (Com Alternância R$ Fixo vs % FIPE) */}
+      <div className="p-4 rounded-xl bg-emerald-50 border-2 border-emerald-500 space-y-3">
+        
+        {/* Toggle Modalidade Tabs */}
+        <div className="flex items-center justify-between flex-wrap gap-2">
           <label className="font-black text-sm text-emerald-900 flex items-center">
             <TrendingUp className="w-4 h-4 text-emerald-700 mr-1.5" />
-            Lucro Líquido Desejado (R$)
+            Lucro Líquido Desejado
           </label>
-          <span className="text-[11px] text-emerald-800 font-bold">Sua margem limpa</span>
-        </div>
-        
-        <div className="flex items-center space-x-2">
-          <button
-            type="button"
-            onClick={() => handleStep('lucroDesejado', -500, 0)}
-            className="w-12 h-12 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-center text-emerald-900 font-bold shrink-0 active:scale-95 transition-all shadow-xs"
-          >
-            <Minus className="w-5 h-5" />
-          </button>
-          <div className="relative w-full">
-            <span className="absolute left-3 top-3 text-sm text-emerald-700 font-mono font-black">R$</span>
-            <input
-              type="number"
-              step="500"
-              value={tacticalParams.lucroDesejado}
-              onChange={(e) => handleChange('lucroDesejado', e.target.value)}
-              placeholder="0,00"
-              className="w-full h-12 bg-white border border-emerald-400 rounded-xl pl-10 pr-3 text-base font-mono font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
-            />
+
+          <div className="flex items-center bg-white p-1 rounded-xl border border-emerald-300 shadow-xs">
+            <button
+              type="button"
+              onClick={() => setLucroTipo('absoluto')}
+              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all min-h-[36px] ${
+                tacticalParams.lucroTipo === 'absoluto'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-emerald-900'
+              }`}
+            >
+              R$ Fixo
+            </button>
+            <button
+              type="button"
+              onClick={() => setLucroTipo('percentual')}
+              className={`px-3 py-1 rounded-lg text-xs font-bold transition-all min-h-[36px] ${
+                tacticalParams.lucroTipo === 'percentual'
+                  ? 'bg-emerald-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-emerald-900'
+              }`}
+            >
+              % da FIPE
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => handleStep('lucroDesejado', 500, 0)}
-            className="w-12 h-12 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-center text-emerald-900 font-bold shrink-0 active:scale-95 transition-all shadow-xs"
-          >
-            <Plus className="w-5 h-5" />
-          </button>
         </div>
+
+        {/* Input Modalidade 1: R$ Fixo */}
+        {tacticalParams.lucroTipo === 'absoluto' ? (
+          <div className="space-y-1">
+            <div className="flex items-center space-x-2">
+              <button
+                type="button"
+                onClick={() => handleStep('lucroDesejado', -500, 0)}
+                className="w-12 h-12 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-center text-emerald-900 font-bold shrink-0 active:scale-95 transition-all shadow-xs"
+              >
+                <Minus className="w-5 h-5" />
+              </button>
+              <div className="relative w-full">
+                <span className="absolute left-3 top-3 text-sm text-emerald-700 font-mono font-black">R$</span>
+                <input
+                  type="number"
+                  step="500"
+                  value={tacticalParams.lucroDesejado}
+                  onChange={(e) => handleChange('lucroDesejado', e.target.value)}
+                  placeholder="0,00"
+                  className="w-full h-12 bg-white border border-emerald-400 rounded-xl pl-10 pr-3 text-base font-mono font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => handleStep('lucroDesejado', 500, 0)}
+                className="w-12 h-12 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-center text-emerald-900 font-bold shrink-0 active:scale-95 transition-all shadow-xs"
+              >
+                <Plus className="w-5 h-5" />
+              </button>
+            </div>
+            <p className="text-[11px] text-emerald-800 font-medium">Margem fixa definida em Reais</p>
+          </div>
+        ) : (
+          /* Input Modalidade 2: % da FIPE */
+          <div className="space-y-2">
+            <div className="flex items-center space-x-2">
+              <button
+                type="button"
+                onClick={() => handleStep('lucroPercFipe', -1, 0)}
+                className="w-12 h-12 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-center text-emerald-900 font-bold shrink-0 active:scale-95 transition-all shadow-xs"
+              >
+                <Minus className="w-5 h-5" />
+              </button>
+
+              <div className="relative w-full">
+                <input
+                  type="number"
+                  step="1"
+                  min="0"
+                  max="50"
+                  value={tacticalParams.lucroPercFipe}
+                  onChange={(e) => handleChange('lucroPercFipe', e.target.value)}
+                  placeholder="10"
+                  className="w-full h-12 bg-white border border-emerald-400 rounded-xl pr-9 pl-4 text-base font-mono font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-600 text-right"
+                />
+                <span className="absolute right-3 top-3 text-sm text-emerald-700 font-mono font-black">%</span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => handleStep('lucroPercFipe', 1, 0)}
+                className="w-12 h-12 rounded-xl bg-white border border-emerald-300 hover:bg-emerald-100 flex items-center justify-center text-emerald-900 font-bold shrink-0 active:scale-95 transition-all shadow-xs"
+              >
+                <Plus className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Conversão em Tempo Real do % da FIPE para R$ */}
+            <div className="p-2.5 rounded-lg bg-white/80 border border-emerald-200 text-xs flex items-center justify-between">
+              <span className="text-slate-600 font-medium">
+                {tacticalParams.lucroPercFipe}% de {formatBRL(fipeValue)}:
+              </span>
+              <span className="font-mono font-black text-emerald-800 text-sm">
+                = {formatBRL(lucroCalculadoFipe)}
+              </span>
+            </div>
+          </div>
+        )}
+
       </div>
 
     </div>

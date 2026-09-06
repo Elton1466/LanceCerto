@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Car, Calendar, Fuel, Palette, MapPin, 
-  Building2, ChevronDown, ChevronUp, AlertTriangle, FileText
+  Building2, ChevronDown, ChevronUp, AlertTriangle, FileText, Gavel
 } from 'lucide-react';
 
 export default function VehicleCard({ veiculo }) {
@@ -36,17 +36,17 @@ export default function VehicleCard({ veiculo }) {
             {veiculo.marca_extraida || ''} <span className="text-emerald-700">{veiculo.modelo_extraido || veiculo.titulo_bruto}</span>
           </h2>
         </div>
+      </div>
 
-        {veiculo.lance_atual_formatado && (
-          <div className="text-right shrink-0 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
-            <span className="text-[10px] text-amber-800 uppercase font-bold block">
-              Lance Inicial / Atual
-            </span>
-            <span className="text-sm font-black text-amber-900 font-mono">
-              {veiculo.lance_atual_formatado}
-            </span>
-          </div>
-        )}
+      {/* Lance Atual Highlight Banner */}
+      <div className="p-3 rounded-xl bg-amber-50 border border-amber-300 flex items-center justify-between shadow-xs">
+        <span className="text-xs font-bold text-amber-900 flex items-center">
+          <Gavel className="w-4 h-4 text-amber-600 mr-1.5 shrink-0" />
+          Lance Atual no Leiloeiro:
+        </span>
+        <span className="text-base font-black text-amber-950 font-mono">
+          {veiculo.lance_atual_formatado || 'A definir'}
+        </span>
       </div>
 
       {/* Main Image 16:9 aspect ratio */}

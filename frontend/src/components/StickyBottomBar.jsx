@@ -1,8 +1,8 @@
 import React from 'react';
-import { Target, AlertTriangle, ShieldCheck } from 'lucide-react';
+import { Target } from 'lucide-react';
 
 export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
-  const { lanceMaximo, isViable, lucroDesejado } = metrics;
+  const { lanceMaximo, isViable, lucroAbsoluto } = metrics;
 
   const formatBRL = (val) => {
     return (val || 0).toLocaleString('pt-BR', {
@@ -32,7 +32,7 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
               </span>
               {isViable ? (
                 <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold hidden xs:inline">
-                  Lucro R$ {(lucroDesejado || 0).toLocaleString('pt-BR')}
+                  Lucro {formatBRL(lucroAbsoluto)}
                 </span>
               ) : (
                 <span className="text-[9px] px-1.5 py-0.2 rounded bg-rose-100 text-rose-800 font-bold">
@@ -41,7 +41,7 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
               )}
             </div>
             <p className="text-[11px] text-slate-600 font-medium hidden sm:block">
-              Teto seguro para o leilão
+              Teto seguro para o leilão (5% comissão)
             </p>
           </div>
         </div>

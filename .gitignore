@@ -61,3 +61,6 @@ dist/
 *.log
 tmp/
 scratch/
+.vercel
+milan_sample.html
+milan_user_data/
