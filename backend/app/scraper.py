@@ -1,7 +1,7 @@
 import re
-import httpx
 from bs4 import BeautifulSoup
 from typing import Optional, List, Dict, Any
+from curl_cffi.requests import AsyncSession
 
 from app.models import VehicleScrapeResult
 from app.utils import (
@@ -15,7 +15,7 @@ from app.utils import (
 )
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 LanceCerto/2.0",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36",
     "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
     "Accept-Language": "pt-BR,pt;q=0.9,en-US;q=0.8,en;q=0.7",
 }
@@ -23,7 +23,7 @@ HEADERS = {
 # =============================================================================
 # SCRAPER FREITAS LEILOEIRO
 # =============================================================================
-async def fetch_lot_photos(client: httpx.AsyncClient, leilao_id: str, lote_numero: str) -> List[str]:
+async def fetch_lot_photos(client: AsyncSession, leilao_id: str, lote_numero: str) -> List[str]:
     """Busca as fotos de alta resolução da galeria do lote no Freitas (timeout rápido de 4s)."""
     photos_url = f"https://www.freitasleiloeiro.com.br/Leiloes/ListarFotosLote?leilaoId={leilao_id}&loteNumero={lote_numero}"
     try:
@@ -49,8 +49,12 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
     if not leilao_id or not lote_numero:
         raise ValueError("URL inválida do Freitas Leiloeiro. Não foi possível identificar leilaoId e loteNumero.")
 
-    async with httpx.AsyncClient(follow_redirects=True, verify=False) as client:
-        resp = await client.get(url, headers=HEADERS, timeout=5.0)
+    async with AsyncSession(impersonate="chrome110", timeout=15.0) as client:
+        try:
+            resp = await client.get(url, headers=HEADERS)
+        except Exception as e:
+            raise ValueError(f"Falha ao conectar com o Freitas Leiloeiro: {str(e)}")
+
         if resp.status_code != 200:
             raise ValueError(f"Não foi possível acessar a página do lote. Código HTTP: {resp.status_code}")
 
@@ -200,60 +204,25 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
 # =============================================================================
 # SCRAPER MILAN LEILÕES (milanleiloes.com.br)
 # =============================================================================
-def fetch_milan_html_raw(url: str) -> str:
-    """
-    Busca o HTML renderizado do lote no Milan Leilões contornando a proteção Cloudflare Turnstile via DrissionPage em display virtual.
-    """
-    import sys
-    import subprocess
-    import os
-
-    script = f'''
-from DrissionPage import ChromiumPage, ChromiumOptions
-import os, time, sys, re
-
-co = ChromiumOptions()
-chrome_path = os.path.expanduser("~/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome")
-if os.path.exists(chrome_path):
-    co.set_browser_path(chrome_path)
-co.headless(False)
-co.set_argument("--no-sandbox")
-co.set_argument("--disable-gpu")
-page = ChromiumPage(co)
-try:
-    page.get("{url}")
-    for i in range(18):
-        title = page.title or ""
-        html = page.html or ""
-        if "Um momento" not in title and "Just a moment" not in title:
-            if re.search(r'\\b(?:19|20)\\d{{2}}/(?:19|20)?\\d{{2}}\\b', html) or "Lote " in html:
-                break
-        time.sleep(1)
-    sys.stdout.write(page.html)
-finally:
-    try:
-        page.quit()
-    except Exception:
-        pass
-'''
-    cmd = ['xvfb-run', '-a', sys.executable, '-c', script]
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=35)
-        return proc.stdout
-    except Exception as e:
-        print(f"Erro ao buscar HTML do Milan via DrissionPage/xvfb: {e}")
-        return ""
-
 async def scrape_milan_lot(url: str) -> VehicleScrapeResult:
     """
-    Realiza o scraping completo de um lote do Milan Leilões (milanleiloes.com.br).
+    Realiza o scraping completo de um lote do Milan Leilões utilizando curl_cffi AsyncSession (impersonate chrome110).
     """
-    import asyncio
     from urllib.parse import unquote
 
-    html = await asyncio.to_thread(fetch_milan_html_raw, url)
-    if not html or "Um momento" in html or "Just a moment" in html:
-        raise ValueError("Não foi possível ultrapassar a verificação de segurança do Milan Leilões.")
+    async with AsyncSession(impersonate="chrome110", timeout=15.0) as client:
+        try:
+            resp = await client.get(url, headers=HEADERS)
+        except Exception as e:
+            raise ValueError(f"Falha de conexão com o Milan Leilões: {str(e)}")
+
+        if resp.status_code == 403 or "Just a moment" in resp.text or "Um momento" in resp.text:
+            raise ValueError("A barreira de segurança (Cloudflare/WAF) do Milan Leilões impediu a leitura direta do lote.")
+        
+        if resp.status_code != 200:
+            raise ValueError(f"Não foi possível acessar a página do lote no Milan Leilões. Código HTTP: {resp.status_code}")
+
+        html = resp.text
 
     soup = BeautifulSoup(html, "html.parser")
 
@@ -387,3 +356,4 @@ async def process_auction_url(url: str) -> VehicleScrapeResult:
         raise ValueError(
             "Leiloeiro ainda não suportado. Atualmente oferecemos suporte ao Freitas Leiloeiro e Milan Leilões."
         )
+
