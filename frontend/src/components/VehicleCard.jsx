@@ -51,7 +51,7 @@ export default function VehicleCard({ veiculo }) {
           <Gavel className={`w-4 h-4 mr-2 shrink-0 ${hasRealLance ? 'text-[#1c69d4] dark:text-[#60a5fa]' : 'text-muted dark:text-[#a1a1aa]'}`} strokeWidth={1.5} />
           Lance Atual no Leiloeiro:
         </span>
-        <span className={`text-sm sm:text-base font-mono ${
+        <span className={`text-sm sm:text-base font-mono tabular-nums ${
           hasRealLance ? 'font-bold text-[#1c69d4] dark:text-[#60a5fa] text-base' : 'font-medium text-muted dark:text-[#a1a1aa]'
         }`}>
           {veiculo.lance_atual_formatado || 'A definir'}
@@ -75,7 +75,7 @@ export default function VehicleCard({ veiculo }) {
           )}
 
           {veiculo.fotos && veiculo.fotos.length > 1 && (
-            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-[#1a2129]/90 text-[11px] font-mono text-white">
+            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-[#1a2129]/90 text-[11px] font-mono tabular-nums text-white">
               {selectedPhotoIndex + 1} / {veiculo.fotos.length}
             </div>
           )}
@@ -89,7 +89,7 @@ export default function VehicleCard({ veiculo }) {
                 key={idx}
                 type="button"
                 onClick={() => setSelectedPhotoIndex(idx)}
-                className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 border transition-all min-h-[40px] ${
+                className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 border transition-all min-h-[40px] active:scale-95 ${
                   selectedPhotoIndex === idx 
                     ? 'border-[#1c69d4] dark:border-[#60a5fa] border-2' 
                     : 'border-transparent opacity-60'
@@ -138,7 +138,7 @@ export default function VehicleCard({ veiculo }) {
           <span className="text-[10px] text-muted dark:text-[#a1a1aa] uppercase font-bold tracking-[1px] flex items-center">
             <Calendar className="w-3.5 h-3.5 text-[#222832] dark:text-[#f4f4f5] mr-1" strokeWidth={1.5} /> Fab / Mod
           </span>
-          <span className="text-xs sm:text-sm font-bold text-text-main dark:text-[#f4f4f5] font-mono mt-0.5 block">
+          <span className="text-xs sm:text-sm font-bold text-text-main dark:text-[#f4f4f5] font-mono tabular-nums mt-0.5 block">
             {veiculo.ano_fabricacao || '-'}/{veiculo.ano_modelo || '-'}
           </span>
         </div>

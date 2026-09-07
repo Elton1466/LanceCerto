@@ -163,11 +163,7 @@ export default function App() {
           />
 
           {/* Loading Skeleton */}
-          {loading && (
-            <div className="max-w-4xl mx-auto p-4">
-              <LoadingSkeleton />
-            </div>
-          )}
+          {loading && <LoadingSkeleton />}
 
           {/* Results and Tactical Calculator Section */}
           {!loading && analysisData && (

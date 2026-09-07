@@ -43,7 +43,7 @@ export default function MetricsDisplay({
           <button
             type="button"
             onClick={onOpenFipeModal}
-            className="h-10 px-4 rounded-xl bg-[#1c69d4] hover:bg-[#0653b6] text-white font-bold text-xs uppercase tracking-[0.5px] shrink-0 transition-colors"
+            className="h-10 px-4 rounded-xl bg-[#1c69d4] hover:bg-[#0653b6] text-white font-bold text-xs uppercase tracking-[0.5px] shrink-0 active:scale-95 transition-all duration-200"
           >
             Trocar Versão ({sugestoesCount || 0})
           </button>
@@ -62,7 +62,7 @@ export default function MetricsDisplay({
           </h3>
 
           <div className="flex items-center space-x-2 text-xs text-muted dark:text-[#a1a1aa] mt-1 font-light">
-            <span>Ano: <strong className="text-text-main dark:text-[#f4f4f5] font-bold">{fipeItem?.ano_modelo || '-'}</strong></span>
+            <span>Ano: <strong className="text-text-main dark:text-[#f4f4f5] font-bold tabular-nums">{fipeItem?.ano_modelo || '-'}</strong></span>
             {fipeItem?.combustivel && <span>• {fipeItem.combustivel}</span>}
           </div>
         </div>
@@ -70,7 +70,7 @@ export default function MetricsDisplay({
         <div className="flex xs:flex-col items-center xs:items-end justify-between gap-2 pt-2 xs:pt-0 border-t xs:border-t-0 border-slate-100 dark:border-[#262e38]">
           <div className="text-left xs:text-right">
             <span className="text-[10px] text-muted dark:text-[#a1a1aa] uppercase font-bold tracking-[1px] block">Valor 100% FIPE</span>
-            <span className="text-xl sm:text-2xl font-bold text-[#1c69d4] dark:text-[#60a5fa] font-mono tracking-tight">
+            <span className="text-xl sm:text-2xl font-bold text-[#1c69d4] dark:text-[#60a5fa] font-mono tracking-tight tabular-nums">
               {formatBRL(fipeValue)}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function MetricsDisplay({
           <button
             type="button"
             onClick={onOpenFipeModal}
-            className="h-10 px-4 rounded-xl bg-surface-soft dark:bg-[#222832] hover:bg-[#ebebeb] dark:hover:bg-[#2c3440] text-text-main dark:text-[#f4f4f5] text-xs font-bold uppercase tracking-[0.5px] border border-slate-200 dark:border-[#262e38] transition-colors flex items-center space-x-1"
+            className="h-10 px-4 rounded-xl bg-surface-soft dark:bg-[#222832] hover:bg-[#ebebeb] dark:hover:bg-[#2c3440] text-text-main dark:text-[#f4f4f5] text-xs font-bold uppercase tracking-[0.5px] border border-slate-200 dark:border-[#262e38] active:scale-95 transition-all duration-200 flex items-center space-x-1"
           >
             <span>Trocar Versão</span>
           </button>
@@ -93,7 +93,7 @@ export default function MetricsDisplay({
           <span className="text-[11px] font-bold text-muted dark:text-[#a1a1aa] uppercase tracking-[1px] flex items-center">
             <TrendingUp className="w-3.5 h-3.5 text-[#22c55e] mr-1.5" strokeWidth={1.5} /> Venda ({metrics.vendaProjetadaPerc}%)
           </span>
-          <div className="text-base sm:text-lg font-bold text-text-main dark:text-[#f4f4f5] font-mono">
+          <div className="text-base sm:text-lg font-bold text-text-main dark:text-[#f4f4f5] font-mono tabular-nums">
             {formatBRL(precoVendaEsperado)}
           </div>
           <span className="text-[10px] text-muted dark:text-[#a1a1aa] block font-light">Preço projetado no mercado</span>
@@ -104,7 +104,7 @@ export default function MetricsDisplay({
           <span className="text-[11px] font-bold text-muted dark:text-[#a1a1aa] uppercase tracking-[1px] flex items-center">
             <Layers className="w-3.5 h-3.5 text-[#f59e0b] mr-1.5" strokeWidth={1.5} /> Custos Fixos
           </span>
-          <div className="text-base sm:text-lg font-bold text-[#b45309] dark:text-[#fbbf24] font-mono">
+          <div className="text-base sm:text-lg font-bold text-[#b45309] dark:text-[#fbbf24] font-mono tabular-nums">
             {formatBRL(custosFixosTotais)}
           </div>
           <span className="text-[10px] text-muted dark:text-[#a1a1aa] block font-light">Pátio + Guincho + Peças + Doc</span>
@@ -115,7 +115,7 @@ export default function MetricsDisplay({
           <span className="text-[11px] font-bold text-muted dark:text-[#a1a1aa] uppercase tracking-[1px] flex items-center">
             <ShieldCheck className="w-3.5 h-3.5 text-[#1c69d4] dark:text-[#60a5fa] mr-1.5" strokeWidth={1.5} /> Desembolso Total
           </span>
-          <div className="text-base sm:text-lg font-bold text-text-main dark:text-[#f4f4f5] font-mono">
+          <div className="text-base sm:text-lg font-bold text-text-main dark:text-[#f4f4f5] font-mono tabular-nums">
             {formatBRL(custoTotalAquisicao)}
           </div>
           <span className="text-[10px] text-muted dark:text-[#a1a1aa] block font-light">Lance + 5% Comiss. + Custos</span>

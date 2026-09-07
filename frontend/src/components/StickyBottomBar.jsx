@@ -17,12 +17,12 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
     : null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#1a2129] border-t border-[#262e38] px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))]">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#222832]/90 dark:bg-[#12161c]/90 backdrop-blur-md border-t border-slate-200/50 dark:border-white/10 px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] transition-colors duration-300">
       <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
         
         {/* Left Info: Label & Status */}
         <div className="flex items-center space-x-3">
-          <div className={`p-2.5 rounded-none shrink-0 ${isViable ? 'bg-[#1c69d4] text-white' : 'bg-[#dc2626] text-white'}`}>
+          <div className={`p-2.5 rounded-xl shrink-0 ${isViable ? 'bg-[#1c69d4] text-white' : 'bg-[#dc2626] text-white'}`}>
             <Target className="w-5 h-5 font-bold" strokeWidth={1.5} />
           </div>
           <div>
@@ -31,16 +31,16 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
                 Lance Máximo Recomendado
               </span>
               {isViable ? (
-                <span className="text-[10px] uppercase px-2 py-0.5 rounded-none bg-[#1c69d4]/20 text-[#1c69d4] font-bold hidden xs:inline border border-[#1c69d4]/40 tracking-[0.5px]">
+                <span className="text-[10px] uppercase px-2 py-0.5 rounded-lg bg-[#1c69d4]/20 text-[#60a5fa] font-bold hidden xs:inline border border-[#1c69d4]/40 tracking-[0.5px] tabular-nums">
                   Lucro {formatBRL(lucroAbsoluto)}
                 </span>
               ) : (
-                <span className="text-[10px] uppercase px-2 py-0.5 rounded-none bg-[#dc2626]/20 text-[#dc2626] font-bold border border-[#dc2626]/40 tracking-[0.5px]">
+                <span className="text-[10px] uppercase px-2 py-0.5 rounded-lg bg-[#dc2626]/20 text-[#ef4444] font-bold border border-[#dc2626]/40 tracking-[0.5px]">
                   Inviável
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-[#bbbbbb] font-light hidden sm:block">
+            <p className="text-[11px] text-[#a1a1aa] font-light hidden sm:block">
               Teto limite calculado com comissão de 5% e custos fixos
             </p>
           </div>
@@ -50,21 +50,21 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
         <div className="text-right">
           {isViable ? (
             <div>
-              <div className="text-2xl sm:text-3xl font-bold text-white font-mono tracking-tight leading-none">
+              <div className="text-2xl sm:text-3xl font-bold text-white font-mono tabular-nums tracking-tight leading-none">
                 {formatBRL(lanceMaximo)}
               </div>
               {diffLanceAtual !== null && (
-                <div className={`text-[11px] sm:text-xs font-bold mt-1 uppercase tracking-[0.5px] ${diffLanceAtual >= 0 ? 'text-[#22c55e]' : 'text-[#dc2626]'}`}>
+                <div className={`text-[11px] sm:text-xs font-bold mt-1 uppercase tracking-[0.5px] tabular-nums ${diffLanceAtual >= 0 ? 'text-[#22c55e]' : 'text-[#ef4444]'}`}>
                   {diffLanceAtual >= 0 ? `Margem: +${formatBRL(diffLanceAtual)}` : `Excede por ${formatBRL(Math.abs(diffLanceAtual))}`}
                 </div>
               )}
             </div>
           ) : (
             <div className="text-right">
-              <span className="text-xl sm:text-2xl font-bold text-[#dc2626] block leading-tight font-mono">
+              <span className="text-xl sm:text-2xl font-bold text-[#ef4444] block leading-tight font-mono tabular-nums tracking-tight">
                 R$ 0,00
               </span>
-              <span className="text-[10px] text-[#bbbbbb] font-light block">
+              <span className="text-[10px] text-[#a1a1aa] font-light block">
                 Ajuste as premissas
               </span>
             </div>

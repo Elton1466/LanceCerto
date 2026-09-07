@@ -57,7 +57,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
               type="button"
               onClick={handlePaste}
               title="Colar da área de transferência"
-              className="absolute right-2 p-2 text-[#6b6b6b] hover:text-[#262626] hover:bg-[#ebebeb] rounded-lg transition-colors"
+              className="absolute right-2 p-2 text-[#6b6b6b] hover:text-[#262626] hover:bg-[#ebebeb] rounded-lg active:scale-95 transition-transform duration-200"
             >
               <Clipboard className="w-4 h-4" strokeWidth={1.5} />
             </button>
@@ -67,7 +67,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
           <button
             type="submit"
             disabled={loading || !url.trim()}
-            className={`w-full h-12 rounded-xl font-bold text-sm uppercase tracking-[0.5px] flex items-center justify-center space-x-2 transition-all ${
+            className={`w-full h-12 rounded-xl font-bold text-sm uppercase tracking-[0.5px] flex items-center justify-center space-x-2 active:scale-95 transition-all duration-200 ${
               loading || !url.trim()
                 ? 'bg-[#d6d6d6] text-[#6b6b6b] cursor-not-allowed'
                 : 'bg-[#1c69d4] hover:bg-[#0653b6] text-white active:bg-[#0653b6]'
