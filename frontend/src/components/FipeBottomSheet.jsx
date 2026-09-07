@@ -29,7 +29,7 @@ export default function FipeBottomSheet({
           <div className="px-5 pb-3 border-b border-[#e6e6e6] flex items-center justify-between shrink-0">
             <div className="flex items-center space-x-3">
               <div className="p-2 rounded-none bg-[#1c69d4] text-white">
-                <ShieldCheck className="w-5 h-5" />
+                <ShieldCheck className="w-5 h-5 text-white" strokeWidth={1.5} />
               </div>
               <div>
                 <Drawer.Title className="text-base font-bold text-[#262626] uppercase tracking-[0.5px]">
@@ -45,7 +45,7 @@ export default function FipeBottomSheet({
               onClick={onClose}
               className="p-2 rounded-none text-[#6b6b6b] hover:text-[#262626] hover:bg-[#fafafa]"
             >
-              <X className="w-5 h-5" />
+              <X className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
           </div>
 
@@ -53,7 +53,7 @@ export default function FipeBottomSheet({
           <div className="p-4 overflow-y-auto space-y-2.5 flex-1">
             {allOptions.length === 0 ? (
               <div className="text-center py-10 text-[#6b6b6b]">
-                <AlertCircle className="w-8 h-8 text-[#9a9a9a] mx-auto mb-2" />
+                <AlertCircle className="w-8 h-8 text-[#9a9a9a] mx-auto mb-2" strokeWidth={1.5} />
                 <p className="text-sm font-light">Nenhuma outra sugestão de FIPE disponível.</p>
               </div>
             ) : (
@@ -98,7 +98,7 @@ export default function FipeBottomSheet({
                       </span>
                       {isSelected ? (
                         <span className="inline-flex items-center text-[11px] font-bold text-[#1c69d4] uppercase tracking-[0.5px] mt-0.5">
-                          <Check className="w-3.5 h-3.5 mr-0.5" /> Atual
+                          <Check className="w-3.5 h-3.5 mr-0.5" strokeWidth={1.5} /> Atual
                         </span>
                       ) : (
                         <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[0.5px]">

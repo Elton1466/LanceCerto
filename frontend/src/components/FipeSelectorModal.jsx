@@ -24,7 +24,7 @@ export default function FipeSelectorModal({
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
           <div className="flex items-center space-x-2.5">
             <div className="p-2 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-              <ShieldCheck className="w-5 h-5" />
+              <ShieldCheck className="w-5 h-5" strokeWidth={1.5} />
             </div>
             <div>
               <h3 className="text-lg font-bold text-white">Versões da Tabela FIPE</h3>
@@ -35,7 +35,7 @@ export default function FipeSelectorModal({
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" strokeWidth={1.5} />
           </button>
         </div>
 
@@ -43,7 +43,7 @@ export default function FipeSelectorModal({
         <div className="space-y-3 overflow-y-auto pr-1 flex-1">
           {allOptions.length === 0 ? (
             <div className="text-center py-8 text-slate-400">
-              <AlertCircle className="w-8 h-8 text-slate-500 mx-auto mb-2" />
+              <AlertCircle className="w-8 h-8 text-slate-500 mx-auto mb-2" strokeWidth={1.5} />
               <p className="text-sm">Nenhuma outra sugestão FIPE disponível para esta marca.</p>
             </div>
           ) : (
@@ -84,7 +84,7 @@ export default function FipeSelectorModal({
                     </span>
                     {isSelected ? (
                       <span className="inline-flex items-center text-xs font-semibold text-emerald-400 mt-1">
-                        <Check className="w-3.5 h-3.5 mr-1" /> Selecionado
+                        <Check className="w-3.5 h-3.5 mr-1" strokeWidth={1.5} /> Selecionado
                       </span>
                     ) : (
                       <span className="text-xs text-slate-400 hover:text-emerald-300 mt-1 block">

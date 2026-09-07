@@ -23,7 +23,7 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
         {/* Left Info: Label & Status */}
         <div className="flex items-center space-x-3">
           <div className={`p-2.5 rounded-none shrink-0 ${isViable ? 'bg-[#1c69d4] text-white' : 'bg-[#dc2626] text-white'}`}>
-            <Target className="w-5 h-5 font-bold" />
+            <Target className="w-5 h-5 font-bold" strokeWidth={1.5} />
           </div>
           <div>
             <div className="flex items-center space-x-2">

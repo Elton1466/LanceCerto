@@ -56,7 +56,7 @@ export default function TacticalCalculator({
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <div className="flex items-center space-x-3">
           <div className="p-2 rounded-xl bg-[#222832] text-white">
-            <Calculator className="w-5 h-5" />
+            <Calculator className="w-5 h-5 text-white" strokeWidth={1.5} />
           </div>
           <div>
             <div className="flex items-center space-x-2">
@@ -75,7 +75,7 @@ export default function TacticalCalculator({
           title="Restaurar padrões"
           className="h-10 px-3 rounded-xl bg-[#fafafa] hover:bg-[#ebebeb] text-[#262626] text-xs font-bold uppercase tracking-[0.5px] border border-slate-200 transition-colors flex items-center space-x-1 shrink-0"
         >
-          <RefreshCw className="w-3.5 h-3.5" />
+          <RefreshCw className="w-3.5 h-3.5 text-[#222832]" strokeWidth={1.5} />
           <span className="hidden xs:inline">Padrões</span>
         </button>
       </div>
@@ -87,7 +87,7 @@ export default function TacticalCalculator({
         <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-2 col-span-1 md:col-span-2">
           <div className="flex justify-between items-center text-xs">
             <label className="font-bold text-[#262626] uppercase tracking-[0.5px] flex items-center">
-              <Percent className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
+              <Percent className="w-3.5 h-3.5 text-[#222832] mr-1.5" strokeWidth={1.5} />
               Venda Projetada (% FIPE)
             </label>
             <span className="font-mono font-bold text-[#222832] text-sm">
@@ -101,7 +101,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('vendaProjetadaPerc', -5, 10)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold active:scale-95 transition-all shadow-xs"
             >
-              <Minus className="w-5 h-5" />
+              <Minus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
 
             {/* Range Input Slider with primary #222832 accent color */}
@@ -120,7 +120,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('vendaProjetadaPerc', 5, 10)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold active:scale-95 transition-all shadow-xs"
             >
-              <Plus className="w-5 h-5" />
+              <Plus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
           </div>
           <p className="text-[11px] text-[#6b6b6b] font-light">Geralmente 80% a 90% para revenda rápida no mercado</p>
@@ -130,7 +130,7 @@ export default function TacticalCalculator({
         <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-1.5">
           <label className="font-bold text-[#262626] text-xs uppercase tracking-[0.5px] flex items-center justify-between">
             <span className="flex items-center">
-              <DollarSign className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
+              <DollarSign className="w-3.5 h-3.5 text-[#222832] mr-1.5" strokeWidth={1.5} />
               Taxa Admin / Pátio
             </span>
           </label>
@@ -140,7 +140,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('taxaAdministrativa', -100, 0)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
-              <Minus className="w-5 h-5" />
+              <Minus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
             <div className="relative w-full">
               <span className="absolute left-3 top-3 text-xs text-[#9a9a9a] font-mono font-bold">R$</span>
@@ -158,7 +158,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('taxaAdministrativa', 100, 0)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
-              <Plus className="w-5 h-5" />
+              <Plus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
           </div>
           <p className="text-[11px] text-[#6b6b6b] font-light">Taxa de pátio prevista no edital</p>
@@ -168,7 +168,7 @@ export default function TacticalCalculator({
         <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-1.5">
           <label className="font-bold text-[#262626] text-xs uppercase tracking-[0.5px] flex items-center justify-between">
             <span className="flex items-center">
-              <Truck className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
+              <Truck className="w-3.5 h-3.5 text-[#222832] mr-1.5" strokeWidth={1.5} />
               Guincho / Transporte
             </span>
           </label>
@@ -178,7 +178,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('guincho', -100, 0)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
-              <Minus className="w-5 h-5" />
+              <Minus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
             <div className="relative w-full">
               <span className="absolute left-3 top-3 text-xs text-[#9a9a9a] font-mono font-bold">R$</span>
@@ -196,7 +196,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('guincho', 100, 0)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
-              <Plus className="w-5 h-5" />
+              <Plus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
           </div>
           <p className="text-[11px] text-[#6b6b6b] font-light">Custo de frete/reboque do pátio</p>
@@ -206,7 +206,7 @@ export default function TacticalCalculator({
         <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-1.5">
           <label className="font-bold text-[#262626] text-xs uppercase tracking-[0.5px] flex items-center justify-between">
             <span className="flex items-center">
-              <Wrench className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
+              <Wrench className="w-3.5 h-3.5 text-[#222832] mr-1.5" strokeWidth={1.5} />
               Mecânica / Funilaria
             </span>
           </label>
@@ -216,7 +216,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('mecanica', -500, 0)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
-              <Minus className="w-5 h-5" />
+              <Minus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
             <div className="relative w-full">
               <span className="absolute left-3 top-3 text-xs text-[#9a9a9a] font-mono font-bold">R$</span>
@@ -234,7 +234,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('mecanica', 500, 0)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
-              <Plus className="w-5 h-5" />
+              <Plus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
           </div>
           <p className="text-[11px] text-[#6b6b6b] font-light">Estimativa para reparos e consertos</p>
@@ -244,7 +244,7 @@ export default function TacticalCalculator({
         <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-1.5">
           <label className="font-bold text-[#262626] text-xs uppercase tracking-[0.5px] flex items-center justify-between">
             <span className="flex items-center">
-              <FileText className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
+              <FileText className="w-3.5 h-3.5 text-[#222832] mr-1.5" strokeWidth={1.5} />
               Documentação / Débitos
             </span>
           </label>
@@ -254,7 +254,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('documentacao', -200, 0)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
-              <Minus className="w-5 h-5" />
+              <Minus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
             <div className="relative w-full">
               <span className="absolute left-3 top-3 text-xs text-[#9a9a9a] font-mono font-bold">R$</span>
@@ -272,7 +272,7 @@ export default function TacticalCalculator({
               onClick={() => handleStep('documentacao', 200, 0)}
               className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
-              <Plus className="w-5 h-5" />
+              <Plus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
             </button>
           </div>
           <p className="text-[11px] text-[#6b6b6b] font-light">DETRAN, vistorias, multas e transferência</p>
@@ -286,7 +286,7 @@ export default function TacticalCalculator({
         {/* Toggle Modalidade Tabs */}
         <div className="flex items-center justify-between flex-wrap gap-2">
           <label className="font-bold text-sm text-[#262626] uppercase tracking-[0.5px] flex items-center">
-            <TrendingUp className="w-4 h-4 text-[#222832] mr-1.5" />
+            <TrendingUp className="w-4 h-4 text-[#22c55e] mr-1.5" strokeWidth={1.5} />
             Lucro Líquido Desejado
           </label>
 
@@ -325,7 +325,7 @@ export default function TacticalCalculator({
                 onClick={() => handleStep('lucroDesejado', -500, 0)}
                 className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#222832] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
               >
-                <Minus className="w-5 h-5" />
+                <Minus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
               </button>
               <div className="relative w-full">
                 <span className="absolute left-3 top-3 text-sm text-[#222832] font-mono font-bold">R$</span>
@@ -343,7 +343,7 @@ export default function TacticalCalculator({
                 onClick={() => handleStep('lucroDesejado', 500, 0)}
                 className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#222832] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
               </button>
             </div>
             <p className="text-[11px] text-[#6b6b6b] font-light">Margem fixa definida em Reais</p>
@@ -357,7 +357,7 @@ export default function TacticalCalculator({
                 onClick={() => handleStep('lucroPercFipe', -1, 0)}
                 className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#222832] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
               >
-                <Minus className="w-5 h-5" />
+                <Minus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
               </button>
 
               <div className="relative w-full">
@@ -379,7 +379,7 @@ export default function TacticalCalculator({
                 onClick={() => handleStep('lucroPercFipe', 1, 0)}
                 className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#222832] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
               >
-                <Plus className="w-5 h-5" />
+                <Plus className="w-5 h-5 text-[#222832]" strokeWidth={1.5} />
               </button>
             </div>
 

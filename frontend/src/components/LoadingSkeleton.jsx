@@ -7,7 +7,7 @@ export default function LoadingSkeleton() {
       
       {/* Loading Status Indicator */}
       <div className="flex items-center justify-center space-x-3 mb-8 p-4 rounded-none bg-[#1a2129] border border-[#1c69d4] max-w-md mx-auto">
-        <Loader2 className="w-5 h-5 text-[#1c69d4] animate-spin" />
+        <Loader2 className="w-5 h-5 text-[#1c69d4] animate-spin" strokeWidth={1.5} />
         <span className="text-xs font-bold uppercase tracking-[0.5px] text-white">
           Extraindo Lote & Consultando FIPE...
         </span>
@@ -20,7 +20,7 @@ export default function LoadingSkeleton() {
           <div className="bg-white rounded-none p-6 border border-[#e6e6e6] space-y-4">
             {/* Image Placeholder */}
             <div className="w-full h-64 bg-[#fafafa] border border-[#e6e6e6] rounded-none flex items-center justify-center text-[#9a9a9a]">
-              <Car className="w-12 h-12 animate-pulse text-[#cccccc]" />
+              <Car className="w-12 h-12 animate-pulse text-[#222832]" strokeWidth={1.5} />
             </div>
             {/* Title Placeholder */}
             <div className="h-7 bg-[#ebebeb] rounded-none w-3/4"></div>

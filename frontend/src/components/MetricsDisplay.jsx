@@ -32,7 +32,7 @@ export default function MetricsDisplay({
       {needsManualSelection && (
         <div className="p-4 rounded-xl bg-[#f59e0b]/10 text-[#262626] flex flex-col xs:flex-row xs:items-center justify-between gap-3 shadow-[0_16px_20px_0_rgba(0,0,0,0.04)]">
           <div className="flex items-start space-x-3">
-            <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
+            <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
               <p className="font-bold text-xs sm:text-sm uppercase tracking-[0.5px]">Confirmação de Versão Recomendada</p>
               <p className="text-[11px] text-[#6b6b6b] font-light leading-tight mt-0.5">
@@ -91,7 +91,7 @@ export default function MetricsDisplay({
         {/* Preço de Venda Esperado */}
         <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
           <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
-            <TrendingUp className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" /> Venda ({metrics.vendaProjetadaPerc}%)
+            <TrendingUp className="w-3.5 h-3.5 text-[#22c55e] mr-1.5" strokeWidth={1.5} /> Venda ({metrics.vendaProjetadaPerc}%)
           </span>
           <div className="text-base sm:text-lg font-bold text-[#262626] font-mono">
             {formatBRL(precoVendaEsperado)}
@@ -102,7 +102,7 @@ export default function MetricsDisplay({
         {/* Custos Fixos Totais */}
         <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
           <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
-            <Layers className="w-3.5 h-3.5 text-[#f59e0b] mr-1.5" /> Custos Fixos
+            <Layers className="w-3.5 h-3.5 text-[#f59e0b] mr-1.5" strokeWidth={1.5} /> Custos Fixos
           </span>
           <div className="text-base sm:text-lg font-bold text-[#b45309] font-mono">
             {formatBRL(custosFixosTotais)}
@@ -113,7 +113,7 @@ export default function MetricsDisplay({
         {/* Custo Total de Aquisição */}
         <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
           <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" /> Desembolso Total
+            <ShieldCheck className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" strokeWidth={1.5} /> Desembolso Total
           </span>
           <div className="text-base sm:text-lg font-bold text-[#262626] font-mono">
             {formatBRL(custoTotalAquisicao)}

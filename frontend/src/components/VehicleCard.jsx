@@ -48,7 +48,7 @@ export default function VehicleCard({ veiculo }) {
         <span className={`text-xs font-bold uppercase tracking-[0.5px] flex items-center shrink-0 ${
           hasRealLance ? 'text-[#1c69d4]' : 'text-[#6b6b6b]'
         }`}>
-          <Gavel className={`w-4 h-4 mr-2 shrink-0 ${hasRealLance ? 'text-[#1c69d4]' : 'text-[#6b6b6b]'}`} />
+          <Gavel className={`w-4 h-4 mr-2 shrink-0 ${hasRealLance ? 'text-[#1c69d4]' : 'text-[#6b6b6b]'}`} strokeWidth={1.5} />
           Lance Atual no Leiloeiro:
         </span>
         <span className={`text-sm sm:text-base font-mono ${
@@ -69,7 +69,7 @@ export default function VehicleCard({ veiculo }) {
             />
           ) : (
             <div className="w-full h-full flex flex-col items-center justify-center text-[#9a9a9a]">
-              <Car className="w-12 h-12 mb-1 text-[#cccccc]" />
+              <Car className="w-12 h-12 mb-1 text-[#222832]" strokeWidth={1.5} />
               <span className="text-xs font-light">Sem foto disponível</span>
             </div>
           )}
@@ -106,7 +106,7 @@ export default function VehicleCard({ veiculo }) {
       {hasTags && (
         <div className="space-y-2">
           <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1.5px] flex items-center">
-            <AlertTriangle className="w-3.5 h-3.5 text-[#f59e0b] mr-1.5" />
+            <AlertTriangle className="w-3.5 h-3.5 text-[#f59e0b] mr-1.5" strokeWidth={1.5} />
             Condição & Observações Táticas:
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -136,7 +136,7 @@ export default function VehicleCard({ veiculo }) {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
         <div className="bg-[#fafafa] p-3 rounded-xl">
           <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
-            <Calendar className="w-3 h-3 text-[#9a9a9a] mr-1" /> Fab / Mod
+            <Calendar className="w-3.5 h-3.5 text-[#222832] mr-1" strokeWidth={1.5} /> Fab / Mod
           </span>
           <span className="text-xs sm:text-sm font-bold text-[#262626] font-mono mt-0.5 block">
             {veiculo.ano_fabricacao || '-'}/{veiculo.ano_modelo || '-'}
@@ -145,7 +145,7 @@ export default function VehicleCard({ veiculo }) {
 
         <div className="bg-[#fafafa] p-3 rounded-xl">
           <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
-            <FileText className="w-3 h-3 text-[#9a9a9a] mr-1" /> Placa
+            <FileText className="w-3.5 h-3.5 text-[#222832] mr-1" strokeWidth={1.5} /> Placa
           </span>
           <span className="text-xs sm:text-sm font-bold text-[#262626] font-mono truncate block mt-0.5">
             {veiculo.placa || 'Sem placa'}
@@ -154,7 +154,7 @@ export default function VehicleCard({ veiculo }) {
 
         <div className="bg-[#fafafa] p-3 rounded-xl">
           <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
-            <Fuel className="w-3 h-3 text-[#9a9a9a] mr-1" /> Combustível
+            <Fuel className="w-3.5 h-3.5 text-[#222832] mr-1" strokeWidth={1.5} /> Combustível
           </span>
           <span className="text-xs sm:text-sm font-bold text-[#262626] truncate block mt-0.5">
             {veiculo.combustivel || 'Flex'}
@@ -163,7 +163,7 @@ export default function VehicleCard({ veiculo }) {
 
         <div className="bg-[#fafafa] p-3 rounded-xl">
           <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
-            <Palette className="w-3 h-3 text-[#9a9a9a] mr-1" /> Cor
+            <Palette className="w-3.5 h-3.5 text-[#222832] mr-1" strokeWidth={1.5} /> Cor
           </span>
           <span className="text-xs sm:text-sm font-bold text-[#262626] truncate block mt-0.5">
             {veiculo.cor || '-'}
@@ -176,13 +176,13 @@ export default function VehicleCard({ veiculo }) {
         <div className="text-xs text-[#6b6b6b] space-y-1.5 pt-3 border-t border-slate-100 font-light">
           {veiculo.local_leilao && (
             <p className="flex items-center">
-              <MapPin className="w-3.5 h-3.5 text-[#9a9a9a] mr-1.5 shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-[#222832] mr-1.5 shrink-0" strokeWidth={1.5} />
               <span>{veiculo.local_leilao}</span>
             </p>
           )}
           {veiculo.comitente && (
             <p className="flex items-center">
-              <Building2 className="w-3.5 h-3.5 text-[#9a9a9a] mr-1.5 shrink-0" />
+              <Building2 className="w-3.5 h-3.5 text-[#222832] mr-1.5 shrink-0" strokeWidth={1.5} />
               <span>Comitente: <strong className="text-[#262626] font-bold">{veiculo.comitente}</strong></span>
             </p>
           )}
@@ -198,7 +198,7 @@ export default function VehicleCard({ veiculo }) {
             className="w-full min-h-[44px] flex items-center justify-between text-xs font-bold uppercase tracking-[0.5px] text-[#262626] hover:text-[#1c69d4] transition-colors"
           >
             <span>Observações e edital do leiloeiro</span>
-            {showObs ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            {showObs ? <ChevronUp className="w-4 h-4 text-[#222832]" strokeWidth={1.5} /> : <ChevronDown className="w-4 h-4 text-[#222832]" strokeWidth={1.5} />}
           </button>
           
           {showObs && (

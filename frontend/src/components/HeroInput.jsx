@@ -40,7 +40,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="relative flex items-center">
             <div className="absolute left-3.5 text-[#6b6b6b] pointer-events-none">
-              <LinkIcon className="w-5 h-5 text-[#6b6b6b]" />
+              <LinkIcon className="w-5 h-5 text-[#6b6b6b]" strokeWidth={1.5} />
             </div>
 
             <input
@@ -59,7 +59,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
               title="Colar da área de transferência"
               className="absolute right-2 p-2 text-[#6b6b6b] hover:text-[#262626] hover:bg-[#ebebeb] rounded-lg transition-colors"
             >
-              <Clipboard className="w-4 h-4" />
+              <Clipboard className="w-4 h-4" strokeWidth={1.5} />
             </button>
           </div>
 
@@ -75,13 +75,13 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
           >
             {loading ? (
               <>
-                <Loader2 className="w-5 h-5 animate-spin" />
+                <Loader2 className="w-5 h-5 animate-spin" strokeWidth={1.5} />
                 <span>Processando Extração & FIPE...</span>
               </>
             ) : (
               <>
                 <span>Analisar Lote Agora</span>
-                <ArrowRight className="w-5 h-5" />
+                <ArrowRight className="w-5 h-5" strokeWidth={1.5} />
               </>
             )}
           </button>
@@ -90,7 +90,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
         {/* Error Alert */}
         {error && (
           <div className="p-4 rounded-xl bg-[#dc2626]/10 border border-[#dc2626]/40 text-white text-xs flex items-start space-x-3">
-            <AlertCircle className="w-5 h-5 text-[#dc2626] shrink-0 mt-0.5" />
+            <AlertCircle className="w-5 h-5 text-[#dc2626] shrink-0 mt-0.5" strokeWidth={1.5} />
             <div>
               <p className="font-bold uppercase tracking-[0.5px] text-[#dc2626]">Erro na Extração do Lote</p>
               <p className="text-[#bbbbbb] font-light mt-1 leading-relaxed">{error}</p>

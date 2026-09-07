@@ -9,7 +9,7 @@ export default function Navbar() {
         {/* Brand / Logo */}
         <div className="flex items-center space-x-3">
           <div className="w-9 h-9 rounded-xl bg-[#222832] border border-[#262e38] flex items-center justify-center text-white font-bold">
-            <Gavel className="w-5 h-5 text-white" />
+            <Gavel className="w-5 h-5 text-white" strokeWidth={1.5} />
           </div>
           <div>
             <span className="font-bold text-lg tracking-[0.5px] uppercase text-white block leading-none">
