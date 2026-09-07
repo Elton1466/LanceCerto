@@ -166,9 +166,40 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
         target_year = ano_mod or ano_fab
 
         lance_atual = None
-        lance_match = re.search(r'(?:Maior lance|Lance atual|Lance inicial|Valor inicial)[^R$]*R\$\s*([\d\.,]+)', html, re.IGNORECASE)
-        if lance_match:
-            lance_atual = normalize_currency(lance_match.group(1))
+        try:
+            # 1. Busca direcionada via BeautifulSoup em elementos HTML
+            bid_pattern = re.compile(r'Maior lance|Lance [aA]tual|Lance [iI]nicial|Valor [iI]nicial|Lance:', re.IGNORECASE)
+            for el in soup.find_all(["div", "span", "p", "td", "b", "strong", "h4", "h5"]):
+                text = el.get_text(strip=True)
+                if bid_pattern.search(text):
+                    # Procura no próprio elemento ou container pai
+                    container = el.parent if el.parent else el
+                    container_text = container.get_text(" ", strip=True)
+                    val_match = re.search(r'R\$\s*([\d\.,]+)', container_text)
+                    if val_match:
+                        parsed = normalize_currency(val_match.group(1))
+                        if parsed is not None:
+                            lance_atual = parsed
+                            break
+
+            # 2. Regex fallback no HTML bruto caso BeautifulSoup não encontre
+            if lance_atual is None:
+                lance_match = re.search(
+                    r'(?:Maior lance|Lance\s*atual|Lance\s*inicial|Valor\s*inicial|Lance:)[^R$]*R\$\s*([\d\.,]+)',
+                    html,
+                    re.IGNORECASE
+                )
+                if lance_match:
+                    lance_atual = normalize_currency(lance_match.group(1))
+
+            # 3. Fallback amplo no texto corrido da página
+            if lance_atual is None:
+                soup_text = soup.get_text(" ", strip=True)
+                broad_match = re.search(r'(?:lance|valor)[^\d]*R\$\s*([\d\.,]+)', soup_text, re.IGNORECASE)
+                if broad_match:
+                    lance_atual = normalize_currency(broad_match.group(1))
+        except Exception:
+            lance_atual = None
 
         local_leilao = None
         loc_match = re.search(r'Local do leil[aã]o:\s*([^<\n\r]+)', html, re.IGNORECASE)
