@@ -191,18 +191,18 @@ export default function VehicleCard({ veiculo }) {
 
       {/* Auctioneer Observations Accordion */}
       {veiculo.observacoes && (
-        <div className="border-t border-slate-100 pt-2">
+        <div className="border-t border-slate-100 dark:border-[#262e38] pt-2">
           <button
             type="button"
             onClick={() => setShowObs(!showObs)}
-            className="w-full min-h-[44px] flex items-center justify-between text-xs font-bold uppercase tracking-[0.5px] text-[#262626] hover:text-[#1c69d4] transition-colors"
+            className="w-full min-h-[44px] flex items-center justify-between text-xs font-bold uppercase tracking-[0.5px] text-[#262626] dark:text-[#f4f4f5] hover:text-[#1c69d4] dark:hover:text-[#60a5fa] transition-colors"
           >
             <span>Observações e edital do leiloeiro</span>
-            {showObs ? <ChevronUp className="w-4 h-4 text-[#222832]" strokeWidth={1.5} /> : <ChevronDown className="w-4 h-4 text-[#222832]" strokeWidth={1.5} />}
+            {showObs ? <ChevronUp className="w-4 h-4 text-[#222832] dark:text-[#f4f4f5]" strokeWidth={1.5} /> : <ChevronDown className="w-4 h-4 text-[#222832] dark:text-[#f4f4f5]" strokeWidth={1.5} />}
           </button>
           
           {showObs && (
-            <div className="mt-2 p-3 rounded-xl bg-[#fafafa] text-xs text-[#3c3c3c] font-light leading-relaxed max-h-40 overflow-y-auto">
+            <div className="mt-2 p-3 rounded-xl bg-gray-50 dark:bg-[#1a1f26] border border-slate-200/50 dark:border-[#262e38] text-xs text-gray-700 dark:text-gray-300 font-light leading-relaxed max-h-40 overflow-y-auto">
               {veiculo.observacoes}
             </div>
           )}
