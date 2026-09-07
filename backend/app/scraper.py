@@ -1,7 +1,15 @@
 import re
+import logging
 from bs4 import BeautifulSoup
 from typing import Optional, List, Dict, Any
-from curl_cffi.requests import AsyncSession
+import httpx
+
+try:
+    from curl_cffi.requests import AsyncSession
+    CURL_CFFI_AVAILABLE = True
+except ImportError:
+    CURL_CFFI_AVAILABLE = False
+    logging.getLogger(__name__).warning("curl_cffi não suportado neste ambiente.")
 
 from app.models import VehicleScrapeResult
 from app.utils import (
@@ -23,7 +31,7 @@ HEADERS = {
 # =============================================================================
 # SCRAPER FREITAS LEILOEIRO
 # =============================================================================
-async def fetch_lot_photos(client: AsyncSession, leilao_id: str, lote_numero: str) -> List[str]:
+async def fetch_lot_photos(client: httpx.AsyncClient, leilao_id: str, lote_numero: str) -> List[str]:
     """Busca as fotos de alta resolução da galeria do lote no Freitas (timeout rápido de 4s)."""
     photos_url = f"https://www.freitasleiloeiro.com.br/Leiloes/ListarFotosLote?leilaoId={leilao_id}&loteNumero={lote_numero}"
     try:
@@ -49,7 +57,7 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
     if not leilao_id or not lote_numero:
         raise ValueError("URL inválida do Freitas Leiloeiro. Não foi possível identificar leilaoId e loteNumero.")
 
-    async with AsyncSession(impersonate="chrome110", timeout=15.0) as client:
+    async with httpx.AsyncClient(verify=False, timeout=15.0) as client:
         try:
             resp = await client.get(url, headers=HEADERS)
         except Exception as e:
@@ -208,6 +216,9 @@ async def scrape_milan_lot(url: str) -> VehicleScrapeResult:
     """
     Realiza o scraping completo de um lote do Milan Leilões utilizando curl_cffi AsyncSession (impersonate chrome110).
     """
+    if not CURL_CFFI_AVAILABLE:
+        raise ValueError("O ambiente atual não suporta a extração do Milan Leilões (Dependência CFFI ausente).")
+
     from urllib.parse import unquote
 
     async with AsyncSession(impersonate="chrome110", timeout=15.0) as client:
