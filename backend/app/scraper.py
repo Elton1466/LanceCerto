@@ -167,37 +167,47 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
 
         lance_atual = None
         try:
-            # 1. Busca direcionada via BeautifulSoup em elementos HTML
-            bid_pattern = re.compile(r'Maior lance|Lance [aA]tual|Lance [iI]nicial|Valor [iI]nicial|Lance:', re.IGNORECASE)
-            for el in soup.find_all(["div", "span", "p", "td", "b", "strong", "h4", "h5"]):
-                text = el.get_text(strip=True)
-                if bid_pattern.search(text):
-                    # Procura no próprio elemento ou container pai
-                    container = el.parent if el.parent else el
-                    container_text = container.get_text(" ", strip=True)
-                    val_match = re.search(r'R\$\s*([\d\.,]+)', container_text)
+            # 1. Âncora estrita DOM: Busca o rótulo "Maior lance" no painel de lances
+            label_maior_lance = soup.find(string=re.compile(r'Maior\s*lance', re.IGNORECASE))
+            if label_maior_lance:
+                # Localiza o próximo nó que contenha 'R$'
+                lance_node = label_maior_lance.find_next(string=re.compile(r'R\$', re.IGNORECASE))
+                if lance_node:
+                    val_match = re.search(r'R\$\s*([\d\.,]+)', lance_node.text if hasattr(lance_node, 'text') else str(lance_node))
                     if val_match:
-                        parsed = normalize_currency(val_match.group(1))
-                        if parsed is not None:
-                            lance_atual = parsed
-                            break
+                        lance_atual = normalize_currency(val_match.group(1))
 
-            # 2. Regex fallback no HTML bruto caso BeautifulSoup não encontre
+                if lance_atual is None and label_maior_lance.parent:
+                    parent_text = label_maior_lance.parent.get_text(" ", strip=True)
+                    val_match = re.search(r'Maior\s*lance[:\s]*R\$\s*([\d\.,]+)', parent_text, re.IGNORECASE)
+                    if val_match:
+                        lance_atual = normalize_currency(val_match.group(1))
+
+            # 2. Fallback de rótulo para "Lance Inicial" / "Valor Inicial" se não houver "Maior lance"
+            if lance_atual is None:
+                label_inicial = soup.find(string=re.compile(r'Lance\s*Inicial|Valor\s*Inicial', re.IGNORECASE))
+                if label_inicial:
+                    lance_node = label_inicial.find_next(string=re.compile(r'R\$', re.IGNORECASE))
+                    if lance_node:
+                        val_match = re.search(r'R\$\s*([\d\.,]+)', lance_node.text if hasattr(lance_node, 'text') else str(lance_node))
+                        if val_match:
+                            lance_atual = normalize_currency(val_match.group(1))
+
+                    if lance_atual is None and label_inicial.parent:
+                        parent_text = label_inicial.parent.get_text(" ", strip=True)
+                        val_match = re.search(r'(?:Lance\s*Inicial|Valor\s*Inicial)[:\s]*R\$\s*([\d\.,]+)', parent_text, re.IGNORECASE)
+                        if val_match:
+                            lance_atual = normalize_currency(val_match.group(1))
+
+            # 3. Fallback estrito via Regex no HTML (limitando a 50 caracteres entre o rótulo e o valor R$)
             if lance_atual is None:
                 lance_match = re.search(
-                    r'(?:Maior lance|Lance\s*atual|Lance\s*inicial|Valor\s*inicial|Lance:)[^R$]*R\$\s*([\d\.,]+)',
+                    r'(?:Maior\s*lance|Lance\s*atual|Lance\s*inicial|Valor\s*inicial)[:\s]{0,20}[^R$\n\r<]{0,50}R\$\s*([\d\.,]+)',
                     html,
                     re.IGNORECASE
                 )
                 if lance_match:
                     lance_atual = normalize_currency(lance_match.group(1))
-
-            # 3. Fallback amplo no texto corrido da página
-            if lance_atual is None:
-                soup_text = soup.get_text(" ", strip=True)
-                broad_match = re.search(r'(?:lance|valor)[^\d]*R\$\s*([\d\.,]+)', soup_text, re.IGNORECASE)
-                if broad_match:
-                    lance_atual = normalize_currency(broad_match.group(1))
         except Exception:
             lance_atual = None
 
