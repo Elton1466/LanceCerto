@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   Car, Calendar, Fuel, Palette, MapPin, 
-  Building2, ChevronDown, ChevronUp, AlertTriangle, FileText, Gavel
+  Building2, ChevronDown, ChevronUp, AlertTriangle, FileText
 } from 'lucide-react';
 
 export default function VehicleCard({ veiculo }) {
@@ -15,7 +15,6 @@ export default function VehicleCard({ veiculo }) {
     : veiculo.imagem_principal;
 
   const hasTags = veiculo.tags_condicao && veiculo.tags_condicao.length > 0;
-  const hasRealLance = Boolean(veiculo.lance_atual_formatado && veiculo.lance_atual_formatado !== 'A definir');
 
   return (
     <div className="bg-surface dark:bg-[#1C1C1E] text-text-main dark:text-white rounded-3xl p-5 space-y-4 border border-hairline dark:border-[#38383A] transition-colors duration-300 shadow-sm">
@@ -37,25 +36,6 @@ export default function VehicleCard({ veiculo }) {
             {veiculo.marca_extraida || ''} <span className="text-primary dark:text-[#0A84FF]">{veiculo.modelo_extraido || veiculo.titulo_bruto}</span>
           </h2>
         </div>
-      </div>
-
-      {/* Lance Atual Banner */}
-      <div className={`p-3.5 rounded-2xl flex items-center justify-start gap-3 transition-all ${
-        hasRealLance
-          ? 'bg-primary/10 dark:bg-[#0A84FF]/15 text-primary dark:text-[#0A84FF]'
-          : 'bg-surface-soft dark:bg-[#2C2C2E] text-muted dark:text-[#8E8E93]'
-      }`}>
-        <span className={`text-xs font-bold uppercase tracking-wide flex items-center shrink-0 ${
-          hasRealLance ? 'text-primary dark:text-[#0A84FF]' : 'text-muted dark:text-[#8E8E93]'
-        }`}>
-          <Gavel className={`w-4 h-4 mr-2 shrink-0 ${hasRealLance ? 'text-primary dark:text-[#0A84FF]' : 'text-muted dark:text-[#8E8E93]'}`} strokeWidth={1.5} />
-          Lance Atual no Leiloeiro:
-        </span>
-        <span className={`text-sm sm:text-base font-mono tabular-nums ${
-          hasRealLance ? 'font-bold text-primary dark:text-[#0A84FF] text-base' : 'font-medium text-muted dark:text-[#8E8E93]'
-        }`}>
-          {veiculo.lance_atual_formatado || 'A definir'}
-        </span>
       </div>
 
       {/* Main Image 16:9 on Surface Card */}

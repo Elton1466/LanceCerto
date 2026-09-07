@@ -24,9 +24,6 @@ export default function LoadingSkeleton() {
               <div className="h-4 w-16 bg-slate-200 dark:bg-[#222832] rounded-lg"></div>
             </div>
             <div className="h-7 w-3/4 bg-slate-200 dark:bg-[#222832] rounded-lg"></div>
-            
-            {/* Lance Banner Placeholder */}
-            <div className="h-12 bg-slate-200 dark:bg-[#222832] rounded-xl"></div>
 
             {/* Image Placeholder */}
             <div className="w-full aspect-video bg-slate-200 dark:bg-[#222832] rounded-xl flex items-center justify-center">

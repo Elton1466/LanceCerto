@@ -186,7 +186,6 @@ export default function App() {
                     fipeItem={selectedFipe}
                     onOpenFipeModal={() => setIsFipeModalOpen(true)}
                     metrics={metrics}
-                    lanceAtualLeiloeiro={analysisData.veiculo.lance_atual}
                     needsManualSelection={analysisData.fipe_needs_manual_selection}
                     sugestoesCount={analysisData?.sugestoes_fipe?.length}
                   />
@@ -212,7 +211,6 @@ export default function App() {
         {!loading && analysisData && (
           <StickyBottomBar 
             metrics={metrics}
-            lanceAtualLeiloeiro={analysisData?.veiculo?.lance_atual}
           />
         )}
 

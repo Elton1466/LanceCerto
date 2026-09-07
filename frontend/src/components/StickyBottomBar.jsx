@@ -1,7 +1,7 @@
 import React from 'react';
 import { Target } from 'lucide-react';
 
-export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
+export default function StickyBottomBar({ metrics }) {
   const { lanceMaximo, isViable, lucroAbsoluto } = metrics;
 
   const formatBRL = (val) => {
@@ -11,10 +11,6 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
       minimumFractionDigits: 2
     });
   };
-
-  const diffLanceAtual = lanceAtualLeiloeiro && lanceMaximo > 0
-    ? lanceMaximo - lanceAtualLeiloeiro
-    : null;
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 bg-surface/90 dark:bg-[#1C1C1E]/90 backdrop-blur-md border-t border-hairline dark:border-[#38383A] px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] transition-colors duration-300">
@@ -53,11 +49,6 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
               <div className="text-2xl sm:text-3xl font-bold text-text-main dark:text-white font-mono tabular-nums tracking-tight leading-none">
                 {formatBRL(lanceMaximo)}
               </div>
-              {diffLanceAtual !== null && (
-                <div className={`text-[11px] sm:text-xs font-bold mt-1 uppercase tracking-wide tabular-nums ${diffLanceAtual >= 0 ? 'text-[#30D158]' : 'text-[#FF453A]'}`}>
-                  {diffLanceAtual >= 0 ? `Margem: +${formatBRL(diffLanceAtual)}` : `Excede por ${formatBRL(Math.abs(diffLanceAtual))}`}
-                </div>
-              )}
             </div>
           ) : (
             <div className="text-right">
