@@ -67,7 +67,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
           <button
             type="submit"
             disabled={loading || !url.trim()}
-            className={`w-full h-13 rounded-2xl font-bold text-sm uppercase tracking-wide flex items-center justify-center space-x-2 active:scale-95 transition-all duration-200 ${
+            className={`w-full h-14 rounded-2xl text-[17px] font-semibold uppercase tracking-wide flex items-center justify-center space-x-2.5 active:scale-95 transition-all duration-200 shadow-md ${
               loading || !url.trim()
                 ? 'bg-slate-300 dark:bg-[#2C2C2E] text-muted dark:text-[#8E8E93] cursor-not-allowed'
                 : 'bg-primary dark:bg-[#0A84FF] hover:bg-[#007AFF] text-white active:bg-[#007AFF]'

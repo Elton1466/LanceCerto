@@ -54,11 +54,11 @@ export default function TacticalCalculator({
       
       {/* Header Nativo iOS Apple HIG */}
       <div className="flex items-center justify-between border-b border-slate-100 dark:border-[#38383A] pb-4">
-        <div className="flex flex-col">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-col gap-1 pr-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <h2 className="text-lg font-semibold tracking-tight text-text-main dark:text-white">Calculadora Tática</h2>
-            <span className="bg-surface-soft dark:bg-[#2C2C2E] text-muted dark:text-[#8E8E93] text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
-              5% Comiss.
+            <span className="bg-surface-soft dark:bg-[#2C2C2E] text-text-main dark:text-[#EBEBF5] text-[11px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
+              Comissão do Leiloeiro: 5%
             </span>
           </div>
           <p className="text-xs sm:text-sm text-muted dark:text-[#8E8E93]">Ajuste as premissas da arrematação</p>
