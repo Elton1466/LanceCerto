@@ -17,7 +17,7 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
     : null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#1a2129] border-t border-[#262e38] px-4 py-3.5 sm:py-3.5">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#1a2129] border-t border-[#262e38] px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))]">
       <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
         
         {/* Left Info: Label & Status */}

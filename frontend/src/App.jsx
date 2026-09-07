@@ -143,7 +143,7 @@ export default function App() {
   }, [selectedFipe, tacticalParams]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-text-main antialiased font-sans pb-28 sm:pb-24">
+    <div className="min-h-[100dvh] flex flex-col bg-background text-text-main antialiased font-sans pb-28 sm:pb-24">
       
       {/* Top Mobile Navigation */}
       <Navbar isBackendOnline={isBackendOnline} />

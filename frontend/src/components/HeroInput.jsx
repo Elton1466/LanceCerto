@@ -48,7 +48,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="Cole a URL do lote (Freitas ou Milan Leilões)..."
-              className="w-full h-12 pl-11 pr-12 bg-white border border-[#cccccc] rounded-xl text-[#262626] placeholder-[#9a9a9a] text-sm font-light focus:outline-none focus:border-[#1c69d4] transition-all"
+              className="w-full h-12 pl-11 pr-12 bg-white border border-[#cccccc] rounded-xl text-[#262626] placeholder-[#9a9a9a] text-base font-light focus:outline-none focus:border-[#1c69d4] transition-all"
               required
             />
 

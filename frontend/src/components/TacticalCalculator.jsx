@@ -150,7 +150,7 @@ export default function TacticalCalculator({
                 value={tacticalParams.taxaAdministrativa}
                 onChange={(e) => handleChange('taxaAdministrativa', e.target.value)}
                 placeholder="0,00"
-                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
+                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-base font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
               />
             </div>
             <button
@@ -188,7 +188,7 @@ export default function TacticalCalculator({
                 value={tacticalParams.guincho}
                 onChange={(e) => handleChange('guincho', e.target.value)}
                 placeholder="0,00"
-                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
+                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-base font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
               />
             </div>
             <button
@@ -226,7 +226,7 @@ export default function TacticalCalculator({
                 value={tacticalParams.mecanica}
                 onChange={(e) => handleChange('mecanica', e.target.value)}
                 placeholder="0,00"
-                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
+                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-base font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
               />
             </div>
             <button
@@ -264,7 +264,7 @@ export default function TacticalCalculator({
                 value={tacticalParams.documentacao}
                 onChange={(e) => handleChange('documentacao', e.target.value)}
                 placeholder="0,00"
-                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
+                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-base font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
               />
             </div>
             <button
