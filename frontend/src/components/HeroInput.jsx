@@ -23,32 +23,32 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
   };
 
   return (
-    <section className="bg-white border-b border-slate-200 py-6 px-4 shadow-sm">
-      <div className="max-w-xl mx-auto space-y-4">
+    <section className="bg-[#1a2129] text-white border-b border-[#262e38] py-8 sm:py-12 px-4">
+      <div className="max-w-2xl mx-auto space-y-6">
         
         {/* Title & Subtitle */}
-        <div className="text-center space-y-1">
-          <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight leading-tight">
+        <div className="text-center space-y-2">
+          <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight leading-tight uppercase">
             Calculadora Tática de Leilão
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 font-medium">
-            Cole o link do lote do <span className="font-bold text-slate-900">Freitas Leiloeiro</span> para apurar o Lance Máximo Seguro.
+          <p className="text-xs sm:text-sm text-[#bbbbbb] font-light max-w-lg mx-auto leading-relaxed">
+            Insira o link do lote do <strong className="font-bold text-white">Freitas Leiloeiro</strong> ou <strong className="font-bold text-white">Milan Leilões</strong> para apurar o Lance Máximo Recomendado.
           </p>
         </div>
 
-        {/* 100% Width Mobile Input Form */}
+        {/* 100% Width Form */}
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="relative flex items-center">
-            <div className="absolute left-3.5 text-slate-400 pointer-events-none">
-              <LinkIcon className="w-5 h-5 text-slate-400" />
+            <div className="absolute left-3.5 text-[#6b6b6b] pointer-events-none">
+              <LinkIcon className="w-5 h-5 text-[#6b6b6b]" />
             </div>
 
             <input
               type="url"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              placeholder="Cole o link do lote do Freitas Leiloeiro..."
-              className="w-full h-12 pl-11 pr-12 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all"
+              placeholder="Cole a URL do lote (Freitas ou Milan Leilões)..."
+              className="w-full h-12 pl-11 pr-12 bg-white border border-[#cccccc] rounded-none text-[#262626] placeholder-[#9a9a9a] text-sm font-light focus:outline-none focus:border-[#1c69d4] transition-all"
               required
             />
 
@@ -57,26 +57,26 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
               type="button"
               onClick={handlePaste}
               title="Colar da área de transferência"
-              className="absolute right-2 p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-200/80 rounded-lg transition-colors"
+              className="absolute right-2 p-2 text-[#6b6b6b] hover:text-[#262626] hover:bg-[#ebebeb] rounded-none transition-colors"
             >
               <Clipboard className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Full-width Large Analyze Button */}
+          {/* Full-width BMW Corporate Primary Button */}
           <button
             type="submit"
             disabled={loading || !url.trim()}
-            className={`w-full h-12 rounded-xl font-black text-sm flex items-center justify-center space-x-2 transition-all shadow-md active:scale-[0.99] ${
+            className={`w-full h-12 rounded-none font-bold text-sm uppercase tracking-[0.5px] flex items-center justify-center space-x-2 transition-all ${
               loading || !url.trim()
-                ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
-                : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-600/20'
+                ? 'bg-[#d6d6d6] text-[#6b6b6b] cursor-not-allowed'
+                : 'bg-[#1c69d4] hover:bg-[#0653b6] text-white active:bg-[#0653b6]'
             }`}
           >
             {loading ? (
               <>
                 <Loader2 className="w-5 h-5 animate-spin" />
-                <span>Analisando Lote & FIPE...</span>
+                <span>Processando Extração & FIPE...</span>
               </>
             ) : (
               <>
@@ -89,11 +89,11 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
 
         {/* Error Alert */}
         {error && (
-          <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start space-x-2.5">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <div className="p-4 rounded-none bg-[#dc2626]/10 border border-[#dc2626]/40 text-white text-xs flex items-start space-x-3">
+            <AlertCircle className="w-5 h-5 text-[#dc2626] shrink-0 mt-0.5" />
             <div>
-              <p className="font-bold">Erro ao extrair lote</p>
-              <p className="text-rose-700 mt-0.5">{error}</p>
+              <p className="font-bold uppercase tracking-[0.5px] text-[#dc2626]">Erro na Extração do Lote</p>
+              <p className="text-[#bbbbbb] font-light mt-1 leading-relaxed">{error}</p>
             </div>
           </div>
         )}

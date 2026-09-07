@@ -18,49 +18,49 @@ export default function VehicleCard({ veiculo }) {
   const hasRealLance = Boolean(veiculo.lance_atual_formatado && veiculo.lance_atual_formatado !== 'A definir');
 
   return (
-    <div className="bg-surface rounded-xl shadow-card border border-slate-200/60 p-4 sm:p-5 space-y-4">
+    <div className="bg-white rounded-none border border-[#e6e6e6] p-4 sm:p-5 space-y-4">
       
       {/* Top Title & Lote Badge */}
-      <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200">
+      <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#e6e6e6]">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="px-2 py-0.5 rounded bg-[#222832] text-white font-mono text-xs font-bold">
+            <span className="px-2 py-0.5 rounded-none bg-[#1a2129] text-white font-mono text-xs font-bold uppercase tracking-[0.5px]">
               Lote {veiculo.lote_numero || 'N/A'}
             </span>
             {veiculo.leilao_id && (
-              <span className="text-xs text-[#5f646c] font-medium">
+              <span className="text-xs text-[#6b6b6b] font-normal uppercase tracking-[0.5px]">
                 Leilão #{veiculo.leilao_id}
               </span>
             )}
           </div>
-          <h2 className="text-lg sm:text-xl font-bold text-[#222832] tracking-tight mt-1.5 leading-snug">
-            {veiculo.marca_extraida || ''} <span className="text-emerald-700">{veiculo.modelo_extraido || veiculo.titulo_bruto}</span>
+          <h2 className="text-lg sm:text-xl font-bold text-[#262626] uppercase tracking-tight mt-1.5 leading-snug">
+            {veiculo.marca_extraida || ''} <span className="text-[#1c69d4]">{veiculo.modelo_extraido || veiculo.titulo_bruto}</span>
           </h2>
         </div>
       </div>
 
-      {/* Lance Atual Banner (Condicional) */}
-      <div className={`p-3 rounded-xl flex items-center justify-between border transition-all ${
+      {/* Lance Atual Banner */}
+      <div className={`p-3.5 rounded-none flex items-center justify-between border transition-all ${
         hasRealLance
-          ? 'bg-amber-50 border-amber-300 shadow-xs'
-          : 'bg-slate-100/70 border-slate-200/80'
+          ? 'bg-[#1c69d4]/5 border-[#1c69d4]'
+          : 'bg-[#fafafa] border-[#e6e6e6]'
       }`}>
-        <span className={`text-xs font-semibold flex items-center ${
-          hasRealLance ? 'text-amber-900 font-bold' : 'text-[#5f646c]'
+        <span className={`text-xs font-bold uppercase tracking-[0.5px] flex items-center ${
+          hasRealLance ? 'text-[#1c69d4]' : 'text-[#6b6b6b]'
         }`}>
-          <Gavel className={`w-4 h-4 mr-1.5 shrink-0 ${hasRealLance ? 'text-amber-600' : 'text-[#5f646c]'}`} />
+          <Gavel className={`w-4 h-4 mr-2 shrink-0 ${hasRealLance ? 'text-[#1c69d4]' : 'text-[#6b6b6b]'}`} />
           Lance Atual no Leiloeiro:
         </span>
         <span className={`text-sm sm:text-base font-mono ${
-          hasRealLance ? 'font-black text-amber-950 text-base' : 'font-medium text-[#5f646c]'
+          hasRealLance ? 'font-bold text-[#1c69d4] text-base' : 'font-normal text-[#6b6b6b]'
         }`}>
           {veiculo.lance_atual_formatado || 'A definir'}
         </span>
       </div>
 
-      {/* Main Image 16:9 aspect ratio */}
+      {/* Main Image 16:9 on Surface Card */}
       <div className="space-y-2">
-        <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+        <div className="relative w-full aspect-video rounded-none overflow-hidden bg-[#fafafa] border border-[#e6e6e6]">
           {currentPhoto ? (
             <img 
               src={currentPhoto} 
@@ -68,14 +68,14 @@ export default function VehicleCard({ veiculo }) {
               className="w-full h-full object-cover"
             />
           ) : (
-            <div className="w-full h-full flex flex-col items-center justify-center text-slate-400">
-              <Car className="w-12 h-12 mb-1 text-slate-300" />
-              <span className="text-xs font-medium">Sem foto disponível</span>
+            <div className="w-full h-full flex flex-col items-center justify-center text-[#9a9a9a]">
+              <Car className="w-12 h-12 mb-1 text-[#cccccc]" />
+              <span className="text-xs font-light">Sem foto disponível</span>
             </div>
           )}
 
           {veiculo.fotos && veiculo.fotos.length > 1 && (
-            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-[#222832]/80 backdrop-blur-xs text-[11px] font-mono text-white">
+            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-none bg-[#1a2129]/90 text-[11px] font-mono text-white">
               {selectedPhotoIndex + 1} / {veiculo.fotos.length}
             </div>
           )}
@@ -89,10 +89,10 @@ export default function VehicleCard({ veiculo }) {
                 key={idx}
                 type="button"
                 onClick={() => setSelectedPhotoIndex(idx)}
-                className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 border-2 transition-all min-h-[40px] ${
+                className={`relative w-14 h-10 rounded-none overflow-hidden shrink-0 border transition-all min-h-[40px] ${
                   selectedPhotoIndex === idx 
-                    ? 'border-emerald-600 ring-2 ring-emerald-500/30' 
-                    : 'border-slate-200 opacity-60'
+                    ? 'border-[#1c69d4] border-2' 
+                    : 'border-[#e6e6e6] opacity-60'
                 }`}
               >
                 <img src={img} alt={`Foto ${idx+1}`} className="w-full h-full object-cover" />
@@ -104,9 +104,9 @@ export default function VehicleCard({ veiculo }) {
 
       {/* Risk / Condition Tags */}
       {hasTags && (
-        <div className="space-y-1.5">
-          <span className="text-[11px] font-bold text-[#5f646c] uppercase tracking-wider flex items-center">
-            <AlertTriangle className="w-3.5 h-3.5 text-amber-600 mr-1" />
+        <div className="space-y-2">
+          <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1.5px] flex items-center">
+            <AlertTriangle className="w-3.5 h-3.5 text-[#f59e0b] mr-1.5" />
             Condição & Observações Táticas:
           </span>
           <div className="flex flex-wrap gap-1.5">
@@ -116,12 +116,12 @@ export default function VehicleCard({ veiculo }) {
               return (
                 <span
                   key={idx}
-                  className={`text-xs px-2.5 py-1 rounded-pill font-bold border ${
+                  className={`text-xs px-2.5 py-1 rounded-none font-bold uppercase tracking-[0.5px] border ${
                     isDanger 
-                      ? 'bg-rose-50 border-rose-200 text-rose-800' 
+                      ? 'bg-[#dc2626]/10 border-[#dc2626]/40 text-[#dc2626]' 
                       : isSuccess
-                      ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                      : 'bg-amber-50 border-amber-200 text-amber-900'
+                      ? 'bg-[#22c55e]/10 border-[#22c55e]/40 text-[#15803d]'
+                      : 'bg-[#f59e0b]/10 border-[#f59e0b]/40 text-[#b45309]'
                   }`}
                 >
                   {tag}
@@ -132,40 +132,40 @@ export default function VehicleCard({ veiculo }) {
         </div>
       )}
 
-      {/* Specifications Grid */}
+      {/* Specifications Spec-Cells */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-        <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
-          <span className="text-[10px] text-[#5f646c] uppercase font-bold flex items-center">
-            <Calendar className="w-3 h-3 text-slate-400 mr-1" /> Fab / Mod
+        <div className="bg-[#fafafa] p-3 rounded-none border border-[#e6e6e6]">
+          <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
+            <Calendar className="w-3 h-3 text-[#9a9a9a] mr-1" /> Fab / Mod
           </span>
-          <span className="text-xs sm:text-sm font-bold text-[#222832] font-mono">
+          <span className="text-xs sm:text-sm font-bold text-[#262626] font-mono mt-0.5 block">
             {veiculo.ano_fabricacao || '-'}/{veiculo.ano_modelo || '-'}
           </span>
         </div>
 
-        <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
-          <span className="text-[10px] text-[#5f646c] uppercase font-bold flex items-center">
-            <FileText className="w-3 h-3 text-slate-400 mr-1" /> Placa
+        <div className="bg-[#fafafa] p-3 rounded-none border border-[#e6e6e6]">
+          <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
+            <FileText className="w-3 h-3 text-[#9a9a9a] mr-1" /> Placa
           </span>
-          <span className="text-xs sm:text-sm font-bold text-[#222832] font-mono truncate block">
+          <span className="text-xs sm:text-sm font-bold text-[#262626] font-mono truncate block mt-0.5">
             {veiculo.placa || 'Sem placa'}
           </span>
         </div>
 
-        <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
-          <span className="text-[10px] text-[#5f646c] uppercase font-bold flex items-center">
-            <Fuel className="w-3 h-3 text-slate-400 mr-1" /> Combustível
+        <div className="bg-[#fafafa] p-3 rounded-none border border-[#e6e6e6]">
+          <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
+            <Fuel className="w-3 h-3 text-[#9a9a9a] mr-1" /> Combustível
           </span>
-          <span className="text-xs sm:text-sm font-bold text-[#222832] truncate block">
+          <span className="text-xs sm:text-sm font-bold text-[#262626] truncate block mt-0.5">
             {veiculo.combustivel || 'Flex'}
           </span>
         </div>
 
-        <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-200/80">
-          <span className="text-[10px] text-[#5f646c] uppercase font-bold flex items-center">
-            <Palette className="w-3 h-3 text-slate-400 mr-1" /> Cor
+        <div className="bg-[#fafafa] p-3 rounded-none border border-[#e6e6e6]">
+          <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
+            <Palette className="w-3 h-3 text-[#9a9a9a] mr-1" /> Cor
           </span>
-          <span className="text-xs sm:text-sm font-bold text-[#222832] truncate block">
+          <span className="text-xs sm:text-sm font-bold text-[#262626] truncate block mt-0.5">
             {veiculo.cor || '-'}
           </span>
         </div>
@@ -173,17 +173,17 @@ export default function VehicleCard({ veiculo }) {
 
       {/* Additional details */}
       {(veiculo.local_leilao || veiculo.comitente) && (
-        <div className="text-xs text-[#5f646c] space-y-1 pt-2 border-t border-slate-200">
+        <div className="text-xs text-[#6b6b6b] space-y-1.5 pt-3 border-t border-[#e6e6e6] font-light">
           {veiculo.local_leilao && (
             <p className="flex items-center">
-              <MapPin className="w-3.5 h-3.5 text-slate-400 mr-1 shrink-0" />
+              <MapPin className="w-3.5 h-3.5 text-[#9a9a9a] mr-1.5 shrink-0" />
               <span>{veiculo.local_leilao}</span>
             </p>
           )}
           {veiculo.comitente && (
             <p className="flex items-center">
-              <Building2 className="w-3.5 h-3.5 text-slate-400 mr-1 shrink-0" />
-              <span>Comitente: <strong className="text-[#222832]">{veiculo.comitente}</strong></span>
+              <Building2 className="w-3.5 h-3.5 text-[#9a9a9a] mr-1.5 shrink-0" />
+              <span>Comitente: <strong className="text-[#262626] font-bold">{veiculo.comitente}</strong></span>
             </p>
           )}
         </div>
@@ -191,18 +191,18 @@ export default function VehicleCard({ veiculo }) {
 
       {/* Auctioneer Observations Accordion */}
       {veiculo.observacoes && (
-        <div className="border-t border-slate-200 pt-2">
+        <div className="border-t border-[#e6e6e6] pt-2">
           <button
             type="button"
             onClick={() => setShowObs(!showObs)}
-            className="w-full min-h-[44px] flex items-center justify-between text-xs font-bold text-slate-700 hover:text-slate-900 transition-colors"
+            className="w-full min-h-[44px] flex items-center justify-between text-xs font-bold uppercase tracking-[0.5px] text-[#262626] hover:text-[#1c69d4] transition-colors"
           >
             <span>Observações e edital do leiloeiro</span>
             {showObs ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
           
           {showObs && (
-            <div className="mt-1 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed max-h-40 overflow-y-auto font-sans">
+            <div className="mt-2 p-3 rounded-none bg-[#fafafa] border border-[#e6e6e6] text-xs text-[#3c3c3c] font-light leading-relaxed max-h-40 overflow-y-auto">
               {veiculo.observacoes}
             </div>
           )}

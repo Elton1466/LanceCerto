@@ -17,30 +17,30 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
     : null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#222832] border-t border-slate-700 shadow-2xl px-4 py-3.5 sm:py-3.5">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#1a2129] border-t border-[#262e38] px-4 py-3.5 sm:py-3.5">
       <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
         
         {/* Left Info: Label & Status */}
         <div className="flex items-center space-x-3">
-          <div className={`p-2.5 rounded-xl shrink-0 ${isViable ? 'bg-emerald-500 text-slate-950' : 'bg-rose-500 text-white'}`}>
+          <div className={`p-2.5 rounded-none shrink-0 ${isViable ? 'bg-[#1c69d4] text-white' : 'bg-[#dc2626] text-white'}`}>
             <Target className="w-5 h-5 font-bold" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <span className="text-xs uppercase tracking-wider font-bold text-slate-300">
+              <span className="text-xs uppercase tracking-[1.5px] font-bold text-white">
                 Lance Máximo Recomendado
               </span>
               {isViable ? (
-                <span className="text-[10px] px-2 py-0.5 rounded-pill bg-emerald-500/20 text-emerald-400 font-semibold hidden xs:inline border border-emerald-500/30">
+                <span className="text-[10px] uppercase px-2 py-0.5 rounded-none bg-[#1c69d4]/20 text-[#1c69d4] font-bold hidden xs:inline border border-[#1c69d4]/40 tracking-[0.5px]">
                   Lucro {formatBRL(lucroAbsoluto)}
                 </span>
               ) : (
-                <span className="text-[10px] px-2 py-0.5 rounded-pill bg-rose-500/20 text-rose-300 font-semibold border border-rose-500/30">
+                <span className="text-[10px] uppercase px-2 py-0.5 rounded-none bg-[#dc2626]/20 text-[#dc2626] font-bold border border-[#dc2626]/40 tracking-[0.5px]">
                   Inviável
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-slate-400 font-normal hidden sm:block">
+            <p className="text-[11px] text-[#bbbbbb] font-light hidden sm:block">
               Teto limite calculado com comissão de 5% e custos fixos
             </p>
           </div>
@@ -50,21 +50,21 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
         <div className="text-right">
           {isViable ? (
             <div>
-              <div className="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight leading-none">
+              <div className="text-2xl sm:text-3xl font-bold text-white font-mono tracking-tight leading-none">
                 {formatBRL(lanceMaximo)}
               </div>
               {diffLanceAtual !== null && (
-                <div className={`text-[11px] sm:text-xs font-semibold mt-1 ${diffLanceAtual >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                <div className={`text-[11px] sm:text-xs font-bold mt-1 uppercase tracking-[0.5px] ${diffLanceAtual >= 0 ? 'text-[#22c55e]' : 'text-[#dc2626]'}`}>
                   {diffLanceAtual >= 0 ? `Margem: +${formatBRL(diffLanceAtual)}` : `Excede por ${formatBRL(Math.abs(diffLanceAtual))}`}
                 </div>
               )}
             </div>
           ) : (
             <div className="text-right">
-              <span className="text-xl sm:text-2xl font-bold text-rose-400 block leading-tight font-mono">
+              <span className="text-xl sm:text-2xl font-bold text-[#dc2626] block leading-tight font-mono">
                 R$ 0,00
               </span>
-              <span className="text-[10px] text-slate-400 font-normal block">
+              <span className="text-[10px] text-[#bbbbbb] font-light block">
                 Ajuste as premissas
               </span>
             </div>
