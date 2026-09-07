@@ -17,8 +17,8 @@ export default function Navbar() {
 
   const renderThemeIcon = () => {
     if (theme === 'light') return <Sun className="w-4 h-4 text-amber-400" strokeWidth={1.5} />;
-    if (theme === 'dark') return <Moon className="w-4 h-4 text-blue-400" strokeWidth={1.5} />;
-    return <Monitor className="w-4 h-4 text-[#bbbbbb]" strokeWidth={1.5} />;
+    if (theme === 'dark') return <Moon className="w-4 h-4 text-[#0A84FF]" strokeWidth={1.5} />;
+    return <Monitor className="w-4 h-4 text-[#8E8E93]" strokeWidth={1.5} />;
   };
 
   const getThemeTitle = () => {
@@ -28,19 +28,19 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#1a2129] text-white border-b border-[#262e38] transition-colors duration-300">
+    <header className="sticky top-0 z-40 bg-surface/90 dark:bg-[#1C1C1E]/90 backdrop-blur-md text-text-main dark:text-white border-b border-hairline dark:border-[#38383A] transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         
         {/* Brand / Logo */}
         <div className="flex items-center space-x-3">
-          <div className="w-9 h-9 rounded-xl bg-[#222832] border border-[#262e38] flex items-center justify-center text-white font-bold">
-            <Gavel className="w-5 h-5 text-white" strokeWidth={1.5} />
+          <div className="w-9 h-9 rounded-full bg-[#0A84FF] flex items-center justify-center text-white font-bold shadow-xs">
+            <Gavel className="w-5 h-5 text-white" strokeWidth={2} />
           </div>
           <div>
-            <span className="font-bold text-lg tracking-[0.5px] uppercase text-white block leading-none">
-              Lance<span className="text-[#1c69d4]">Certo</span>
+            <span className="font-bold text-lg tracking-tight uppercase text-text-main dark:text-white block leading-none">
+              Lance<span className="text-[#0A84FF]">Certo</span>
             </span>
-            <span className="text-[10px] uppercase font-bold text-[#bbbbbb] tracking-[1.5px] block mt-0.5">
+            <span className="text-[10px] uppercase font-semibold text-muted dark:text-[#8E8E93] tracking-wider block mt-0.5">
               Calculadora Tática de Leilão
             </span>
           </div>
@@ -51,10 +51,10 @@ export default function Navbar() {
           type="button"
           onClick={toggleTheme}
           title={getThemeTitle()}
-          className="p-2.5 rounded-xl bg-[#222832] hover:bg-[#2c3440] border border-[#262e38] text-white transition-all flex items-center space-x-2 text-xs font-bold uppercase tracking-[0.5px] active:scale-95"
+          className="p-2.5 rounded-full bg-surface-soft dark:bg-[#2C2C2E] hover:bg-slate-200 dark:hover:bg-[#3A3A3C] text-text-main dark:text-white transition-all flex items-center space-x-2 text-xs font-bold uppercase tracking-wide active:scale-90 shrink-0"
         >
           {renderThemeIcon()}
-          <span className="hidden sm:inline text-[11px] text-[#bbbbbb] font-normal">
+          <span className="hidden sm:inline text-[11px] text-muted dark:text-[#8E8E93] font-normal">
             {theme === 'light' ? 'Claro' : theme === 'dark' ? 'Escuro' : 'Auto'}
           </span>
         </button>
