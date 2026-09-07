@@ -167,23 +167,33 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
 
         lance_atual = None
         try:
-            # 1. Âncora estrita DOM: Busca o rótulo "Maior lance" no painel de lances
-            label_maior_lance = soup.find(string=re.compile(r'Maior\s*lance', re.IGNORECASE))
-            if label_maior_lance:
-                # Localiza o próximo nó que contenha 'R$'
-                lance_node = label_maior_lance.find_next(string=re.compile(r'R\$', re.IGNORECASE))
-                if lance_node:
-                    val_match = re.search(r'R\$\s*([\d\.,]+)', lance_node.text if hasattr(lance_node, 'text') else str(lance_node))
-                    if val_match:
-                        lance_atual = normalize_currency(val_match.group(1))
+            # 1. Busca direta pelo input oculto nativo do Freitas Leiloeiro (id="hdMaiorLance")
+            input_maior_lance = soup.find('input', id=re.compile(r'^(?:hdMaiorLance|hdValorInicial|hdLanceAtual)$', re.IGNORECASE))
+            if not input_maior_lance:
+                input_maior_lance = soup.find('input', attrs={'name': re.compile(r'hdMaiorLance', re.IGNORECASE)})
 
-                if lance_atual is None and label_maior_lance.parent:
-                    parent_text = label_maior_lance.parent.get_text(" ", strip=True)
-                    val_match = re.search(r'Maior\s*lance[:\s]*R\$\s*([\d\.,]+)', parent_text, re.IGNORECASE)
-                    if val_match:
-                        lance_atual = normalize_currency(val_match.group(1))
+            if input_maior_lance and input_maior_lance.get('value'):
+                val_str = input_maior_lance.get('value').strip()
+                if val_str:
+                    lance_atual = normalize_currency(val_str)
 
-            # 2. Fallback de rótulo para "Lance Inicial" / "Valor Inicial" se não houver "Maior lance"
+            # 2. Âncora estrita DOM: Busca o rótulo "Maior lance" no painel de lances
+            if lance_atual is None:
+                label_maior_lance = soup.find(string=re.compile(r'Maior\s*lance', re.IGNORECASE))
+                if label_maior_lance:
+                    lance_node = label_maior_lance.find_next(string=re.compile(r'R\$', re.IGNORECASE))
+                    if lance_node:
+                        val_match = re.search(r'R\$\s*([\d\.,]+)', lance_node.text if hasattr(lance_node, 'text') else str(lance_node))
+                        if val_match:
+                            lance_atual = normalize_currency(val_match.group(1))
+
+                    if lance_atual is None and label_maior_lance.parent:
+                        parent_text = label_maior_lance.parent.get_text(" ", strip=True)
+                        val_match = re.search(r'Maior\s*lance[:\s]*R\$\s*([\d\.,]+)', parent_text, re.IGNORECASE)
+                        if val_match:
+                            lance_atual = normalize_currency(val_match.group(1))
+
+            # 3. Fallback de rótulo para "Lance Inicial" / "Valor Inicial" se não houver "Maior lance"
             if lance_atual is None:
                 label_inicial = soup.find(string=re.compile(r'Lance\s*Inicial|Valor\s*Inicial', re.IGNORECASE))
                 if label_inicial:
@@ -199,7 +209,7 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
                         if val_match:
                             lance_atual = normalize_currency(val_match.group(1))
 
-            # 3. Fallback estrito via Regex no HTML (limitando a 50 caracteres entre o rótulo e o valor R$)
+            # 4. Fallback estrito via Regex no HTML (limitando a 50 caracteres entre o rótulo e o valor R$)
             if lance_atual is None:
                 lance_match = re.search(
                     r'(?:Maior\s*lance|Lance\s*atual|Lance\s*inicial|Valor\s*inicial)[:\s]{0,20}[^R$\n\r<]{0,50}R\$\s*([\d\.,]+)',
