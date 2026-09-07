@@ -48,7 +48,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="Cole a URL do lote (Freitas ou Milan Leilões)..."
-              className="w-full h-12 pl-11 pr-12 bg-white border border-[#cccccc] rounded-none text-[#262626] placeholder-[#9a9a9a] text-sm font-light focus:outline-none focus:border-[#1c69d4] transition-all"
+              className="w-full h-12 pl-11 pr-12 bg-white border border-[#cccccc] rounded-xl text-[#262626] placeholder-[#9a9a9a] text-sm font-light focus:outline-none focus:border-[#1c69d4] transition-all"
               required
             />
 
@@ -57,17 +57,17 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
               type="button"
               onClick={handlePaste}
               title="Colar da área de transferência"
-              className="absolute right-2 p-2 text-[#6b6b6b] hover:text-[#262626] hover:bg-[#ebebeb] rounded-none transition-colors"
+              className="absolute right-2 p-2 text-[#6b6b6b] hover:text-[#262626] hover:bg-[#ebebeb] rounded-lg transition-colors"
             >
               <Clipboard className="w-4 h-4" />
             </button>
           </div>
 
-          {/* Full-width BMW Corporate Primary Button */}
+          {/* Full-width Corporate Primary Button */}
           <button
             type="submit"
             disabled={loading || !url.trim()}
-            className={`w-full h-12 rounded-none font-bold text-sm uppercase tracking-[0.5px] flex items-center justify-center space-x-2 transition-all ${
+            className={`w-full h-12 rounded-xl font-bold text-sm uppercase tracking-[0.5px] flex items-center justify-center space-x-2 transition-all ${
               loading || !url.trim()
                 ? 'bg-[#d6d6d6] text-[#6b6b6b] cursor-not-allowed'
                 : 'bg-[#1c69d4] hover:bg-[#0653b6] text-white active:bg-[#0653b6]'
@@ -89,7 +89,7 @@ export default function HeroInput({ url, setUrl, onAnalyze, loading, error }) {
 
         {/* Error Alert */}
         {error && (
-          <div className="p-4 rounded-none bg-[#dc2626]/10 border border-[#dc2626]/40 text-white text-xs flex items-start space-x-3">
+          <div className="p-4 rounded-xl bg-[#dc2626]/10 border border-[#dc2626]/40 text-white text-xs flex items-start space-x-3">
             <AlertCircle className="w-5 h-5 text-[#dc2626] shrink-0 mt-0.5" />
             <div>
               <p className="font-bold uppercase tracking-[0.5px] text-[#dc2626]">Erro na Extração do Lote</p>

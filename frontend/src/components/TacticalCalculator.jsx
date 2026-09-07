@@ -1,7 +1,7 @@
 import React from 'react';
 import { 
   Calculator, Percent, DollarSign, Truck, Wrench, FileText, 
-  TrendingUp, RefreshCw, Plus, Minus, Layers
+  TrendingUp, RefreshCw, Plus, Minus
 } from 'lucide-react';
 
 export default function TacticalCalculator({
@@ -50,18 +50,18 @@ export default function TacticalCalculator({
   };
 
   return (
-    <div className="bg-white rounded-none border border-[#e6e6e6] p-4 sm:p-5 space-y-5">
+    <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-4 sm:p-5 space-y-5">
       
       {/* Title, Fixed Commission Badge & Reset */}
-      <div className="flex items-center justify-between border-b border-[#e6e6e6] pb-3">
+      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <div className="flex items-center space-x-3">
-          <div className="p-2 rounded-none bg-[#1c69d4] text-white">
+          <div className="p-2 rounded-xl bg-[#222832] text-white">
             <Calculator className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
               <h3 className="text-base font-bold text-[#262626] uppercase tracking-[0.5px]">Calculadora Tática de Custos</h3>
-              <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-none bg-[#fafafa] text-[#262626] border border-[#cccccc]">
+              <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-lg bg-[#fafafa] text-[#262626] border border-slate-200">
                 Comissão Fixa 5%
               </span>
             </div>
@@ -73,7 +73,7 @@ export default function TacticalCalculator({
           type="button"
           onClick={onResetDefaults}
           title="Restaurar padrões"
-          className="h-10 px-3 rounded-none bg-[#fafafa] hover:bg-[#ebebeb] text-[#262626] text-xs font-bold uppercase tracking-[0.5px] border border-[#cccccc] transition-colors flex items-center space-x-1 shrink-0"
+          className="h-10 px-3 rounded-xl bg-[#fafafa] hover:bg-[#ebebeb] text-[#262626] text-xs font-bold uppercase tracking-[0.5px] border border-slate-200 transition-colors flex items-center space-x-1 shrink-0"
         >
           <RefreshCw className="w-3.5 h-3.5" />
           <span className="hidden xs:inline">Padrões</span>
@@ -84,13 +84,13 @@ export default function TacticalCalculator({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         
         {/* 1. Venda Projetada (% FIPE) */}
-        <div className="bg-[#fafafa] p-3.5 rounded-none border border-[#e6e6e6] space-y-2 col-span-1 md:col-span-2">
+        <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-2 col-span-1 md:col-span-2">
           <div className="flex justify-between items-center text-xs">
             <label className="font-bold text-[#262626] uppercase tracking-[0.5px] flex items-center">
-              <Percent className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" />
+              <Percent className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
               Venda Projetada (% FIPE)
             </label>
-            <span className="font-mono font-bold text-[#1c69d4] text-sm">
+            <span className="font-mono font-bold text-[#222832] text-sm">
               {tacticalParams.vendaProjetadaPerc}%
             </span>
           </div>
@@ -99,11 +99,12 @@ export default function TacticalCalculator({
             <button
               type="button"
               onClick={() => handleStep('vendaProjetadaPerc', -5, 10)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold active:scale-95 transition-all shadow-xs"
             >
               <Minus className="w-5 h-5" />
             </button>
 
+            {/* Range Input Slider with primary #222832 accent color */}
             <input
               type="range"
               min="50"
@@ -111,13 +112,13 @@ export default function TacticalCalculator({
               step="1"
               value={tacticalParams.vendaProjetadaPerc}
               onChange={(e) => handleChange('vendaProjetadaPerc', e.target.value)}
-              className="w-full accent-[#1c69d4] cursor-pointer h-2 bg-[#ebebeb] rounded-none"
+              className="w-full accent-[#222832] cursor-pointer h-2 bg-slate-200 rounded-lg"
             />
 
             <button
               type="button"
               onClick={() => handleStep('vendaProjetadaPerc', 5, 10)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold active:scale-95 transition-all shadow-xs"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -126,10 +127,10 @@ export default function TacticalCalculator({
         </div>
 
         {/* 2. Taxa Administrativa / Pátio (R$) */}
-        <div className="bg-[#fafafa] p-3.5 rounded-none border border-[#e6e6e6] space-y-1.5">
+        <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-1.5">
           <label className="font-bold text-[#262626] text-xs uppercase tracking-[0.5px] flex items-center justify-between">
             <span className="flex items-center">
-              <DollarSign className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" />
+              <DollarSign className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
               Taxa Admin / Pátio
             </span>
           </label>
@@ -137,7 +138,7 @@ export default function TacticalCalculator({
             <button
               type="button"
               onClick={() => handleStep('taxaAdministrativa', -100, 0)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold shrink-0 active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
               <Minus className="w-5 h-5" />
             </button>
@@ -149,13 +150,13 @@ export default function TacticalCalculator({
                 value={tacticalParams.taxaAdministrativa}
                 onChange={(e) => handleChange('taxaAdministrativa', e.target.value)}
                 placeholder="0,00"
-                className="w-full h-12 bg-white border border-[#cccccc] rounded-none pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#1c69d4]"
+                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
               />
             </div>
             <button
               type="button"
               onClick={() => handleStep('taxaAdministrativa', 100, 0)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold shrink-0 active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -164,10 +165,10 @@ export default function TacticalCalculator({
         </div>
 
         {/* 3. Guincho / Deslocamento (R$) */}
-        <div className="bg-[#fafafa] p-3.5 rounded-none border border-[#e6e6e6] space-y-1.5">
+        <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-1.5">
           <label className="font-bold text-[#262626] text-xs uppercase tracking-[0.5px] flex items-center justify-between">
             <span className="flex items-center">
-              <Truck className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" />
+              <Truck className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
               Guincho / Transporte
             </span>
           </label>
@@ -175,7 +176,7 @@ export default function TacticalCalculator({
             <button
               type="button"
               onClick={() => handleStep('guincho', -100, 0)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold shrink-0 active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
               <Minus className="w-5 h-5" />
             </button>
@@ -187,13 +188,13 @@ export default function TacticalCalculator({
                 value={tacticalParams.guincho}
                 onChange={(e) => handleChange('guincho', e.target.value)}
                 placeholder="0,00"
-                className="w-full h-12 bg-white border border-[#cccccc] rounded-none pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#1c69d4]"
+                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
               />
             </div>
             <button
               type="button"
               onClick={() => handleStep('guincho', 100, 0)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold shrink-0 active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -202,10 +203,10 @@ export default function TacticalCalculator({
         </div>
 
         {/* 4. Mecânica / Funilaria (R$) */}
-        <div className="bg-[#fafafa] p-3.5 rounded-none border border-[#e6e6e6] space-y-1.5">
+        <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-1.5">
           <label className="font-bold text-[#262626] text-xs uppercase tracking-[0.5px] flex items-center justify-between">
             <span className="flex items-center">
-              <Wrench className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" />
+              <Wrench className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
               Mecânica / Funilaria
             </span>
           </label>
@@ -213,7 +214,7 @@ export default function TacticalCalculator({
             <button
               type="button"
               onClick={() => handleStep('mecanica', -500, 0)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold shrink-0 active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
               <Minus className="w-5 h-5" />
             </button>
@@ -225,13 +226,13 @@ export default function TacticalCalculator({
                 value={tacticalParams.mecanica}
                 onChange={(e) => handleChange('mecanica', e.target.value)}
                 placeholder="0,00"
-                className="w-full h-12 bg-white border border-[#cccccc] rounded-none pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#1c69d4]"
+                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
               />
             </div>
             <button
               type="button"
               onClick={() => handleStep('mecanica', 500, 0)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold shrink-0 active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -240,10 +241,10 @@ export default function TacticalCalculator({
         </div>
 
         {/* 5. Documentação / Débitos (R$) */}
-        <div className="bg-[#fafafa] p-3.5 rounded-none border border-[#e6e6e6] space-y-1.5">
+        <div className="bg-[#fafafa] p-3.5 rounded-xl space-y-1.5">
           <label className="font-bold text-[#262626] text-xs uppercase tracking-[0.5px] flex items-center justify-between">
             <span className="flex items-center">
-              <FileText className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" />
+              <FileText className="w-3.5 h-3.5 text-[#222832] mr-1.5" />
               Documentação / Débitos
             </span>
           </label>
@@ -251,7 +252,7 @@ export default function TacticalCalculator({
             <button
               type="button"
               onClick={() => handleStep('documentacao', -200, 0)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold shrink-0 active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
               <Minus className="w-5 h-5" />
             </button>
@@ -263,13 +264,13 @@ export default function TacticalCalculator({
                 value={tacticalParams.documentacao}
                 onChange={(e) => handleChange('documentacao', e.target.value)}
                 placeholder="0,00"
-                className="w-full h-12 bg-white border border-[#cccccc] rounded-none pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#1c69d4]"
+                className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-9 pr-3 text-sm font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
               />
             </div>
             <button
               type="button"
               onClick={() => handleStep('documentacao', 200, 0)}
-              className="w-12 h-12 rounded-none bg-white border border-[#cccccc] hover:bg-[#ebebeb] flex items-center justify-center text-[#262626] font-bold shrink-0 active:bg-[#ebebeb] transition-all"
+              className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#262626] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
             >
               <Plus className="w-5 h-5" />
             </button>
@@ -280,22 +281,22 @@ export default function TacticalCalculator({
       </div>
 
       {/* 6. Lucro Líquido Desejado (Com Alternância R$ Fixo vs % FIPE) */}
-      <div className="p-4 rounded-none bg-[#1c69d4]/5 border-2 border-[#1c69d4] space-y-3">
+      <div className="p-4 rounded-xl bg-[#222832]/5 border border-[#222832]/10 space-y-3">
         
         {/* Toggle Modalidade Tabs */}
         <div className="flex items-center justify-between flex-wrap gap-2">
           <label className="font-bold text-sm text-[#262626] uppercase tracking-[0.5px] flex items-center">
-            <TrendingUp className="w-4 h-4 text-[#1c69d4] mr-1.5" />
+            <TrendingUp className="w-4 h-4 text-[#222832] mr-1.5" />
             Lucro Líquido Desejado
           </label>
 
-          <div className="flex items-center bg-white p-1 rounded-none border border-[#cccccc]">
+          <div className="flex items-center bg-white p-1 rounded-xl border border-slate-200 shadow-xs">
             <button
               type="button"
               onClick={() => setLucroTipo('absoluto')}
-              className={`px-3 py-1 rounded-none text-xs font-bold uppercase tracking-[0.5px] transition-all min-h-[36px] ${
+              className={`px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-[0.5px] transition-all min-h-[36px] ${
                 tacticalParams.lucroTipo === 'absoluto'
-                  ? 'bg-[#1c69d4] text-white'
+                  ? 'bg-[#222832] text-white shadow-xs'
                   : 'text-[#6b6b6b] hover:text-[#262626]'
               }`}
             >
@@ -304,9 +305,9 @@ export default function TacticalCalculator({
             <button
               type="button"
               onClick={() => setLucroTipo('percentual')}
-              className={`px-3 py-1 rounded-none text-xs font-bold uppercase tracking-[0.5px] transition-all min-h-[36px] ${
+              className={`px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-[0.5px] transition-all min-h-[36px] ${
                 tacticalParams.lucroTipo === 'percentual'
-                  ? 'bg-[#1c69d4] text-white'
+                  ? 'bg-[#222832] text-white shadow-xs'
                   : 'text-[#6b6b6b] hover:text-[#262626]'
               }`}
             >
@@ -322,25 +323,25 @@ export default function TacticalCalculator({
               <button
                 type="button"
                 onClick={() => handleStep('lucroDesejado', -500, 0)}
-                className="w-12 h-12 rounded-none bg-white border border-[#1c69d4] hover:bg-[#1c69d4]/10 flex items-center justify-center text-[#1c69d4] font-bold shrink-0 active:scale-95 transition-all"
+                className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#222832] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
               >
                 <Minus className="w-5 h-5" />
               </button>
               <div className="relative w-full">
-                <span className="absolute left-3 top-3 text-sm text-[#1c69d4] font-mono font-bold">R$</span>
+                <span className="absolute left-3 top-3 text-sm text-[#222832] font-mono font-bold">R$</span>
                 <input
                   type="number"
                   step="500"
                   value={tacticalParams.lucroDesejado}
                   onChange={(e) => handleChange('lucroDesejado', e.target.value)}
                   placeholder="0,00"
-                  className="w-full h-12 bg-white border border-[#1c69d4] rounded-none pl-10 pr-3 text-base font-mono font-bold text-[#262626] focus:outline-none"
+                  className="w-full h-12 bg-white border border-slate-200 rounded-xl pl-10 pr-3 text-base font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832]"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => handleStep('lucroDesejado', 500, 0)}
-                className="w-12 h-12 rounded-none bg-white border border-[#1c69d4] hover:bg-[#1c69d4]/10 flex items-center justify-center text-[#1c69d4] font-bold shrink-0 active:scale-95 transition-all"
+                className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#222832] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
               >
                 <Plus className="w-5 h-5" />
               </button>
@@ -354,7 +355,7 @@ export default function TacticalCalculator({
               <button
                 type="button"
                 onClick={() => handleStep('lucroPercFipe', -1, 0)}
-                className="w-12 h-12 rounded-none bg-white border border-[#1c69d4] hover:bg-[#1c69d4]/10 flex items-center justify-center text-[#1c69d4] font-bold shrink-0 active:scale-95 transition-all"
+                className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#222832] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
               >
                 <Minus className="w-5 h-5" />
               </button>
@@ -368,26 +369,26 @@ export default function TacticalCalculator({
                   value={tacticalParams.lucroPercFipe}
                   onChange={(e) => handleChange('lucroPercFipe', e.target.value)}
                   placeholder="10"
-                  className="w-full h-12 bg-white border border-[#1c69d4] rounded-none pr-9 pl-4 text-base font-mono font-bold text-[#262626] focus:outline-none text-right"
+                  className="w-full h-12 bg-white border border-slate-200 rounded-xl pr-9 pl-4 text-base font-mono font-bold text-[#262626] focus:outline-none focus:border-[#222832] text-right"
                 />
-                <span className="absolute right-3 top-3 text-sm text-[#1c69d4] font-mono font-bold">%</span>
+                <span className="absolute right-3 top-3 text-sm text-[#222832] font-mono font-bold">%</span>
               </div>
 
               <button
                 type="button"
                 onClick={() => handleStep('lucroPercFipe', 1, 0)}
-                className="w-12 h-12 rounded-none bg-white border border-[#1c69d4] hover:bg-[#1c69d4]/10 flex items-center justify-center text-[#1c69d4] font-bold shrink-0 active:scale-95 transition-all"
+                className="w-12 h-12 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 flex items-center justify-center text-[#222832] font-bold shrink-0 active:scale-95 transition-all shadow-xs"
               >
                 <Plus className="w-5 h-5" />
               </button>
             </div>
 
             {/* Conversão em Tempo Real do % da FIPE para R$ */}
-            <div className="p-2.5 rounded-none bg-white border border-[#1c69d4]/30 text-xs flex items-center justify-between">
+            <div className="p-2.5 rounded-lg bg-white border border-slate-200 text-xs flex items-center justify-between">
               <span className="text-[#6b6b6b] font-light">
                 {tacticalParams.lucroPercFipe}% de {formatBRL(fipeValue)}:
               </span>
-              <span className="font-mono font-bold text-[#1c69d4] text-sm">
+              <span className="font-mono font-bold text-[#222832] text-sm">
                 = {formatBRL(lucroCalculadoFipe)}
               </span>
             </div>

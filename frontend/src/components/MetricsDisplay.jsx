@@ -30,7 +30,7 @@ export default function MetricsDisplay({
       
       {/* Manual Selection Warning Banner */}
       {needsManualSelection && (
-        <div className="p-4 rounded-none bg-[#f59e0b]/10 border border-[#f59e0b]/40 text-[#262626] flex flex-col xs:flex-row xs:items-center justify-between gap-3">
+        <div className="p-4 rounded-xl bg-[#f59e0b]/10 text-[#262626] flex flex-col xs:flex-row xs:items-center justify-between gap-3 shadow-[0_16px_20px_0_rgba(0,0,0,0.04)]">
           <div className="flex items-start space-x-3">
             <AlertTriangle className="w-5 h-5 text-[#f59e0b] shrink-0 mt-0.5" />
             <div>
@@ -43,7 +43,7 @@ export default function MetricsDisplay({
           <button
             type="button"
             onClick={onOpenFipeModal}
-            className="h-10 px-4 rounded-none bg-[#1c69d4] hover:bg-[#0653b6] text-white font-bold text-xs uppercase tracking-[0.5px] shrink-0 transition-colors"
+            className="h-10 px-4 rounded-xl bg-[#1c69d4] hover:bg-[#0653b6] text-white font-bold text-xs uppercase tracking-[0.5px] shrink-0 transition-colors"
           >
             Trocar Versão ({sugestoesCount || 0})
           </button>
@@ -51,7 +51,7 @@ export default function MetricsDisplay({
       )}
 
       {/* FIPE Reference Header Card */}
-      <div className="bg-white rounded-none border border-[#e6e6e6] p-4 sm:p-5 flex flex-col xs:flex-row xs:items-center justify-between gap-3">
+      <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col xs:flex-row xs:items-center justify-between gap-3">
         <div>
           <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1.5px] block">
             Referência Oficial FIPE
@@ -67,7 +67,7 @@ export default function MetricsDisplay({
           </div>
         </div>
 
-        <div className="flex xs:flex-col items-center xs:items-end justify-between gap-2 pt-2 xs:pt-0 border-t xs:border-t-0 border-[#e6e6e6]">
+        <div className="flex xs:flex-col items-center xs:items-end justify-between gap-2 pt-2 xs:pt-0 border-t xs:border-t-0 border-slate-100">
           <div className="text-left xs:text-right">
             <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] block">Valor 100% FIPE</span>
             <span className="text-xl sm:text-2xl font-bold text-[#1c69d4] font-mono tracking-tight">
@@ -78,7 +78,7 @@ export default function MetricsDisplay({
           <button
             type="button"
             onClick={onOpenFipeModal}
-            className="h-10 px-4 rounded-none bg-[#fafafa] hover:bg-[#ebebeb] text-[#262626] text-xs font-bold uppercase tracking-[0.5px] border border-[#cccccc] transition-colors flex items-center space-x-1"
+            className="h-10 px-4 rounded-xl bg-[#fafafa] hover:bg-[#ebebeb] text-[#262626] text-xs font-bold uppercase tracking-[0.5px] border border-slate-200 transition-colors flex items-center space-x-1"
           >
             <span>Trocar Versão</span>
           </button>
@@ -89,7 +89,7 @@ export default function MetricsDisplay({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         
         {/* Preço de Venda Esperado */}
-        <div className="bg-white rounded-none border border-[#e6e6e6] p-3.5 space-y-1">
+        <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
           <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
             <TrendingUp className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" /> Venda ({metrics.vendaProjetadaPerc}%)
           </span>
@@ -100,7 +100,7 @@ export default function MetricsDisplay({
         </div>
 
         {/* Custos Fixos Totais */}
-        <div className="bg-white rounded-none border border-[#e6e6e6] p-3.5 space-y-1">
+        <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
           <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
             <Layers className="w-3.5 h-3.5 text-[#f59e0b] mr-1.5" /> Custos Fixos
           </span>
@@ -111,7 +111,7 @@ export default function MetricsDisplay({
         </div>
 
         {/* Custo Total de Aquisição */}
-        <div className="bg-white rounded-none border border-[#e6e6e6] p-3.5 space-y-1">
+        <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
           <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
             <ShieldCheck className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" /> Desembolso Total
           </span>

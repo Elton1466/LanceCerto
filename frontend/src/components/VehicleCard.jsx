@@ -18,13 +18,13 @@ export default function VehicleCard({ veiculo }) {
   const hasRealLance = Boolean(veiculo.lance_atual_formatado && veiculo.lance_atual_formatado !== 'A definir');
 
   return (
-    <div className="bg-white rounded-none border border-[#e6e6e6] p-4 sm:p-5 space-y-4">
+    <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-4 sm:p-5 space-y-4">
       
       {/* Top Title & Lote Badge */}
-      <div className="flex items-start justify-between gap-2 pb-3 border-b border-[#e6e6e6]">
+      <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="px-2 py-0.5 rounded-none bg-[#1a2129] text-white font-mono text-xs font-bold uppercase tracking-[0.5px]">
+            <span className="px-2 py-0.5 rounded-lg bg-[#222832] text-white font-mono text-xs font-bold uppercase tracking-[0.5px]">
               Lote {veiculo.lote_numero || 'N/A'}
             </span>
             {veiculo.leilao_id && (
@@ -39,20 +39,20 @@ export default function VehicleCard({ veiculo }) {
         </div>
       </div>
 
-      {/* Lance Atual Banner */}
-      <div className={`p-3.5 rounded-none flex items-center justify-between border transition-all ${
+      {/* Lance Atual Banner - justify-start gap-3 */}
+      <div className={`p-3.5 rounded-xl flex items-center justify-start gap-3 transition-all ${
         hasRealLance
-          ? 'bg-[#1c69d4]/5 border-[#1c69d4]'
-          : 'bg-[#fafafa] border-[#e6e6e6]'
+          ? 'bg-[#1c69d4]/10 text-[#1c69d4]'
+          : 'bg-[#fafafa] text-[#6b6b6b]'
       }`}>
-        <span className={`text-xs font-bold uppercase tracking-[0.5px] flex items-center ${
+        <span className={`text-xs font-bold uppercase tracking-[0.5px] flex items-center shrink-0 ${
           hasRealLance ? 'text-[#1c69d4]' : 'text-[#6b6b6b]'
         }`}>
           <Gavel className={`w-4 h-4 mr-2 shrink-0 ${hasRealLance ? 'text-[#1c69d4]' : 'text-[#6b6b6b]'}`} />
           Lance Atual no Leiloeiro:
         </span>
         <span className={`text-sm sm:text-base font-mono ${
-          hasRealLance ? 'font-bold text-[#1c69d4] text-base' : 'font-normal text-[#6b6b6b]'
+          hasRealLance ? 'font-bold text-[#1c69d4] text-base' : 'font-medium text-[#6b6b6b]'
         }`}>
           {veiculo.lance_atual_formatado || 'A definir'}
         </span>
@@ -60,7 +60,7 @@ export default function VehicleCard({ veiculo }) {
 
       {/* Main Image 16:9 on Surface Card */}
       <div className="space-y-2">
-        <div className="relative w-full aspect-video rounded-none overflow-hidden bg-[#fafafa] border border-[#e6e6e6]">
+        <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-[#fafafa]">
           {currentPhoto ? (
             <img 
               src={currentPhoto} 
@@ -75,7 +75,7 @@ export default function VehicleCard({ veiculo }) {
           )}
 
           {veiculo.fotos && veiculo.fotos.length > 1 && (
-            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-none bg-[#1a2129]/90 text-[11px] font-mono text-white">
+            <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-[#1a2129]/90 text-[11px] font-mono text-white">
               {selectedPhotoIndex + 1} / {veiculo.fotos.length}
             </div>
           )}
@@ -89,10 +89,10 @@ export default function VehicleCard({ veiculo }) {
                 key={idx}
                 type="button"
                 onClick={() => setSelectedPhotoIndex(idx)}
-                className={`relative w-14 h-10 rounded-none overflow-hidden shrink-0 border transition-all min-h-[40px] ${
+                className={`relative w-14 h-10 rounded-lg overflow-hidden shrink-0 border transition-all min-h-[40px] ${
                   selectedPhotoIndex === idx 
                     ? 'border-[#1c69d4] border-2' 
-                    : 'border-[#e6e6e6] opacity-60'
+                    : 'border-transparent opacity-60'
                 }`}
               >
                 <img src={img} alt={`Foto ${idx+1}`} className="w-full h-full object-cover" />
@@ -116,12 +116,12 @@ export default function VehicleCard({ veiculo }) {
               return (
                 <span
                   key={idx}
-                  className={`text-xs px-2.5 py-1 rounded-none font-bold uppercase tracking-[0.5px] border ${
+                  className={`text-xs px-2.5 py-1 rounded-lg font-bold uppercase tracking-[0.5px] ${
                     isDanger 
-                      ? 'bg-[#dc2626]/10 border-[#dc2626]/40 text-[#dc2626]' 
+                      ? 'bg-[#dc2626]/10 text-[#dc2626]' 
                       : isSuccess
-                      ? 'bg-[#22c55e]/10 border-[#22c55e]/40 text-[#15803d]'
-                      : 'bg-[#f59e0b]/10 border-[#f59e0b]/40 text-[#b45309]'
+                      ? 'bg-[#22c55e]/10 text-[#15803d]'
+                      : 'bg-[#f59e0b]/10 text-[#b45309]'
                   }`}
                 >
                   {tag}
@@ -134,7 +134,7 @@ export default function VehicleCard({ veiculo }) {
 
       {/* Specifications Spec-Cells */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
-        <div className="bg-[#fafafa] p-3 rounded-none border border-[#e6e6e6]">
+        <div className="bg-[#fafafa] p-3 rounded-xl">
           <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
             <Calendar className="w-3 h-3 text-[#9a9a9a] mr-1" /> Fab / Mod
           </span>
@@ -143,7 +143,7 @@ export default function VehicleCard({ veiculo }) {
           </span>
         </div>
 
-        <div className="bg-[#fafafa] p-3 rounded-none border border-[#e6e6e6]">
+        <div className="bg-[#fafafa] p-3 rounded-xl">
           <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
             <FileText className="w-3 h-3 text-[#9a9a9a] mr-1" /> Placa
           </span>
@@ -152,7 +152,7 @@ export default function VehicleCard({ veiculo }) {
           </span>
         </div>
 
-        <div className="bg-[#fafafa] p-3 rounded-none border border-[#e6e6e6]">
+        <div className="bg-[#fafafa] p-3 rounded-xl">
           <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
             <Fuel className="w-3 h-3 text-[#9a9a9a] mr-1" /> Combustível
           </span>
@@ -161,7 +161,7 @@ export default function VehicleCard({ veiculo }) {
           </span>
         </div>
 
-        <div className="bg-[#fafafa] p-3 rounded-none border border-[#e6e6e6]">
+        <div className="bg-[#fafafa] p-3 rounded-xl">
           <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] flex items-center">
             <Palette className="w-3 h-3 text-[#9a9a9a] mr-1" /> Cor
           </span>
@@ -173,7 +173,7 @@ export default function VehicleCard({ veiculo }) {
 
       {/* Additional details */}
       {(veiculo.local_leilao || veiculo.comitente) && (
-        <div className="text-xs text-[#6b6b6b] space-y-1.5 pt-3 border-t border-[#e6e6e6] font-light">
+        <div className="text-xs text-[#6b6b6b] space-y-1.5 pt-3 border-t border-slate-100 font-light">
           {veiculo.local_leilao && (
             <p className="flex items-center">
               <MapPin className="w-3.5 h-3.5 text-[#9a9a9a] mr-1.5 shrink-0" />
@@ -191,7 +191,7 @@ export default function VehicleCard({ veiculo }) {
 
       {/* Auctioneer Observations Accordion */}
       {veiculo.observacoes && (
-        <div className="border-t border-[#e6e6e6] pt-2">
+        <div className="border-t border-slate-100 pt-2">
           <button
             type="button"
             onClick={() => setShowObs(!showObs)}
@@ -202,7 +202,7 @@ export default function VehicleCard({ veiculo }) {
           </button>
           
           {showObs && (
-            <div className="mt-2 p-3 rounded-none bg-[#fafafa] border border-[#e6e6e6] text-xs text-[#3c3c3c] font-light leading-relaxed max-h-40 overflow-y-auto">
+            <div className="mt-2 p-3 rounded-xl bg-[#fafafa] text-xs text-[#3c3c3c] font-light leading-relaxed max-h-40 overflow-y-auto">
               {veiculo.observacoes}
             </div>
           )}
