@@ -7,42 +7,35 @@ export default {
   theme: {
     extend: {
       colors: {
-        fintech: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          950: '#020617',
-        },
-        emerald: {
-          50: '#ecfdf5',
-          100: '#d1fae5',
-          200: '#a7f3d0',
-          300: '#6ee7b7',
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669',
-          700: '#047857',
-          800: '#065f46',
-          900: '#064e3b',
-          950: '#022c22',
-        }
+        background: '#f0f3f5',
+        surface: '#ffffff',
+        primary: '#222832',
+        'on-primary': '#ffffff',
+        'text-main': '#222832',
+        'text-muted': '#5f646c',
+        accent: '#5f646c',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
-      minHeight: {
-        'touch': '48px',
+      fontWeight: {
+        normal: '500',
+        heading: '600',
       },
-      minWidth: {
-        'touch': '48px',
-      }
+      letterSpacing: {
+        tight: '-0.08px',
+      },
+      borderRadius: {
+        sm: '4px',
+        md: '10px',
+        lg: '12px',
+        xl: '16px',
+        pill: '9999px',
+      },
+      boxShadow: {
+        card: '0px 16px 20px 0px rgba(0, 0, 0, 0.04)',
+        elevated: '0px 16px 20px 0px rgba(0, 0, 0, 0.04)',
+      },
     },
   },
   plugins: [],

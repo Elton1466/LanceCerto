@@ -143,7 +143,7 @@ export default function App() {
   }, [selectedFipe, tacticalParams]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased font-sans pb-28 sm:pb-24">
+    <div className="min-h-screen flex flex-col bg-background text-text-main antialiased font-sans pb-28 sm:pb-24">
       
       {/* Top Mobile Navigation */}
       <Navbar isBackendOnline={isBackendOnline} />
@@ -226,18 +226,6 @@ export default function App() {
         sugestoesFipe={analysisData?.sugestoes_fipe}
         onSelectFipe={(item) => setSelectedFipe(item)}
       />
-
-      {/* Footer */}
-      <footer className="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500 mt-8">
-        <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-          <p>© 2026 LanceCerto - Calculadora Tática para Leilão (Freitas Leiloeiro).</p>
-          <div className="flex items-center space-x-3 text-slate-600 font-medium">
-            <span>FIPE Oficial</span>
-            <span>•</span>
-            <span>Blindagem Financeira Mobile</span>
-          </div>
-        </div>
-      </footer>
 
     </div>
   );

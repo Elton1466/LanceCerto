@@ -17,55 +17,55 @@ export default function StickyBottomBar({ metrics, lanceAtualLeiloeiro }) {
     : null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t-2 border-emerald-500 shadow-[0_-4px_20px_rgba(0,0,0,0.15)] px-4 py-3 sm:py-3">
+    <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#222832] border-t border-slate-700 shadow-2xl px-4 py-3.5 sm:py-3.5">
       <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
         
         {/* Left Info: Label & Status */}
-        <div className="flex items-center space-x-2.5">
-          <div className={`p-2.5 rounded-xl shrink-0 ${isViable ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}`}>
-            <Target className="w-5 h-5" />
+        <div className="flex items-center space-x-3">
+          <div className={`p-2.5 rounded-xl shrink-0 ${isViable ? 'bg-emerald-500 text-slate-950' : 'bg-rose-500 text-white'}`}>
+            <Target className="w-5 h-5 font-bold" />
           </div>
           <div>
-            <div className="flex items-center space-x-1.5">
-              <span className="text-[10px] sm:text-xs font-black uppercase tracking-wider text-slate-500">
-                Lance Máximo Teto
+            <div className="flex items-center space-x-2">
+              <span className="text-xs uppercase tracking-wider font-bold text-slate-300">
+                Lance Máximo Recomendado
               </span>
               {isViable ? (
-                <span className="text-[9px] px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 font-bold hidden xs:inline">
+                <span className="text-[10px] px-2 py-0.5 rounded-pill bg-emerald-500/20 text-emerald-400 font-semibold hidden xs:inline border border-emerald-500/30">
                   Lucro {formatBRL(lucroAbsoluto)}
                 </span>
               ) : (
-                <span className="text-[9px] px-1.5 py-0.2 rounded bg-rose-100 text-rose-800 font-bold">
+                <span className="text-[10px] px-2 py-0.5 rounded-pill bg-rose-500/20 text-rose-300 font-semibold border border-rose-500/30">
                   Inviável
                 </span>
               )}
             </div>
-            <p className="text-[11px] text-slate-600 font-medium hidden sm:block">
-              Teto seguro para o leilão (5% comissão)
+            <p className="text-[11px] text-slate-400 font-normal hidden sm:block">
+              Teto limite calculado com comissão de 5% e custos fixos
             </p>
           </div>
         </div>
 
-        {/* Right Info: Massive Bold Amount */}
+        {/* Right Info: Massive High Contrast White Amount */}
         <div className="text-right">
           {isViable ? (
             <div>
-              <div className="text-2xl sm:text-3xl font-black text-emerald-600 font-mono tracking-tight leading-none">
+              <div className="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight leading-none">
                 {formatBRL(lanceMaximo)}
               </div>
               {diffLanceAtual !== null && (
-                <div className={`text-[10px] sm:text-xs font-bold mt-0.5 ${diffLanceAtual >= 0 ? 'text-emerald-700' : 'text-rose-600'}`}>
-                  {diffLanceAtual >= 0 ? `Margem: +${formatBRL(diffLanceAtual)}` : `Ultrapassa por ${formatBRL(Math.abs(diffLanceAtual))}`}
+                <div className={`text-[11px] sm:text-xs font-semibold mt-1 ${diffLanceAtual >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                  {diffLanceAtual >= 0 ? `Margem: +${formatBRL(diffLanceAtual)}` : `Excede por ${formatBRL(Math.abs(diffLanceAtual))}`}
                 </div>
               )}
             </div>
           ) : (
             <div className="text-right">
-              <span className="text-base sm:text-xl font-bold text-rose-600 block leading-tight font-mono">
+              <span className="text-xl sm:text-2xl font-bold text-rose-400 block leading-tight font-mono">
                 R$ 0,00
               </span>
-              <span className="text-[10px] text-rose-700 font-semibold block">
-                Ajuste os custos
+              <span className="text-[10px] text-slate-400 font-normal block">
+                Ajuste as premissas
               </span>
             </div>
           )}
