@@ -167,59 +167,27 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
 
         lance_atual = None
         try:
-            # 1. Busca direta pelo input oculto nativo do Freitas Leiloeiro (id="hdMaiorLance")
-            input_maior_lance = soup.find('input', id=re.compile(r'^(?:hdMaiorLance|hdValorInicial|hdLanceAtual)$', re.IGNORECASE))
-            if not input_maior_lance:
-                input_maior_lance = soup.find('input', attrs={'name': re.compile(r'hdMaiorLance', re.IGNORECASE)})
-
-            if input_maior_lance and input_maior_lance.get('value'):
-                val_str = input_maior_lance.get('value').strip()
-                if val_str:
-                    lance_atual = normalize_currency(val_str)
-
-            # 2. Âncora estrita DOM: Busca o rótulo "Maior lance" no painel de lances
-            if lance_atual is None:
-                label_maior_lance = soup.find(string=re.compile(r'Maior\s*lance', re.IGNORECASE))
-                if label_maior_lance:
-                    lance_node = label_maior_lance.find_next(string=re.compile(r'R\$', re.IGNORECASE))
-                    if lance_node:
-                        val_match = re.search(r'R\$\s*([\d\.,]+)', lance_node.text if hasattr(lance_node, 'text') else str(lance_node))
-                        if val_match:
-                            lance_atual = normalize_currency(val_match.group(1))
-
-                    if lance_atual is None and label_maior_lance.parent:
-                        parent_text = label_maior_lance.parent.get_text(" ", strip=True)
-                        val_match = re.search(r'Maior\s*lance[:\s]*R\$\s*([\d\.,]+)', parent_text, re.IGNORECASE)
-                        if val_match:
-                            lance_atual = normalize_currency(val_match.group(1))
-
-            # 3. Fallback de rótulo para "Lance Inicial" / "Valor Inicial" se não houver "Maior lance"
-            if lance_atual is None:
-                label_inicial = soup.find(string=re.compile(r'Lance\s*Inicial|Valor\s*Inicial', re.IGNORECASE))
-                if label_inicial:
-                    lance_node = label_inicial.find_next(string=re.compile(r'R\$', re.IGNORECASE))
-                    if lance_node:
-                        val_match = re.search(r'R\$\s*([\d\.,]+)', lance_node.text if hasattr(lance_node, 'text') else str(lance_node))
-                        if val_match:
-                            lance_atual = normalize_currency(val_match.group(1))
-
-                    if lance_atual is None and label_inicial.parent:
-                        parent_text = label_inicial.parent.get_text(" ", strip=True)
-                        val_match = re.search(r'(?:Lance\s*Inicial|Valor\s*Inicial)[:\s]*R\$\s*([\d\.,]+)', parent_text, re.IGNORECASE)
-                        if val_match:
-                            lance_atual = normalize_currency(val_match.group(1))
-
-            # 4. Fallback estrito via Regex no HTML (limitando a 50 caracteres entre o rótulo e o valor R$)
-            if lance_atual is None:
-                lance_match = re.search(
-                    r'(?:Maior\s*lance|Lance\s*atual|Lance\s*inicial|Valor\s*inicial)[:\s]{0,20}[^R$\n\r<]{0,50}R\$\s*([\d\.,]+)',
-                    html,
-                    re.IGNORECASE
-                )
-                if lance_match:
-                    lance_atual = normalize_currency(lance_match.group(1))
-        except Exception:
-            lance_atual = None
+            # Tentativa 1: Via input oculto (Prioridade máxima)
+            hd_lance = soup.find('input', id='hdMaiorLance')
+            if hd_lance and hd_lance.get('value'):
+                valor_cru = hd_lance.get('value').strip()  # Ex: "10400,0"
+                if valor_cru:
+                    valor_limpo = valor_cru.replace('.', '').replace(',', '.')
+                    lance_atual = float(valor_limpo)
+            
+            # Tentativa 2: Via Div formatada (Caso o input não exista)
+            if not lance_atual:
+                dv_lance = soup.find('div', id='dvMaiorLance')
+                if dv_lance:
+                    txt_div = dv_lance.find('div', class_=re.compile(r'text-center'))
+                    if txt_div:
+                        texto_cru = txt_div.get_text(strip=True)  # Ex: "R$ 10.400,00"
+                        apenas_numeros = re.sub(r'[^\d,]', '', texto_cru)  # "10400,00"
+                        if apenas_numeros:
+                            lance_atual = float(apenas_numeros.replace(',', '.'))
+        except Exception as e:
+            # Falha silenciosa mantém lance_atual como None para exibir "A definir" no front
+            pass
 
         local_leilao = None
         loc_match = re.search(r'Local do leil[aã]o:\s*([^<\n\r]+)', html, re.IGNORECASE)
