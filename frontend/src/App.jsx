@@ -7,6 +7,7 @@ import MetricsDisplay from './components/MetricsDisplay';
 import FipeBottomSheet from './components/FipeBottomSheet';
 import StickyBottomBar from './components/StickyBottomBar';
 import LoadingSkeleton from './components/LoadingSkeleton';
+import { ThemeProvider } from './components/ThemeProvider';
 import { analyzeLotUrl, checkBackendHealth } from './services/api';
 
 const DEFAULT_TACTICAL_PARAMS = {
@@ -143,90 +144,92 @@ export default function App() {
   }, [selectedFipe, tacticalParams]);
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-background text-text-main antialiased font-sans pb-28 sm:pb-24">
-      
-      {/* Top Mobile Navigation */}
-      <Navbar isBackendOnline={isBackendOnline} />
-
-      {/* Main Content Area */}
-      <main className="flex-1">
+    <ThemeProvider defaultTheme="system">
+      <div className="min-h-[100dvh] flex flex-col bg-background text-text-main antialiased font-sans pb-28 sm:pb-24 transition-colors duration-300">
         
-        {/* Hero Section with URL Input */}
-        <HeroInput 
-          url={url}
-          setUrl={setUrl}
-          onAnalyze={handleAnalyze}
-          loading={loading}
-          error={error}
-        />
+        {/* Top Mobile Navigation */}
+        <Navbar isBackendOnline={isBackendOnline} />
 
-        {/* Loading Skeleton */}
-        {loading && (
-          <div className="max-w-4xl mx-auto p-4">
-            <LoadingSkeleton />
-          </div>
-        )}
+        {/* Main Content Area */}
+        <main className="flex-1">
+          
+          {/* Hero Section with URL Input */}
+          <HeroInput 
+            url={url}
+            setUrl={setUrl}
+            onAnalyze={handleAnalyze}
+            loading={loading}
+            error={error}
+          />
 
-        {/* Results and Tactical Calculator Section */}
-        {!loading && analysisData && (
-          <section id="results-section" className="max-w-5xl mx-auto px-3 sm:px-6 py-6 space-y-6 animate-fadeIn">
-            
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              
-              {/* Left Column: Vehicle Card & Photos */}
-              <div className="lg:col-span-5 space-y-4">
-                <VehicleCard 
-                  veiculo={analysisData.veiculo} 
-                />
-              </div>
-
-              {/* Right Column: FIPE & Tactical Inputs */}
-              <div className="lg:col-span-7 space-y-5">
-                
-                {/* Financial Metrics Breakdown */}
-                <MetricsDisplay 
-                  fipeItem={selectedFipe}
-                  onOpenFipeModal={() => setIsFipeModalOpen(true)}
-                  metrics={metrics}
-                  lanceAtualLeiloeiro={analysisData.veiculo.lance_atual}
-                  needsManualSelection={analysisData.fipe_needs_manual_selection}
-                  sugestoesCount={analysisData?.sugestoes_fipe?.length}
-                />
-
-                {/* Tactical Cost Inputs */}
-                <TacticalCalculator 
-                  fipeValue={metrics.fipeValue}
-                  tacticalParams={tacticalParams}
-                  setTacticalParams={setTacticalParams}
-                  onResetDefaults={handleResetDefaults}
-                />
-
-              </div>
-
+          {/* Loading Skeleton */}
+          {loading && (
+            <div className="max-w-4xl mx-auto p-4">
+              <LoadingSkeleton />
             </div>
+          )}
 
-          </section>
+          {/* Results and Tactical Calculator Section */}
+          {!loading && analysisData && (
+            <section id="results-section" className="max-w-5xl mx-auto px-3 sm:px-6 py-6 space-y-6 animate-fadeIn">
+              
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                {/* Left Column: Vehicle Card & Photos */}
+                <div className="lg:col-span-5 space-y-4">
+                  <VehicleCard 
+                    veiculo={analysisData.veiculo} 
+                  />
+                </div>
+
+                {/* Right Column: FIPE & Tactical Inputs */}
+                <div className="lg:col-span-7 space-y-5">
+                  
+                  {/* Financial Metrics Breakdown */}
+                  <MetricsDisplay 
+                    fipeItem={selectedFipe}
+                    onOpenFipeModal={() => setIsFipeModalOpen(true)}
+                    metrics={metrics}
+                    lanceAtualLeiloeiro={analysisData.veiculo.lance_atual}
+                    needsManualSelection={analysisData.fipe_needs_manual_selection}
+                    sugestoesCount={analysisData?.sugestoes_fipe?.length}
+                  />
+
+                  {/* Tactical Cost Inputs */}
+                  <TacticalCalculator 
+                    fipeValue={metrics.fipeValue}
+                    tacticalParams={tacticalParams}
+                    setTacticalParams={setTacticalParams}
+                    onResetDefaults={handleResetDefaults}
+                  />
+
+                </div>
+
+              </div>
+
+            </section>
+          )}
+
+        </main>
+
+        {/* Sticky Bottom Action Bar for Real-Time Bid Highlight */}
+        {!loading && analysisData && (
+          <StickyBottomBar 
+            metrics={metrics}
+            lanceAtualLeiloeiro={analysisData?.veiculo?.lance_atual}
+          />
         )}
 
-      </main>
-
-      {/* Sticky Bottom Action Bar for Real-Time Bid Highlight */}
-      {!loading && analysisData && (
-        <StickyBottomBar 
-          metrics={metrics}
-          lanceAtualLeiloeiro={analysisData?.veiculo?.lance_atual}
+        {/* Vaul Bottom Sheet Drawer for FIPE Version Switching */}
+        <FipeBottomSheet 
+          isOpen={isFipeModalOpen}
+          onClose={() => setIsFipeModalOpen(false)}
+          fipeSelecionada={selectedFipe}
+          sugestoesFipe={analysisData?.sugestoes_fipe}
+          onSelectFipe={(item) => setSelectedFipe(item)}
         />
-      )}
 
-      {/* Vaul Bottom Sheet Drawer for FIPE Version Switching */}
-      <FipeBottomSheet 
-        isOpen={isFipeModalOpen}
-        onClose={() => setIsFipeModalOpen(false)}
-        fipeSelecionada={selectedFipe}
-        sugestoesFipe={analysisData?.sugestoes_fipe}
-        onSelectFipe={(item) => setSelectedFipe(item)}
-      />
-
-    </div>
+      </div>
+    </ThemeProvider>
   );
 }

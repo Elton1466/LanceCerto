@@ -51,26 +51,26 @@ export default function MetricsDisplay({
       )}
 
       {/* FIPE Reference Header Card */}
-      <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col xs:flex-row xs:items-center justify-between gap-3">
+      <div className="bg-surface dark:bg-[#1a2129] text-text-main dark:text-[#f4f4f5] border border-hairline dark:border-[#262e38] rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-4 sm:p-5 flex flex-col xs:flex-row xs:items-center justify-between gap-3 transition-colors duration-300">
         <div>
-          <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1.5px] block">
+          <span className="text-[11px] font-bold text-muted dark:text-[#a1a1aa] uppercase tracking-[1.5px] block">
             Referência Oficial FIPE
           </span>
 
-          <h3 className="text-base sm:text-lg font-bold text-[#262626] mt-1 leading-snug uppercase">
+          <h3 className="text-base sm:text-lg font-bold text-text-main dark:text-[#f4f4f5] mt-1 leading-snug uppercase">
             {fipeItem?.modelo || 'Nenhum modelo FIPE selecionado'}
           </h3>
 
-          <div className="flex items-center space-x-2 text-xs text-[#6b6b6b] mt-1 font-light">
-            <span>Ano: <strong className="text-[#262626] font-bold">{fipeItem?.ano_modelo || '-'}</strong></span>
+          <div className="flex items-center space-x-2 text-xs text-muted dark:text-[#a1a1aa] mt-1 font-light">
+            <span>Ano: <strong className="text-text-main dark:text-[#f4f4f5] font-bold">{fipeItem?.ano_modelo || '-'}</strong></span>
             {fipeItem?.combustivel && <span>• {fipeItem.combustivel}</span>}
           </div>
         </div>
 
-        <div className="flex xs:flex-col items-center xs:items-end justify-between gap-2 pt-2 xs:pt-0 border-t xs:border-t-0 border-slate-100">
+        <div className="flex xs:flex-col items-center xs:items-end justify-between gap-2 pt-2 xs:pt-0 border-t xs:border-t-0 border-slate-100 dark:border-[#262e38]">
           <div className="text-left xs:text-right">
-            <span className="text-[10px] text-[#6b6b6b] uppercase font-bold tracking-[1px] block">Valor 100% FIPE</span>
-            <span className="text-xl sm:text-2xl font-bold text-[#1c69d4] font-mono tracking-tight">
+            <span className="text-[10px] text-muted dark:text-[#a1a1aa] uppercase font-bold tracking-[1px] block">Valor 100% FIPE</span>
+            <span className="text-xl sm:text-2xl font-bold text-[#1c69d4] dark:text-[#60a5fa] font-mono tracking-tight">
               {formatBRL(fipeValue)}
             </span>
           </div>
@@ -78,7 +78,7 @@ export default function MetricsDisplay({
           <button
             type="button"
             onClick={onOpenFipeModal}
-            className="h-10 px-4 rounded-xl bg-[#fafafa] hover:bg-[#ebebeb] text-[#262626] text-xs font-bold uppercase tracking-[0.5px] border border-slate-200 transition-colors flex items-center space-x-1"
+            className="h-10 px-4 rounded-xl bg-surface-soft dark:bg-[#222832] hover:bg-[#ebebeb] dark:hover:bg-[#2c3440] text-text-main dark:text-[#f4f4f5] text-xs font-bold uppercase tracking-[0.5px] border border-slate-200 dark:border-[#262e38] transition-colors flex items-center space-x-1"
           >
             <span>Trocar Versão</span>
           </button>
@@ -89,36 +89,36 @@ export default function MetricsDisplay({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         
         {/* Preço de Venda Esperado */}
-        <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
-          <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
+        <div className="bg-surface dark:bg-[#1a2129] border border-hairline dark:border-[#262e38] rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1 transition-colors duration-300">
+          <span className="text-[11px] font-bold text-muted dark:text-[#a1a1aa] uppercase tracking-[1px] flex items-center">
             <TrendingUp className="w-3.5 h-3.5 text-[#22c55e] mr-1.5" strokeWidth={1.5} /> Venda ({metrics.vendaProjetadaPerc}%)
           </span>
-          <div className="text-base sm:text-lg font-bold text-[#262626] font-mono">
+          <div className="text-base sm:text-lg font-bold text-text-main dark:text-[#f4f4f5] font-mono">
             {formatBRL(precoVendaEsperado)}
           </div>
-          <span className="text-[10px] text-[#6b6b6b] block font-light">Preço projetado no mercado</span>
+          <span className="text-[10px] text-muted dark:text-[#a1a1aa] block font-light">Preço projetado no mercado</span>
         </div>
 
         {/* Custos Fixos Totais */}
-        <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
-          <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
+        <div className="bg-surface dark:bg-[#1a2129] border border-hairline dark:border-[#262e38] rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1 transition-colors duration-300">
+          <span className="text-[11px] font-bold text-muted dark:text-[#a1a1aa] uppercase tracking-[1px] flex items-center">
             <Layers className="w-3.5 h-3.5 text-[#f59e0b] mr-1.5" strokeWidth={1.5} /> Custos Fixos
           </span>
-          <div className="text-base sm:text-lg font-bold text-[#b45309] font-mono">
+          <div className="text-base sm:text-lg font-bold text-[#b45309] dark:text-[#fbbf24] font-mono">
             {formatBRL(custosFixosTotais)}
           </div>
-          <span className="text-[10px] text-[#6b6b6b] block font-light">Pátio + Guincho + Peças + Doc</span>
+          <span className="text-[10px] text-muted dark:text-[#a1a1aa] block font-light">Pátio + Guincho + Peças + Doc</span>
         </div>
 
         {/* Custo Total de Aquisição */}
-        <div className="bg-white rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1">
-          <span className="text-[11px] font-bold text-[#6b6b6b] uppercase tracking-[1px] flex items-center">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#1c69d4] mr-1.5" strokeWidth={1.5} /> Desembolso Total
+        <div className="bg-surface dark:bg-[#1a2129] border border-hairline dark:border-[#262e38] rounded-xl shadow-[0_16px_20px_0_rgba(0,0,0,0.04)] p-3.5 space-y-1 transition-colors duration-300">
+          <span className="text-[11px] font-bold text-muted dark:text-[#a1a1aa] uppercase tracking-[1px] flex items-center">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#1c69d4] dark:text-[#60a5fa] mr-1.5" strokeWidth={1.5} /> Desembolso Total
           </span>
-          <div className="text-base sm:text-lg font-bold text-[#262626] font-mono">
+          <div className="text-base sm:text-lg font-bold text-text-main dark:text-[#f4f4f5] font-mono">
             {formatBRL(custoTotalAquisicao)}
           </div>
-          <span className="text-[10px] text-[#6b6b6b] block font-light">Lance + 5% Comiss. + Custos</span>
+          <span className="text-[10px] text-muted dark:text-[#a1a1aa] block font-light">Lance + 5% Comiss. + Custos</span>
         </div>
 
       </div>
