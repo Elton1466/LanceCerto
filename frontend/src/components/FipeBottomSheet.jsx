@@ -1,6 +1,7 @@
 import React from 'react';
 import { Drawer } from 'vaul';
 import { Check, X, ShieldCheck, AlertCircle } from 'lucide-react';
+import { formatFipeYear } from '../utils/formatters';
 
 export default function FipeBottomSheet({ 
   isOpen, 
@@ -86,7 +87,7 @@ export default function FipeBottomSheet({
                       </div>
 
                       <div className="flex items-center space-x-2 text-[11px] text-muted dark:text-[#8E8E93] font-light">
-                        <span>Ano: <strong className="text-text-main dark:text-white font-bold tabular-nums">{item.ano_modelo}</strong></span>
+                        <span>Ano: <strong className="text-text-main dark:text-white font-bold tabular-nums">{formatFipeYear(item.ano_modelo)}</strong></span>
                         {item.combustivel && <span>• {item.combustivel}</span>}
                         {item.codigo_fipe && <span>• Cód: <span className="font-mono tabular-nums">{item.codigo_fipe}</span></span>}
                       </div>

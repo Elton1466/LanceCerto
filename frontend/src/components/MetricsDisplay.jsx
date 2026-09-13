@@ -2,6 +2,7 @@ import React from 'react';
 import { 
   TrendingUp, Layers, ShieldCheck, AlertTriangle
 } from 'lucide-react';
+import { formatFipeYear } from '../utils/formatters';
 
 export default function MetricsDisplay({
   fipeItem,
@@ -62,7 +63,7 @@ export default function MetricsDisplay({
           </h3>
 
           <div className="flex items-center space-x-2 text-xs text-muted dark:text-[#8E8E93] mt-1 font-light">
-            <span>Ano: <strong className="text-text-main dark:text-white font-bold tabular-nums">{fipeItem?.ano_modelo || '-'}</strong></span>
+            <span>Ano: <strong className="text-text-main dark:text-white font-bold tabular-nums">{formatFipeYear(fipeItem?.ano_modelo) || '-'}</strong></span>
             {fipeItem?.combustivel && <span>• {fipeItem.combustivel}</span>}
           </div>
         </div>

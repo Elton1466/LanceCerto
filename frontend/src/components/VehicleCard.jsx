@@ -3,6 +3,7 @@ import {
   Car, Calendar, Fuel, Palette, MapPin, 
   Building2, ChevronDown, ChevronUp, AlertTriangle, FileText
 } from 'lucide-react';
+import { formatFipeYear } from '../utils/formatters';
 
 export default function VehicleCard({ veiculo }) {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
@@ -119,7 +120,7 @@ export default function VehicleCard({ veiculo }) {
             <Calendar className="w-3.5 h-3.5 text-text-main dark:text-white mr-1" strokeWidth={1.5} /> Fab / Mod
           </span>
           <span className="text-xs sm:text-sm font-bold text-text-main dark:text-white font-mono tabular-nums mt-0.5 block">
-            {veiculo.ano_fabricacao || '-'}/{veiculo.ano_modelo || '-'}
+            {formatFipeYear(veiculo.ano_fabricacao) || '-'}/{formatFipeYear(veiculo.ano_modelo) || '-'}
           </span>
         </div>
 

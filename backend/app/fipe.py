@@ -186,8 +186,8 @@ async def _search_single_category(
             matching_ano = None
             if target_year:
                 matching_ano = next((a for a in anos_res if str(target_year) in a.get("codigo", "") or str(target_year) in a.get("nome", "")), None)
-                if not matching_ano and target_year in [2025, 2026]:
-                    matching_ano = next((a for a in anos_res if "32000" in a.get("codigo", "")), None)
+                if not matching_ano and target_year >= 2024:
+                    matching_ano = next((a for a in anos_res if "32000" in str(a.get("codigo", "")) or "32000" in str(a.get("nome", ""))), None)
             
             if not matching_ano and len(anos_res) > 0:
                 matching_ano = anos_res[0]

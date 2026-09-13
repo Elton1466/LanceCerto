@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Check, Search, ShieldCheck, Sparkles, AlertCircle } from 'lucide-react';
+import { formatFipeYear } from '../utils/formatters';
 
 export default function FipeSelectorModal({ 
   isOpen, 
@@ -72,7 +73,7 @@ export default function FipeSelectorModal({
                       )}
                     </div>
                     <div className="flex items-center space-x-3 text-xs text-slate-500 dark:text-slate-400">
-                      <span>Ano: <strong className="text-slate-700 dark:text-slate-300">{item.ano_modelo}</strong></span>
+                      <span>Ano: <strong className="text-slate-700 dark:text-slate-300">{formatFipeYear(item.ano_modelo)}</strong></span>
                       {item.combustivel && <span>• {item.combustivel}</span>}
                       {item.codigo_fipe && <span>• Cód: <span className="font-mono text-slate-700 dark:text-slate-300">{item.codigo_fipe}</span></span>}
                     </div>
