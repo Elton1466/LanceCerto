@@ -77,6 +77,44 @@ async def get_model_years(client: httpx.AsyncClient, marca_id: str, modelo_id: i
         return anos.get("anos", []) if isinstance(anos, dict) else anos
     return []
 
+def find_best_year_match(fipe_years_list: List[Dict[str, Any]], target_year: Optional[int]) -> Optional[Dict[str, Any]]:
+    """
+    Filtra a lista de anos da FIPE buscando correspondência exata com o target_year do leilão.
+    Limpa sufixos de combustível (ex: '2024-1' -> '2024') antes de comparar.
+    """
+    if not fipe_years_list:
+        return None
+
+    if not target_year:
+        return fipe_years_list[0]
+
+    target_str = str(target_year)
+
+    # Tentativa 1: Busca o ano exato comparando o código sanitizado (ex: "2024-1" -> "2024")
+    for fipe_year_obj in fipe_years_list:
+        raw_code = str(fipe_year_obj.get("codigo", fipe_year_obj.get("ano", "")))
+        clean_year = raw_code.split('-')[0].strip()
+        if clean_year == target_str:
+            return fipe_year_obj
+
+    # Tentativa 1.5: Busca pelo nome (ex: "2024 Gasolina" -> "2024")
+    for fipe_year_obj in fipe_years_list:
+        raw_name = str(fipe_year_obj.get("nome", ""))
+        clean_name_year = raw_name.split()[0].strip() if raw_name else ""
+        if clean_name_year == target_str:
+            return fipe_year_obj
+
+    # Tentativa 2: Fallback para "32000" (Zero KM) APENAS se target_year >= 2025
+    if target_year >= 2025:
+        for fipe_year_obj in fipe_years_list:
+            raw_code = str(fipe_year_obj.get("codigo", fipe_year_obj.get("ano", "")))
+            clean_year = raw_code.split('-')[0].strip()
+            if clean_year == "32000":
+                return fipe_year_obj
+
+    # Tentativa 3: Retorna o mais recente se nada bater
+    return fipe_years_list[0]
+
 def match_fipe_brand(marca_raw: str, marcas_list: List[Dict[str, Any]], tipo: str = "carros") -> Optional[Dict[str, Any]]:
     if not marca_raw or not marcas_list:
         return None
@@ -183,15 +221,7 @@ async def _search_single_category(
     for m in top_candidates:
         anos_res = await get_model_years(client, marca_id, m["codigo"], tipo)
         if isinstance(anos_res, list) and len(anos_res) > 0:
-            matching_ano = None
-            if target_year:
-                matching_ano = next((a for a in anos_res if str(target_year) in a.get("codigo", "") or str(target_year) in a.get("nome", "")), None)
-                if not matching_ano and target_year >= 2024:
-                    matching_ano = next((a for a in anos_res if "32000" in str(a.get("codigo", "")) or "32000" in str(a.get("nome", ""))), None)
-            
-            if not matching_ano and len(anos_res) > 0:
-                matching_ano = anos_res[0]
-
+            matching_ano = find_best_year_match(anos_res, target_year)
             if matching_ano:
                 valid_models_for_year.append((m, matching_ano["codigo"]))
         await asyncio.sleep(0.1)
