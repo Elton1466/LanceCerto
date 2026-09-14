@@ -270,7 +270,9 @@ export default function TacticalCalculator({
               <Plus className="w-5 h-5 text-text-main dark:text-white" strokeWidth={2} />
             </button>
           </div>
-          <p className="text-[11px] text-muted dark:text-[#8E8E93] font-light">DETRAN, vistorias, multas e transferência</p>
+          <p className="text-[11px] leading-tight text-muted dark:text-[#8E8E93] font-light mt-1.5">
+            Detran (R$ 430) • Laudo (R$ 150) • Placa (R$ 150) • Cartório (R$ 70). Some multas e IPVA do edital a este valor.
+          </p>
         </div>
 
       </div>
