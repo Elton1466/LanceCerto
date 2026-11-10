@@ -1,13 +1,14 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Car, Calendar, Fuel, Palette, MapPin, 
-  Building2, ChevronDown, ChevronUp, AlertTriangle, FileText
+  Building2, ChevronDown, ChevronUp, AlertTriangle, FileText, Gavel
 } from 'lucide-react';
 import { formatFipeYear } from '../utils/formatters';
 
-export default function VehicleCard({ veiculo }) {
+export default function VehicleCard({ veiculo, lanceMaximo }) {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   const [showObs, setShowObs] = useState(false);
+  const [animatedWidth, setAnimatedWidth] = useState(0);
 
   if (!veiculo) return null;
 
@@ -16,6 +17,45 @@ export default function VehicleCard({ veiculo }) {
     : veiculo.imagem_principal;
 
   const hasTags = veiculo.tags_condicao && veiculo.tags_condicao.length > 0;
+
+  // Lógica e sanitização numérica para o Termômetro de Viabilidade
+  const numLanceAtual = typeof veiculo?.lance_atual === 'number'
+    ? veiculo.lance_atual
+    : parseFloat(String(veiculo?.lance_atual || '').replace(/\./g, '').replace(',', '.'));
+  const numLanceMaximo = typeof lanceMaximo === 'number'
+    ? lanceMaximo
+    : parseFloat(String(lanceMaximo || '').replace(/\./g, '').replace(',', '.'));
+
+  const validLanceAtual = !isNaN(numLanceAtual) && isFinite(numLanceAtual) && numLanceAtual > 0 ? numLanceAtual : 0;
+  const validLanceMaximo = !isNaN(numLanceMaximo) && isFinite(numLanceMaximo) && numLanceMaximo > 0 ? numLanceMaximo : 0;
+
+  const isDefinido = validLanceAtual > 0 && validLanceMaximo > 0;
+  const riskPercentage = isDefinido ? Math.min((validLanceAtual / validLanceMaximo) * 100, 100) : 0;
+
+  let termometroColor = "bg-[#30D158]";
+  let statusText = "MARGEM SEGURA";
+  let statusColorText = "text-[#30D158]";
+
+  if (riskPercentage >= 100) {
+    termometroColor = "bg-[#FF453A]";
+    statusText = "INVIÁVEL (TETO ATINGIDO)";
+    statusColorText = "text-[#FF453A]";
+  } else if (riskPercentage >= 85) {
+    termometroColor = "bg-[#FF9F0A]";
+    statusText = "ATENÇÃO (MARGEM CURTA)";
+    statusColorText = "text-[#FF9F0A]";
+  }
+
+  useEffect(() => {
+    if (isDefinido) {
+      const timer = requestAnimationFrame(() => {
+        setAnimatedWidth(riskPercentage);
+      });
+      return () => cancelAnimationFrame(timer);
+    } else {
+      setAnimatedWidth(0);
+    }
+  }, [isDefinido, riskPercentage, veiculo?.lote_numero]);
 
   return (
     <div className="bg-surface dark:bg-[#1C1C1E] text-text-main dark:text-white rounded-3xl p-5 space-y-4 border border-hairline dark:border-[#38383A] transition-colors duration-300 shadow-sm">
@@ -37,6 +77,45 @@ export default function VehicleCard({ veiculo }) {
             {veiculo.marca_extraida || ''} <span className="text-primary dark:text-[#0A84FF]">{veiculo.modelo_extraido || veiculo.titulo_bruto}</span>
           </h2>
         </div>
+      </div>
+
+      {/* Lance Atual & Termômetro de Viabilidade */}
+      <div className="p-3.5 rounded-2xl bg-surface-soft/60 dark:bg-[#161618] border border-hairline dark:border-[#2C2C2E] transition-all">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-xs font-bold uppercase tracking-wide flex items-center shrink-0 text-muted dark:text-[#8E8E93]">
+            <Gavel className="w-4 h-4 mr-2 shrink-0 text-primary dark:text-[#0A84FF]" strokeWidth={1.5} />
+            Lance Atual no Leiloeiro:
+          </span>
+          <span className="text-sm sm:text-base font-mono font-bold tabular-nums text-text-main dark:text-white">
+            {veiculo.lance_atual_formatado || (validLanceAtual > 0 ? `R$ ${validLanceAtual.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'A definir')}
+          </span>
+        </div>
+
+        {isDefinido && (
+          <div className="mt-3 flex flex-col gap-1.5">
+            <div className="flex justify-between items-center text-[10px] font-bold tracking-wider uppercase">
+              <span className="text-[#8E8E93]">
+                Viabilidade
+              </span>
+              <span className={statusColorText}>
+                {statusText}
+              </span>
+            </div>
+            <div
+              className="h-2 w-full bg-slate-200 dark:bg-[#2C2C2E] rounded-full overflow-hidden"
+              role="progressbar"
+              aria-valuenow={Math.round(riskPercentage)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-label="Consumo do limite máximo de lance"
+            >
+              <div
+                className={`h-full rounded-full transition-all duration-500 ease-out motion-reduce:transition-none ${termometroColor}`}
+                style={{ width: `${animatedWidth}%` }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Main Image 16:9 on Surface Card */}

@@ -175,6 +175,7 @@ export default function App() {
                 <div className="lg:col-span-5 space-y-4">
                   <VehicleCard 
                     veiculo={analysisData.veiculo} 
+                    lanceMaximo={metrics.lanceMaximo}
                   />
                 </div>
 
