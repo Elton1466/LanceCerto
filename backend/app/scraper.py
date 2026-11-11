@@ -167,27 +167,29 @@ async def scrape_freitas_lot(url: str) -> VehicleScrapeResult:
 
         lance_atual = None
         try:
-            # Tentativa 1: Via input oculto (Prioridade máxima)
+            # 1ª Tentativa: Busca o input oculto diretamente pelo ID sem Regex
             hd_lance = soup.find('input', id='hdMaiorLance')
             if hd_lance and hd_lance.get('value'):
-                valor_cru = hd_lance.get('value').strip()  # Ex: "10400,0"
+                valor_cru = hd_lance.get('value').strip() # Vem como "51000,0"
                 if valor_cru:
                     valor_limpo = valor_cru.replace('.', '').replace(',', '.')
                     lance_atual = float(valor_limpo)
-            
-            # Tentativa 2: Via Div formatada (Caso o input não exista)
+
+            # 2ª Tentativa (Fallback): Procura o texto dentro da div principal
             if not lance_atual:
                 dv_lance = soup.find('div', id='dvMaiorLance')
                 if dv_lance:
-                    txt_div = dv_lance.find('div', class_=re.compile(r'text-center'))
-                    if txt_div:
-                        texto_cru = txt_div.get_text(strip=True)  # Ex: "R$ 10.400,00"
-                        apenas_numeros = re.sub(r'[^\d,]', '', texto_cru)  # "10400,00"
-                        if apenas_numeros:
-                            lance_atual = float(apenas_numeros.replace(',', '.'))
-        except Exception as e:
-            # Falha silenciosa mantém lance_atual como None para exibir "A definir" no front
-            pass
+                    # Busca todas as divs internas e verifica qual contém "R$"
+                    for div in dv_lance.find_all('div'):
+                        texto_div = div.get_text(strip=True)
+                        if "R$" in texto_div:
+                            # Isola apenas os números e a vírgula de "R$ 51.000,00"
+                            apenas_numeros = "".join(c for c in texto_div if c.isdigit() or c == ',')
+                            if apenas_numeros:
+                                lance_atual = float(apenas_numeros.replace(',', '.'))
+                                break
+        except Exception:
+            pass # Mantém o None se tudo falhar, exibindo "A definir" no frontend
 
         local_leilao = None
         loc_match = re.search(r'Local do leil[aã]o:\s*([^<\n\r]+)', html, re.IGNORECASE)
