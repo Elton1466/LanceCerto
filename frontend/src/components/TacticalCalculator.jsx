@@ -3,6 +3,7 @@ import {
   Percent, DollarSign, Truck, Wrench, FileText, 
   TrendingUp, RefreshCw, Plus, Minus
 } from 'lucide-react';
+import { formatBRL } from '../utils/formatters';
 
 export default function TacticalCalculator({
   fipeValue,
@@ -40,14 +41,6 @@ export default function TacticalCalculator({
   const lucroCalculadoFipe = fipeValue && tacticalParams.lucroTipo === 'percentual'
     ? fipeValue * ((Number(tacticalParams.lucroPercFipe) || 0) / 100)
     : 0;
-
-  const formatBRL = (val) => {
-    return (val || 0).toLocaleString('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-      minimumFractionDigits: 2
-    });
-  };
 
   return (
     <div className="bg-surface dark:bg-[#1C1C1E] text-text-main dark:text-white rounded-3xl p-5 sm:p-6 space-y-5 border border-hairline dark:border-[#38383A] transition-colors duration-300 shadow-sm">

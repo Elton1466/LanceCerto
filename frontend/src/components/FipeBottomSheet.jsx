@@ -23,7 +23,7 @@ export default function FipeBottomSheet({
           
           {/* Drag Handle Bar */}
           <div className="p-3 bg-surface dark:bg-[#1C1C1E] flex flex-col items-center shrink-0 rounded-t-3xl">
-            <div className="w-10 h-1 bg.slate-300 dark:bg-[#38383A] rounded-full mb-1" />
+            <div className="w-10 h-1 bg-slate-300 dark:bg-[#38383A] rounded-full mb-1" />
           </div>
 
           {/* Drawer Header */}

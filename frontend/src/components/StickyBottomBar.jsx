@@ -1,16 +1,9 @@
 import React from 'react';
 import { Target } from 'lucide-react';
+import { formatBRL } from '../utils/formatters';
 
 export default function StickyBottomBar({ metrics }) {
   const { lanceMaximo, isViable, lucroAbsoluto } = metrics;
-
-  const formatBRL = (val) => {
-    return (val || 0).toLocaleString('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-      minimumFractionDigits: 2
-    });
-  };
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-40 bg-surface/90 dark:bg-[#1C1C1E]/90 backdrop-blur-md border-t border-hairline dark:border-[#38383A] px-4 pt-3.5 pb-[calc(0.875rem+env(safe-area-inset-bottom))] transition-colors duration-300">

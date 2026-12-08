@@ -4,47 +4,29 @@ import {
   Building2, ChevronDown, ChevronUp, AlertTriangle, FileText, Gavel
 } from 'lucide-react';
 import { formatFipeYear } from '../utils/formatters';
+import { evaluateBidViability } from '../utils/calculator';
 
 export default function VehicleCard({ veiculo, lanceMaximo }) {
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   const [showObs, setShowObs] = useState(false);
   const [animatedWidth, setAnimatedWidth] = useState(0);
 
-  if (!veiculo) return null;
+  const {
+    validLanceAtual,
+    isDefinido,
+    riskPercentage,
+    status,
+    statusText,
+  } = evaluateBidViability(veiculo?.lance_atual, lanceMaximo);
 
-  const currentPhoto = veiculo.fotos && veiculo.fotos.length > 0
-    ? veiculo.fotos[selectedPhotoIndex]
-    : veiculo.imagem_principal;
+  const termometroColor =
+    status === 'danger' ? 'bg-[#FF453A]' : status === 'warning' ? 'bg-[#FF9F0A]' : 'bg-[#30D158]';
+  const statusColorText =
+    status === 'danger' ? 'text-[#FF453A]' : status === 'warning' ? 'text-[#FF9F0A]' : 'text-[#30D158]';
 
-  const hasTags = veiculo.tags_condicao && veiculo.tags_condicao.length > 0;
-
-  // Lógica e sanitização numérica para o Termômetro de Viabilidade
-  const numLanceAtual = typeof veiculo?.lance_atual === 'number'
-    ? veiculo.lance_atual
-    : parseFloat(String(veiculo?.lance_atual || '').replace(/\./g, '').replace(',', '.'));
-  const numLanceMaximo = typeof lanceMaximo === 'number'
-    ? lanceMaximo
-    : parseFloat(String(lanceMaximo || '').replace(/\./g, '').replace(',', '.'));
-
-  const validLanceAtual = !isNaN(numLanceAtual) && isFinite(numLanceAtual) && numLanceAtual > 0 ? numLanceAtual : 0;
-  const validLanceMaximo = !isNaN(numLanceMaximo) && isFinite(numLanceMaximo) && numLanceMaximo > 0 ? numLanceMaximo : 0;
-
-  const isDefinido = validLanceAtual > 0 && validLanceMaximo > 0;
-  const riskPercentage = isDefinido ? Math.min((validLanceAtual / validLanceMaximo) * 100, 100) : 0;
-
-  let termometroColor = "bg-[#30D158]";
-  let statusText = "MARGEM SEGURA";
-  let statusColorText = "text-[#30D158]";
-
-  if (riskPercentage >= 100) {
-    termometroColor = "bg-[#FF453A]";
-    statusText = "INVIÁVEL (TETO ATINGIDO)";
-    statusColorText = "text-[#FF453A]";
-  } else if (riskPercentage >= 85) {
-    termometroColor = "bg-[#FF9F0A]";
-    statusText = "ATENÇÃO (MARGEM CURTA)";
-    statusColorText = "text-[#FF9F0A]";
-  }
+  useEffect(() => {
+    setSelectedPhotoIndex(0);
+  }, [veiculo?.url, veiculo?.lote_numero]);
 
   useEffect(() => {
     if (isDefinido) {
@@ -52,10 +34,19 @@ export default function VehicleCard({ veiculo, lanceMaximo }) {
         setAnimatedWidth(riskPercentage);
       });
       return () => cancelAnimationFrame(timer);
-    } else {
-      setAnimatedWidth(0);
     }
+    setAnimatedWidth(0);
+    return undefined;
   }, [isDefinido, riskPercentage, veiculo?.lote_numero]);
+
+  if (!veiculo) return null;
+
+  const currentPhoto =
+    veiculo.fotos && veiculo.fotos.length > 0
+      ? veiculo.fotos[selectedPhotoIndex] || veiculo.fotos[0]
+      : veiculo.imagem_principal;
+
+  const hasTags = veiculo.tags_condicao && veiculo.tags_condicao.length > 0;
 
   return (
     <div className="bg-surface dark:bg-[#1C1C1E] text-text-main dark:text-white rounded-3xl p-5 space-y-4 border border-hairline dark:border-[#38383A] transition-colors duration-300 shadow-sm">

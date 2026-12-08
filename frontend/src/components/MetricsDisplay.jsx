@@ -2,7 +2,7 @@ import React from 'react';
 import { 
   TrendingUp, Layers, ShieldCheck, AlertTriangle
 } from 'lucide-react';
-import { formatFipeYear } from '../utils/formatters';
+import { formatBRL, formatFipeYear } from '../utils/formatters';
 
 export default function MetricsDisplay({
   fipeItem,
@@ -17,14 +17,6 @@ export default function MetricsDisplay({
     custosFixosTotais,
     custoTotalAquisicao,
   } = metrics;
-
-  const formatBRL = (val) => {
-    return (val || 0).toLocaleString('pt-BR', {
-      style: 'currency',
-      currency: 'BRL',
-      minimumFractionDigits: 2
-    });
-  };
 
   return (
     <div className="space-y-4">

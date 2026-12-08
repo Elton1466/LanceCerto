@@ -1,33 +1,50 @@
 import asyncio
-import re
+import logging
+import os
+from typing import Any, Dict, List, Optional, Tuple
+
 import httpx
 from thefuzz import fuzz
-from typing import Optional, List, Dict, Tuple, Any
-import logging
 
 from app.models import FipeItem
 from app.utils import (
-    BRAND_ALIASES_CARROS, 
-    BRAND_ALIASES_MOTOS, 
-    normalize_currency, 
-    normalize_model_query
+    BRAND_ALIASES_CARROS,
+    BRAND_ALIASES_MOTOS,
+    normalize_currency,
+    normalize_model_query,
 )
 
 logger = logging.getLogger(__name__)
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 LanceCerto/2.0"
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36 LanceCerto/2.1"
+    )
 }
 
-FIPE_PARALLELUM_URL = "https://parallelum.com.br/fipe/api/v1"
-BRASIL_API_URL = "https://brasilapi.com.br/api/fipe"
+FIPE_PARALLELUM_URL = os.getenv("FIPE_PARALLELUM_URL", "https://parallelum.com.br/fipe/api/v1")
+BRASIL_API_URL = os.getenv("BRASIL_API_URL", "https://brasilapi.com.br/api/fipe")
+HTTP_VERIFY_SSL = os.getenv("HTTP_VERIFY_SSL", "false").lower() == "true"
 
-SEMAPHORE = asyncio.Semaphore(1)
+_SEMAPHORES: Dict[int, asyncio.Semaphore] = {}
+
+
+def _get_semaphore() -> asyncio.Semaphore:
+    """Retorna um Semaphore associado ao event loop ativo (seguro em múltiplos loops/testes)."""
+    loop_id = id(asyncio.get_running_loop())
+    semaphore = _SEMAPHORES.get(loop_id)
+    if semaphore is None:
+        semaphore = asyncio.Semaphore(1)
+        _SEMAPHORES[loop_id] = semaphore
+    return semaphore
+
 
 async def safe_get(client: httpx.AsyncClient, url: str, retries: int = 2) -> Optional[httpx.Response]:
     """Executa requisição GET respeitando semáforo e timeout rápido para Vercel Serverless (3.5s)."""
+    semaphore = _get_semaphore()
     for attempt in range(retries + 1):
-        async with SEMAPHORE:
+        async with semaphore:
             try:
                 resp = await client.get(url, headers=HEADERS, timeout=3.5)
                 if resp.status_code == 200:
@@ -37,7 +54,7 @@ async def safe_get(client: httpx.AsyncClient, url: str, retries: int = 2) -> Opt
                     await asyncio.sleep(wait_time)
             except Exception as e:
                 if attempt == retries:
-                    logger.warning(f"Falha na requisição {url}: {e}")
+                    logger.warning("Falha na requisição %s: %s", url, e)
                 await asyncio.sleep(0.2)
     return None
 
@@ -56,7 +73,7 @@ async def get_fipe_marcas(client: httpx.AsyncClient, tipo: str = "carros") -> Li
     resp = await safe_get(client, paral_url)
     if resp and resp.status_code == 200:
         return resp.json()
-    
+
     return []
 
 async def get_fipe_modelos(client: httpx.AsyncClient, marca_id: str, tipo: str = "carros") -> List[Dict[str, Any]]:
@@ -118,10 +135,10 @@ def find_best_year_match(fipe_years_list: List[Dict[str, Any]], target_year: Opt
 def match_fipe_brand(marca_raw: str, marcas_list: List[Dict[str, Any]], tipo: str = "carros") -> Optional[Dict[str, Any]]:
     if not marca_raw or not marcas_list:
         return None
-    
+
     marca_clean = marca_raw.strip().upper()
     aliases = BRAND_ALIASES_MOTOS if tipo == "motos" else BRAND_ALIASES_CARROS
-    
+
     alias_target = aliases.get(marca_clean)
     if alias_target:
         for m in marcas_list:
@@ -142,7 +159,7 @@ def match_fipe_brand(marca_raw: str, marcas_list: List[Dict[str, Any]], tipo: st
         if score > best_score and score >= 60:
             best_score = score
             best_brand = m
-            
+
     return best_brand
 
 async def fetch_valuation_for_year(
@@ -184,7 +201,7 @@ async def _search_single_category(
 ) -> Tuple[Optional[FipeItem], bool, List[FipeItem]]:
     marcas = await get_fipe_marcas(client, tipo)
     matched_brand = match_fipe_brand(marca_raw, marcas, tipo)
-    
+
     if not matched_brand:
         return None, True, []
 
@@ -206,10 +223,10 @@ async def _search_single_category(
         m_nome = m.get("nome", "")
         m_norm = normalize_model_query(m_nome)
         pre_score = fuzz.token_set_ratio(norm_query.lower(), m_norm.lower())
-        
+
         if q_family and (q_family.lower() in m_norm.lower() or q_family.lower().replace(" ", "") in m_norm.lower().replace(" ", "")):
             pre_score += 40
-            
+
         candidate_models.append((pre_score, m))
 
     candidate_models.sort(key=lambda x: x[0], reverse=True)
@@ -230,11 +247,11 @@ async def _search_single_category(
     for m, ano_codigo in valid_models_for_year:
         m_nome = m.get("nome", "") if isinstance(m, dict) else str(m)
         m_norm = normalize_model_query(m_nome)
-        
+
         set_ratio = fuzz.token_set_ratio(norm_query.lower(), m_norm.lower())
         sort_ratio = fuzz.token_sort_ratio(norm_query.lower(), m_norm.lower())
         final_score = (set_ratio * 0.7) + (sort_ratio * 0.3)
-        
+
         if q_family and q_family.lower() in m_norm.lower():
             final_score = min(100.0, final_score + 15.0)
 
@@ -277,7 +294,7 @@ async def find_fipe_matches_funnel(
 
     primary_tipo = categoria if categoria in ["carros", "motos", "caminhoes"] else "carros"
 
-    async with httpx.AsyncClient(verify=False, timeout=6.0) as client:
+    async with httpx.AsyncClient(verify=HTTP_VERIFY_SSL, timeout=6.0) as client:
         top_fipe, needs_manual, sugestoes = await _search_single_category(
             client=client,
             tipo=primary_tipo,

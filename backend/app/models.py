@@ -1,8 +1,10 @@
-from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, HttpUrl, Field
+from typing import List, Optional
+
+from pydantic import BaseModel, Field
+
 
 class AnalyzeRequest(BaseModel):
-    url: str = Field(..., description="URL do lote no Freitas Leiloeiro")
+    url: str = Field(..., description="URL do lote (Freitas Leiloeiro ou Milan Leilões)")
 
 class FipeItem(BaseModel):
     codigo_fipe: Optional[str] = None

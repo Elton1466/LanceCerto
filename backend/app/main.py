@@ -1,18 +1,24 @@
+import logging
+import os
 import sys
 from pathlib import Path
+from typing import List, Optional
 
 # Garante resolução de imports (ex: 'from app.models import ...') no Vercel Serverless
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.middleware.cors import CORSMiddleware
-import uvicorn
-import logging
-from typing import Optional, List
+import uvicorn  # noqa: E402
+from fastapi import FastAPI, HTTPException, Query  # noqa: E402
+from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 
-from app.models import AnalyzeRequest, VehicleScrapeResult, AnalyzeResponse, FipeItem
-from app.scraper import process_auction_url
-from app.fipe import find_fipe_matches_funnel
+from app.fipe import find_fipe_matches_funnel  # noqa: E402
+from app.models import (  # noqa: E402
+    AnalyzeRequest,
+    AnalyzeResponse,
+    FipeItem,
+    VehicleScrapeResult,
+)
+from app.scraper import process_auction_url  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -20,15 +26,22 @@ logger = logging.getLogger(__name__)
 app = FastAPI(
     title="LanceCerto API",
     description="API Multi-Leiloeiro (Freitas Leiloeiro & Milan Leilões) com Busca FIPE em Funil",
-    version="2.1.0"
+    version="2.1.0",
 )
 
-# Configuração de CORS para permitir requisições do frontend e domínios Vercel
+# Configuração de CORS via variável de ambiente (compatível com frontend local e Vercel)
+_raw_origins = os.getenv("ALLOWED_ORIGINS", "*").strip()
+_allowed_origins = (
+    ["*"]
+    if _raw_origins == "*"
+    else [origin.strip() for origin in _raw_origins.split(",") if origin.strip()]
+)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=_allowed_origins,
+    allow_credentials=_allowed_origins != ["*"],
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 

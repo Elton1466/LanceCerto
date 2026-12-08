@@ -9,17 +9,7 @@ import StickyBottomBar from './components/StickyBottomBar';
 import LoadingSkeleton from './components/LoadingSkeleton';
 import { ThemeProvider } from './components/ThemeProvider';
 import { analyzeLotUrl, checkBackendHealth } from './services/api';
-
-const DEFAULT_TACTICAL_PARAMS = {
-  vendaProjetadaPerc: 85,
-  taxaAdministrativa: 1800,
-  guincho: 500,
-  mecanica: 3000,
-  documentacao: 1200,
-  lucroTipo: 'absoluto', // 'absoluto' (R$ Fixo) ou 'percentual' (% FIPE)
-  lucroDesejado: 8000,
-  lucroPercFipe: 10,
-};
+import { DEFAULT_TACTICAL_PARAMS, calculateTacticalMetrics } from './utils/calculator';
 
 export default function App() {
   const [url, setUrl] = useState('');
@@ -82,66 +72,10 @@ export default function App() {
   };
 
   // Reactive Calculations via useMemo
-  const metrics = useMemo(() => {
-    const fipeValue = selectedFipe?.valor || 0;
-    const {
-      vendaProjetadaPerc,
-      taxaAdministrativa,
-      guincho,
-      mecanica,
-      documentacao,
-      lucroTipo,
-      lucroDesejado,
-      lucroPercFipe
-    } = tacticalParams;
-
-    // 1. Preço de Venda Esperado = FIPE * (% de Venda)
-    const precoVendaEsperado = fipeValue * (vendaProjetadaPerc / 100);
-
-    // 2. Custos Fixos Totais = Taxa Adm + Guincho + Mecânica + Doc
-    const custosFixosTotais = (
-      (Number(taxaAdministrativa) || 0) +
-      (Number(guincho) || 0) +
-      (Number(mecanica) || 0) +
-      (Number(documentacao) || 0)
-    );
-
-    // 3. Lucro Absoluto Dinâmico (R$ Fixo vs % FIPE)
-    const lucroAbsoluto = lucroTipo === 'percentual'
-      ? fipeValue * ((Number(lucroPercFipe) || 0) / 100)
-      : (Number(lucroDesejado) || 0);
-
-    // 4. Lance Máximo (Teto) com Comissão Fixa de 5% (Divisor = 1.05)
-    // Formula: (Preço Venda - Custos Fixos - Lucro Absoluto) / 1.05
-    const lanceMaximoCalc = (precoVendaEsperado - custosFixosTotais - lucroAbsoluto) / 1.05;
-    const lanceMaximo = lanceMaximoCalc > 0 ? lanceMaximoCalc : 0;
-
-    // 5. Comissão Fixa do Leiloeiro (5%)
-    const comissaoLeiloeiro = lanceMaximo * 0.05;
-
-    // 6. Custo Total de Aquisição
-    const custoTotalAquisicao = lanceMaximo + comissaoLeiloeiro + custosFixosTotais;
-
-    // 7. Lucro Real e Retorno
-    const lucroReal = precoVendaEsperado - custoTotalAquisicao;
-    const retornoPercentual = custoTotalAquisicao > 0 ? (lucroReal / custoTotalAquisicao) * 100 : 0;
-    const isViable = lanceMaximoCalc > 0;
-
-    return {
-      fipeValue,
-      vendaProjetadaPerc,
-      taxaLeiloeiroPerc: 5, // Fixado em 5%
-      precoVendaEsperado,
-      custosFixosTotais,
-      lanceMaximo,
-      comissaoLeiloeiro,
-      custoTotalAquisicao,
-      lucroAbsoluto,
-      lucroReal,
-      retornoPercentual,
-      isViable
-    };
-  }, [selectedFipe, tacticalParams]);
+  const metrics = useMemo(
+    () => calculateTacticalMetrics(selectedFipe?.valor || 0, tacticalParams),
+    [selectedFipe, tacticalParams]
+  );
 
   return (
     <ThemeProvider defaultTheme="system">

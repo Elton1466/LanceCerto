@@ -62,5 +62,9 @@ dist/
 tmp/
 scratch/
 .vercel
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 milan_sample.html
 milan_user_data/

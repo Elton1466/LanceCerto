@@ -2,7 +2,7 @@ import React from 'react';
 import { Gavel, Sun, Moon, Monitor } from 'lucide-react';
 import { useTheme } from './ThemeProvider';
 
-export default function Navbar() {
+export default function Navbar({ isBackendOnline = false }) {
   const { theme, setTheme } = useTheme();
 
   const toggleTheme = () => {
@@ -46,18 +46,32 @@ export default function Navbar() {
           </div>
         </div>
 
-        {/* Theme Toggle Button */}
-        <button
-          type="button"
-          onClick={toggleTheme}
-          title={getThemeTitle()}
-          className="p-2.5 rounded-full bg-surface-soft dark:bg-[#2C2C2E] hover:bg-slate-200 dark:hover:bg-[#3A3A3C] text-text-main dark:text-white transition-all flex items-center space-x-2 text-xs font-bold uppercase tracking-wide active:scale-90 shrink-0"
-        >
-          {renderThemeIcon()}
-          <span className="hidden sm:inline text-[11px] text-muted dark:text-[#8E8E93] font-normal">
-            {theme === 'light' ? 'Claro' : theme === 'dark' ? 'Escuro' : 'Auto'}
-          </span>
-        </button>
+        {/* Right Controls: API Status & Theme Toggle */}
+        <div className="flex items-center space-x-2.5 shrink-0">
+          <div
+            className="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 rounded-full bg-surface-soft dark:bg-[#2C2C2E] text-[11px] font-semibold tracking-wide text-muted dark:text-[#8E8E93]"
+            title={isBackendOnline ? 'API conectada e operacional' : 'Conectando à API...'}
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                isBackendOnline ? 'bg-[#30D158]' : 'bg-amber-400 animate-pulse'
+              }`}
+            />
+            <span>{isBackendOnline ? 'API Online' : 'Conectando'}</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={getThemeTitle()}
+            className="p-2.5 rounded-full bg-surface-soft dark:bg-[#2C2C2E] hover:bg-slate-200 dark:hover:bg-[#3A3A3C] text-text-main dark:text-white transition-all flex items-center space-x-2 text-xs font-bold uppercase tracking-wide active:scale-90 shrink-0"
+          >
+            {renderThemeIcon()}
+            <span className="hidden sm:inline text-[11px] text-muted dark:text-[#8E8E93] font-normal">
+              {theme === 'light' ? 'Claro' : theme === 'dark' ? 'Escuro' : 'Auto'}
+            </span>
+          </button>
+        </div>
 
       </div>
     </header>

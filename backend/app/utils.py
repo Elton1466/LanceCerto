@@ -1,12 +1,12 @@
 import re
-from typing import Optional, Tuple, List, Dict, Set, Any, Union
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 # 1. Marcas exclusivas ou fortemente associadas a motocicletas
 MOTO_EXCLUSIVE_BRANDS: Set[str] = {
-    "YAMAHA", "KAWASAKI", "HARLEY-DAVIDSON", "HARLEY", "DUCATI", 
-    "TRIUMPH", "DAFRA", "SHINERAY", "ROYAL ENFIELD", "BAJAJ", 
-    "HAOJUE", "KTM", "KYMCO", "KASINSKI", "SUNDOWN", "TRAXX", 
-    "VESPA", "BUELL", "INDIAN", "PIAGGIO", "APRILIA", "BETA", 
+    "YAMAHA", "KAWASAKI", "HARLEY-DAVIDSON", "HARLEY", "DUCATI",
+    "TRIUMPH", "DAFRA", "SHINERAY", "ROYAL ENFIELD", "BAJAJ",
+    "HAOJUE", "KTM", "KYMCO", "KASINSKI", "SUNDOWN", "TRAXX",
+    "VESPA", "BUELL", "INDIAN", "PIAGGIO", "APRILIA", "BETA",
     "GAS GAS", "MUVIN", "ZONTES"
 }
 
@@ -18,28 +18,28 @@ CAMINHAO_BRANDS: Set[str] = {
 # 2. Palavras-chave inequívocas de motocicletas para marcas híbridas (Honda, BMW, Suzuki, etc.)
 MOTO_MODEL_KEYWORDS: Set[str] = {
     # Honda
-    "CG", "XRE", "BIZ", "CB", "NXR", "FAN", "TITAN", "TWISTER", "PCX", 
-    "BROS", "POP", "ELITE", "LEAD", "SH150", "SH300", "FORZA", "NC750", 
-    "NC700", "CRF", "HORNET", "TRANSALP", "AFRICA", "SHADOW", "GOLD WING", 
-    "FALCON", "TORNADO", "SAHARA", "ADV150", "ADV350", "ADV", "START", "CARGO", 
-    "POP110", "POP100", "BIZ125", "BIZ110", "CG160", "CG150", "CG125", "CB300", 
+    "CG", "XRE", "BIZ", "CB", "NXR", "FAN", "TITAN", "TWISTER", "PCX",
+    "BROS", "POP", "ELITE", "LEAD", "SH150", "SH300", "FORZA", "NC750",
+    "NC700", "CRF", "HORNET", "TRANSALP", "AFRICA", "SHADOW", "GOLD WING",
+    "FALCON", "TORNADO", "SAHARA", "ADV150", "ADV350", "ADV", "START", "CARGO",
+    "POP110", "POP100", "BIZ125", "BIZ110", "CG160", "CG150", "CG125", "CB300",
     "CB500", "CB650", "CB1000", "XRE300", "XRE190", "NXR160", "NXR150", "BROS160",
     # Yamaha
-    "FZ25", "FAZER", "LANDER", "XTZ", "NMAX", "XMAX", "FLUO", "NEO", "FACTOR", 
-    "CROSSER", "R3", "R6", "R1", "MT03", "MT07", "MT09", "MT", "TRACER", 
+    "FZ25", "FAZER", "LANDER", "XTZ", "NMAX", "XMAX", "FLUO", "NEO", "FACTOR",
+    "CROSSER", "R3", "R6", "R1", "MT03", "MT07", "MT09", "MT", "TRACER",
     "SUPER TENERE", "TENERE", "VIRAGO", "DRAG STAR", "CRYPTON", "RD350", "XT660", "XT600",
     # BMW
-    "GS", "G310", "G310GS", "G310R", "F800", "F750", "F850", "F900", "F700", "F650", 
-    "R1200", "R1250", "R1300", "R1150", "R1100", "S1000", "S1000RR", "S1000XR", 
+    "GS", "G310", "G310GS", "G310R", "F800", "F750", "F850", "F900", "F700", "F650",
+    "R1200", "R1250", "R1300", "R1150", "R1100", "S1000", "S1000RR", "S1000XR",
     "C400", "C400X", "C650", "K1600", "R NINET", "HP4", "R18",
     # Suzuki
-    "YES", "BANDIT", "INTRUDER", "HAYABUSA", "BURGMAN", "V-STROM", "VSTROM", 
-    "DL650", "DL1000", "GSX", "GSX-R", "GSX-S", "BOULEVARD", "INAZUMA", "GLADIUS", 
+    "YES", "BANDIT", "INTRUDER", "HAYABUSA", "BURGMAN", "V-STROM", "VSTROM",
+    "DL650", "DL1000", "GSX", "GSX-R", "GSX-S", "BOULEVARD", "INAZUMA", "GLADIUS",
     "KATANA", "DR650", "DR400", "ADDRESS", "LET'S", "EN125", "GN125",
     # Kawasaki
     "NINJA", "Z400", "Z650", "Z900", "Z1000", "VERSYS", "VULCAN", "KLX", "KX", "ZX-6R", "ZX-10R",
     # Dafra / Shineray / Royal Enfield / Bajaj / Outros
-    "CITYCOM", "MAXSYM", "HORIZON", "NEXT", "APACHE", "DOMINAR", "ROUSER", 
+    "CITYCOM", "MAXSYM", "HORIZON", "NEXT", "APACHE", "DOMINAR", "ROUSER",
     "METEOR", "CLASSIC 350", "HUNTER", "HIMALAYAN", "SCRAM", "INTERCEPTOR", "CONTINENTAL",
     "JET", "PHOENIX", "SHERPA", "XY50", "WORKER", "SCOOTER", "MOTONETA", "CICLOMOTOR"
 }
@@ -133,7 +133,7 @@ def parse_freitas_url(url: str) -> Tuple[Optional[str], Optional[str]]:
     """Extrai leilaoId e loteNumero de URLs do Freitas."""
     leilao_match = re.search(r'leilaoId=(\d+)', url, re.IGNORECASE)
     lote_match = re.search(r'loteNumero=(\d+)', url, re.IGNORECASE)
-    
+
     leilao_id = leilao_match.group(1) if leilao_match else None
     lote_numero = lote_match.group(1) if lote_match else None
     return leilao_id, lote_numero
@@ -194,9 +194,9 @@ def extract_years(text: str) -> Tuple[Optional[int], Optional[int]]:
     return None, None
 
 def detect_vehicle_category(
-    h1_text: str = "", 
-    title_text: str = "", 
-    raw_headline: str = "", 
+    h1_text: str = "",
+    title_text: str = "",
+    raw_headline: str = "",
     brand_raw: Optional[str] = None,
     model_raw: Optional[str] = None
 ) -> str:
@@ -239,13 +239,13 @@ def normalize_model_query(text: str) -> str:
     """
     if not text:
         return ""
-    
+
     t = text.upper().strip()
-    
+
     # 1. Separa letras e números colados com 1 ou mais letras (ex: G310 -> G 310, F800 -> F 800, MT03 -> MT 03, XEI20 -> XEI 20)
     t = re.sub(r'([A-Z]+)(\d+)', r'\1 \2', t)
     t = re.sub(r'(\d+)([A-Z]+)', r'\1 \2', t)
-    
+
     # 2. Ajuste de Espaçamento e Siglas Específicas para Motos BMW (FIPE: 'G 310 GS', 'F 800 GS', 'R 1250 GS')
     t = re.sub(r'\bG\s*310\s*GS\b', 'G 310 GS', t)
     t = re.sub(r'\bG\s*310\s*R\b', 'G 310 R', t)
@@ -259,7 +259,7 @@ def normalize_model_query(text: str) -> str:
     t = re.sub(r'\bS\s*1000\s*RR\b', 'S 1000 RR', t)
     t = re.sub(r'\bS\s*1000\s*XR\b', 'S 1000 XR', t)
     t = re.sub(r'\bC\s*400\s*X\b', 'C 400 X', t)
-    
+
     # 3. Motos Yamaha (XMAX, FZ25, NMAX, Lander, MT, Crosser)
     t = re.sub(r'\bX-?MAX(?:\s*250)?(?:\s*ABS)?\b', 'XMAX 250 ABS', t)
     t = re.sub(r'\b(?:FAZER\s*)?FZ-?\s*25(?:\s*FAZER)?\b', 'FAZER FZ25 250', t)
@@ -286,7 +286,7 @@ def normalize_model_query(text: str) -> str:
     t = re.sub(r'\bELITE\s*125\b', 'ELITE 125', t)
     t = re.sub(r'\bBIZ\s*125\b', 'BIZ 125', t)
     t = re.sub(r'\bBIZ\s*110\b', 'BIZ 110', t)
-    
+
     # 5. Siglas e motorização de Carros
     t = re.sub(r'\b20\s*FLEX\b', '2.0 FLEX', t)
     t = re.sub(r'\b18\s*FLEX\b', '1.8 FLEX', t)
@@ -308,7 +308,7 @@ def normalize_model_query(text: str) -> str:
     t = re.sub(r'\bAT\b', 'AUT', t)
     t = re.sub(r'\bMT\b(?!\s*[-]?\s*\d)', 'MEC', t)
     t = re.sub(r'\bOFFG4\b', 'LX', t)
-    
+
     # Remove pontuação e caracteres especiais indesejados
     t = re.sub(r'[^\w\s\.]', ' ', t)
     return " ".join(t.split())
@@ -317,10 +317,10 @@ def extract_condition_tags(text: str) -> List[str]:
     """Identifica tags táticas baseadas nas observações do leiloeiro."""
     if not text:
         return []
-    
+
     tags = []
     text_upper = text.upper()
-    
+
     patterns = [
         (r'\bSUCATA\b', 'Sucata (Sem Direito a Doc)'),
         (r'\bRECUPER[AÁ]VEL\b', 'Recuperável'),
@@ -341,18 +341,19 @@ def extract_condition_tags(text: str) -> List[str]:
         (r'\bSEGURADORA\b', 'Origem Seguradora'),
         (r'\bFROTA\b', 'Ex-Frota')
     ]
-    
+
     for regex, label in patterns:
         if re.search(regex, text_upper):
             if label not in tags:
                 tags.append(label)
-                
+
     return tags
 
 def parse_vehicle_title(headline: str) -> Tuple[Optional[str], Optional[str]]:
     """
-    Extrai Marca e Modelo de headlines do Freitas, limpando vírgulas, anos e placas:
+    Extrai Marca e Modelo de headlines do Freitas/Milan, limpando vírgulas, anos e placas:
     'YAMAHA/XMAX, 25/25, PLACA: B__-___9' -> ('YAMAHA', 'XMAX')
+    'I/BMW G310 GS, 23/24' -> ('BMW', 'G310 GS')
     'BMW/G310 GS, 23/24, PLACA: R__-___4' -> ('BMW', 'G310 GS')
     'VW/T CROSS CL TSI, 24/25' -> ('VW', 'T CROSS CL TSI')
     'TOYOTA/COROLLA XEI20FLEX, 16/17' -> ('TOYOTA', 'COROLLA XEI20FLEX')
@@ -360,10 +361,13 @@ def parse_vehicle_title(headline: str) -> Tuple[Optional[str], Optional[str]]:
     cleaned = headline.strip()
     # Remove prefixos de importação (I/ ou IMP/)
     cleaned = re.sub(r'^(?:I/|IMP/|I_|IMP_)', '', cleaned, flags=re.IGNORECASE).strip()
-    
+    # Remove metadados após vírgula e anos compostos (AA/AA ou AAAA/AAAA) antes de dividir por '/'
+    cleaned = re.sub(r',\s*.*$', '', cleaned).strip()
+    cleaned = re.sub(r'\b(?:\d{2}|\d{4})/(?:\d{2}|\d{4})\b.*$', '', cleaned).strip()
+
     brand_raw = None
     model_raw = cleaned
-    
+
     if '/' in cleaned:
         parts = cleaned.split('/', 1)
         brand_raw = parts[0].strip()
@@ -374,15 +378,9 @@ def parse_vehicle_title(headline: str) -> Tuple[Optional[str], Optional[str]]:
             brand_raw = parts[0].strip()
             model_raw = parts[1].strip()
 
-    # 1. Limpeza agressiva no model_raw para remover anos, vírgulas, placas e combustíveis
+    # Limpeza adicional no model_raw para remover anos isolados, placas e combustíveis
     if model_raw:
-        # Remove vírgula e tudo que vier após ela (ex: 'XMAX 250 ABS, 25/25, PLACA: ...' -> 'XMAX 250 ABS')
-        model_raw = re.sub(r',\s*.*$', '', model_raw).strip()
-        # Remove anos compostos no formato AA/AA ou AAAA/AAAA (ex: 'XMAX 25/25' -> 'XMAX', 'COROLLA 16/17' -> 'COROLLA')
-        model_raw = re.sub(r'\b(?:\d{2}|\d{4})/(?:\d{2}|\d{4})\b.*$', '', model_raw).strip()
-        # Remove anos de 4 dígitos (19xx ou 20xx) isolados (ex: 'COROLLA 2017' -> 'COROLLA')
         model_raw = re.sub(r'\b(?:19\d\d|20\d\d)\b.*$', '', model_raw).strip()
-        # Remove sufixos como PLACA:, GASOLINA, FLEX
         model_raw = re.sub(r'\bPLACA[:\s].*$', '', model_raw, flags=re.IGNORECASE).strip()
         model_raw = re.sub(r'\b(?:GASOLINA|ALCOOL|FLEX|DIESEL|GASOL)\b.*$', '', model_raw, flags=re.IGNORECASE).strip()
         model_raw = model_raw.strip(' ,/-')
