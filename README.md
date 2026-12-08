@@ -3,7 +3,7 @@
 [🇺🇸 English](#-english) · [🇧🇷 Português](#-português)
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-arrematecerto.vercel.app-0A84FF?style=flat-square&logo=vercel&logoColor=white)](https://arrematecerto.vercel.app)
-[![CI](https://img.shields.io/github/actions/workflow/status/Elton1466/LanceCerto/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Elton1466/LanceCerto/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/Elton1466/lance-certo-auction-calculator/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/Elton1466/lance-certo-auction-calculator/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![React 18](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
